@@ -1,0 +1,121 @@
+/* Les outils transversaux : comparateur d'échelles, grande frise, carte des liens. */
+.outil { max-width: 68rem; margin: 0 auto; padding: calc(var(--head-h) + 6vh) var(--gutter) 8vh; position: relative; z-index: 1; }
+.outil.large { max-width: 90rem; }
+.o-head { max-width: 44rem; margin-bottom: 2.4rem; }
+.o-head h1 { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 4.4rem); margin: 0.6rem 0; }
+.o-intro { color: var(--ink-2); font-style: italic; margin: 0; }
+
+/* Comparateur */
+.ech-svg { display: block; width: 100%; height: min(60vh, 30rem); min-height: 300px; overflow: hidden; border-top: 1px solid var(--line); }
+.ech-svg .sol { stroke: var(--ink); stroke-width: 1; }
+.ech-svg path { fill: color-mix(in oklab, var(--ink) 7%, transparent); stroke: var(--ink-2); stroke-width: 1.4; stroke-linejoin: round; cursor: pointer; }
+.ech-svg .on path { stroke: var(--accent); stroke-width: 2.2; fill: color-mix(in oklab, var(--accent) 14%, transparent); }
+.ech-svg text { font: 500 12px var(--font-ui); fill: var(--ink-2); text-anchor: middle; }
+.ech-svg .on text { fill: var(--accent); font-size: 14px; font-weight: 700; }
+.ech-info { text-align: center; min-height: 11rem; }
+.ech-info p { margin: 0.35rem 0; }
+.ech-nom { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem); }
+.ech-taille { font-family: var(--font-ui); }
+.ech-ratio { color: var(--ink-2); font-style: italic; }
+.ech-ctrl { display: flex; align-items: center; gap: 0.9rem; }
+.ech-ctrl input { flex: 1; accent-color: var(--accent); height: 2.5rem; }
+.ech-ctrl button { width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); font-size: 1.3rem; cursor: pointer; }
+.ech-ctrl button:hover { border-color: var(--accent); color: var(--accent); }
+.ech-liste { margin-top: 6vh; }
+.ech-liste ol { list-style: none; padding: 0; margin: 1rem 0 0; columns: 2 20rem; column-gap: 2.5rem; }
+.ech-liste li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid color-mix(in oklab, var(--line) 60%, transparent); break-inside: avoid; }
+.ech-liste button { background: none; border: 0; padding: 0; color: var(--ink); font: inherit; cursor: pointer; text-align: left; }
+.ech-liste button:hover { color: var(--accent); }
+.ech-liste span { font: 0.82rem var(--font-ui); color: var(--ink-2); text-align: right; }
+
+/* Grande frise */
+.filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filtres button { display: inline-flex; align-items: center; gap: 0.45rem; font: 0.84rem var(--font-ui); color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.9rem; cursor: pointer; }
+.filtres button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.filtres i, .tl-dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); outline: 1px solid var(--ink-2); flex: none; }
+.compte { font: 0.82rem var(--font-ui); color: var(--ink-2); }
+.sauts { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; font: 0.84rem var(--font-ui); padding: 0.5rem 0; border-block: 1px solid var(--line); }
+.sauts a { display: inline-block; padding: 0.35rem 0; }
+.epoque { margin-top: 5vh; scroll-margin-top: calc(var(--head-h) + 1rem); }
+.epoque h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.4rem); }
+.tl { list-style: none; margin: 1rem 0 0; padding: 0; }
+.tl li { display: grid; grid-template-columns: 11rem 1rem minmax(0, 1fr); gap: 1.1rem; position: relative; padding-bottom: 1.4rem; }
+.tl li[hidden], .epoque[hidden], .sauts a[hidden] { display: none; }
+.tl li::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(12.1rem + 0.5rem); width: 1px; background: var(--line); }
+.tl-date { font: 600 0.95rem var(--font-ui); text-align: right; padding-top: 0.15rem; font-variant-numeric: tabular-nums; }
+.tl-dot { margin-top: 0.4rem; position: relative; justify-self: center; }
+.tl p { margin: 0 0 0.25rem; max-width: 48ch; }
+.tl a { display: inline-block; font: 0.8rem var(--font-ui); color: var(--ink-2); padding: 0.4rem 0; }
+.tl a:hover { color: var(--accent); }
+@media (max-width: 640px) {
+  .tl li { grid-template-columns: 1rem minmax(0, 1fr); gap: 0.2rem 0.8rem; }
+  .tl li::before { left: 0.5rem; }
+  .tl-date { grid-column: 2; text-align: left; }
+  .tl-dot { grid-column: 1; grid-row: 1; }
+  .tl li > div { grid-column: 2; }
+}
+
+/* Carte des liens */
+.carte { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr); gap: 2rem; align-items: start; }
+.carte svg { width: 100%; height: auto; display: block; }
+.carte .arcs path { fill: none; stroke: var(--ink-2); stroke-width: 1; opacity: 0.28; transition: opacity 0.3s; }
+.carte .focus .arcs path { opacity: 0.06; }
+.carte .focus .arcs path.sort { opacity: 1; stroke: var(--accent); stroke-width: 2.6; }
+.carte .focus .arcs path.entre { opacity: 0.6; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.carte .noeud { cursor: pointer; background: none; transition: opacity 0.3s; }
+.carte .noeud circle { fill: var(--accent); stroke: #55504a; stroke-width: 1.2; }
+.carte .noeud text { font: 500 17px var(--font-ui); fill: var(--ink); }
+.carte .focus .noeud { opacity: 0.3; }
+.carte .focus .noeud.voisin { opacity: 1; }
+.carte .noeud.on circle { stroke-width: 3; }
+.carte .noeud.on text { font-weight: 700; }
+.carte-cote { position: sticky; top: calc(var(--head-h) + 1.5rem); display: grid; gap: 0.7rem; }
+.carte select { font: 1rem var(--font-ui); padding: 0.6rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
+.fiche { border: 1px solid var(--line); border-radius: 4px; padding: 1.2rem; min-height: 8rem; background: color-mix(in oklab, var(--bg-2) 50%, transparent); }
+.fiche p { margin: 0 0 0.6rem; }
+.fiche-titre { font-family: var(--font-title); font-size: 1.7rem; line-height: 1.15; }
+.fiche-vide { color: var(--ink-2); font-style: italic; }
+.fiche ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+.fiche li { border-top: 1px solid var(--line); padding: 0.7rem 0; display: grid; gap: 0.2rem; }
+.fiche li button { background: none; border: 0; padding: 0; text-align: left; font: 600 0.95rem var(--font-ui); color: var(--accent); cursor: pointer; }
+.fiche li span { font-size: 0.9rem; line-height: 1.45; }
+@media (max-width: 900px) {
+  .carte { grid-template-columns: 1fr; }
+  .carte-cote { position: static; }
+  .carte .noeud circle { r: 14px; }
+  .carte .noeud text { font-size: 19px; }
+}
+
+/* ---------- Index, lexique, mode d'emploi ---------- */
+.barre { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.6rem; padding: 1rem 0; border-block: 1px solid var(--line); font-family: var(--font-ui); font-size: 0.92rem; }
+.barre .compte { margin: 0 0 0 auto; font-size: 0.9rem; align-self: center; }
+.champ { display: grid; gap: 0.3rem; } .champ > span { font-weight: 600; }
+.champ select, .champ input { font: inherit; font-size: 1rem; min-height: 2.75rem; padding: 0 0.8rem; background: var(--bg); color: var(--ink); border: 1px solid var(--ink-2); border-radius: 5px; }
+.champ.large { flex: 1; max-width: 26rem; }
+.choix { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.choix label { position: relative; display: grid; place-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--ink-2); border-radius: 999px; cursor: pointer; }
+.choix input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choix label:has(:checked) { background: var(--ink); color: var(--bg); } .choix label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vide { font-style: italic; color: var(--ink-2); padding: 3rem 0; }
+.grille { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr)); gap: 2.4rem 1.6rem; }
+.carte-pl[hidden] { display: none; }
+.carte-pl a { display: grid; gap: 0.35rem; text-decoration: none; }
+.carte-pl img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 20%, transparent); margin-bottom: 0.6rem; transition: transform 0.4s var(--ease), box-shadow 0.4s; }
+.carte-pl a:hover img { transform: translateY(-5px); box-shadow: 0 0 0 1px var(--accent), 0 26px 36px -24px rgb(0 0 0 / 0.55); }
+.carte-pl strong { font-family: var(--font-title); font-weight: 450; font-size: 1.45rem; line-height: 1.15; }
+.carte-pl small { font-size: 0.95rem; line-height: 1.45; color: var(--ink-2); }
+.carte-pl .etat { font-size: 1rem; margin: 0; }
+.abc { display: flex; flex-wrap: wrap; gap: 0.2rem; padding: 1rem 0; font-family: var(--font-ui); font-weight: 600; }
+.abc a { display: grid; place-items: center; min-width: 2.2rem; min-height: 2.2rem; text-decoration: none; border-radius: 4px; } .abc a:hover { background: var(--bg-2); }
+.lettre { display: grid; grid-template-columns: 5rem minmax(0, 1fr); padding: 1.6rem 0; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--head-h) + 1rem); }
+.lettre[hidden], .lx[hidden] { display: none; }
+.lettre h2 { font-size: 3rem; color: var(--accent); } .lettre dl { margin: 0; display: grid; gap: 1.3rem; }
+.lx dt { font-weight: 650; font-size: 1.15rem; } .lx dd { margin: 0; max-width: 62ch; line-height: 1.5; }
+.lx .lx-ou { font-family: var(--font-ui); font-size: 0.86rem; color: var(--ink-2); padding-top: 0.25rem; }
+.texte h2 { font-family: var(--font-title); font-weight: 420; font-size: 2rem; margin: 3rem 0 0.8rem; line-height: 1.15; }
+.texte :is(p, ul) { max-width: 66ch; } .texte li { margin-bottom: 0.6rem; }
+.texte table { border-collapse: collapse; font-family: var(--font-ui); font-size: 0.95rem; margin-top: 1.4rem; } .texte caption { text-align: left; font-weight: 650; padding-bottom: 0.5rem; }
+.texte :is(th, td) { text-align: left; padding: 0.6rem 1.6rem 0.6rem 0; border-bottom: 1px solid var(--line); }
+.texte kbd { font: 600 0.85rem var(--font-ui); border: 1px solid var(--ink-2); border-radius: 4px; padding: 0.1rem 0.45rem; }
+.effacer { min-height: 2.75rem; padding: 0 1.2rem; font-family: var(--font-ui); border: 1px solid var(--ink-2); border-radius: 999px; background: none; cursor: pointer; }
+@media (max-width: 640px) { .lettre { grid-template-columns: 1fr; } }

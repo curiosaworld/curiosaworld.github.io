@@ -1,0 +1,28 @@
+---
+/**
+ * Le grand tapis roulant. 1 l'Atlantique découpé, du sud (gauche) au nord · 2 le Gulf Stream vu de l'espace
+ * 3 la plongée sous la banquise · 4 le retour profond · 5 la boucle australe · 6 les canards · 7 la grande boucle
+ * La scène est peinte en trois dimensions (src/reel/courants.ts). Ici : légendes, et zones (data-part) du schéma, étape 0.
+ */
+---
+<svg class="illu illu-courants" style="--ink:#eef7f8;--ink-2:#c3d6dc;--bg:#04121c;--bg-2:#0d2938;--accent:#ffb562;--cool:#8fdcf5" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="fond" class="trait"><path d="M66 426 L240 424 L300 352 L336 346 L388 420 L520 428 L552 290 L600 290 L600 640 L0 640 L0 290 L56 290 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="ocean" class="trait"><path d="M136 308 L506 308 L480 364 L420 372 L336 326 L300 330 L240 366 L140 366 L122 340 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="antarctique" class="trait"><path d="M0 188 L56 192 L106 222 L104 274 L56 288 L0 288 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="groenland" class="trait"><path d="M600 192 L548 220 L498 236 L504 258 L550 286 L600 288 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="surface-chaude" class="trait"><path d="M116 278 L504 278 L504 302 L116 302 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="plongee-nord" class="trait"><path d="M506 276 L536 290 L540 316 L522 370 L494 392 L484 374 L508 350 L516 314 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="retour-profond" class="trait"><path d="M484 376 L484 400 C420 412 370 374 324 352 C290 376 240 402 130 392 L124 368 C230 380 270 350 322 330 C376 340 420 388 484 376 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="boucle-australe" class="trait"><path d="M68 296 L84 296 L104 398 L268 402 L268 418 L94 420 L78 380 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g class="no-explore">
+      <g data-only="1"><text x="300" y="84" text-anchor="middle" class="lbl">l’Atlantique en coupe</text><text x="300" y="106" text-anchor="middle" class="lbl sm">profondeurs très exagérées</text><text x="20" y="620" class="num">sud</text><text x="580" y="620" text-anchor="end" class="num">nord</text></g>
+      <g data-only="2"><text x="300" y="604" text-anchor="middle" class="lbl acc">eau chaude de surface → nord</text></g>
+      <g data-only="3"><text x="300" y="596" text-anchor="middle" class="lbl" style="fill:var(--cool)">froide et salée, elle plonge</text></g>
+      <g data-only="4"><text x="300" y="66" text-anchor="middle" class="lbl" style="fill:var(--cool)">retour profond vers le sud</text></g>
+      <g data-only="5"><text x="286" y="350" text-anchor="start" class="lbl sm acc">remontée</text><text x="330" y="596" text-anchor="middle" class="lbl">eau antarctique de fond</text></g>
+      <g data-only="6"><text x="300" y="70" text-anchor="middle" class="lbl">1992 : 28 800 jouets à la mer</text></g>
+      <g data-only="7"><text x="300" y="616" text-anchor="middle" class="lbl acc">une boucle d’environ 1 000 ans</text></g>
+    </g>
+  </g>
+</svg>

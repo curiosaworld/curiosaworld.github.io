@@ -1,0 +1,18 @@
+/* X. Le Vivant invisible — la lame de microscope : verre pâle, colorations violette (hématoxyline) et rose (éosine). */
+[data-theme='vivant'] {
+  --bg: #f5f1f5; --bg-2: #ebe2ec; --ink: #2a1c33; --ink-2: #5a4a66;
+  --accent: #a52a62; --line: #cdbfd4; --cool: #4a3c98;
+  --font-accent: 'Sora Variable', sans-serif;
+  --font-h2: 'Fraunces Variable', serif;
+  --accent-case: none; --accent-track: 0;
+  --t-axes: 'opsz' 144; --t-wght: 360; --t-track: -0.015em;
+  --grain: 0.25;
+  color-scheme: light;
+}
+/* Soir : le fond noir de la microscopie à fond sombre. */
+:root[data-night] [data-theme='vivant'], :root[data-night][data-theme='vivant'] {
+  --bg: #120c17; --bg-2: #1c1424; --ink: #ede4f2; --ink-2: #b3a3c0;
+  --accent: #f27fb2; --line: #3a2d46; --cool: #a99cf2;
+  --grain: 0.08;
+  color-scheme: dark;
+}

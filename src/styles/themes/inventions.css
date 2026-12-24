@@ -1,0 +1,15 @@
+/* VII. Inventions — le plan bleu de l'ingénieur. */
+[data-theme='inventions'] {
+  --bg: #143c66; --bg-2: #1b4a7a; --ink: #eef4fb; --ink-2: #b5cbe2;
+  --accent: #ffd36b; --line: #3e6896; --cool: #9fdcff;
+  --font-accent: 'Archivo Variable', sans-serif;
+  --font-h2: 'Fraunces Variable', serif;
+  --accent-case: uppercase; --accent-track: 0.12em;
+  --t-axes: 'opsz' 144; --t-wght: 420; --t-track: -0.015em;
+  --grain: 0;
+  color-scheme: dark;
+}
+:root[data-night] [data-theme='inventions'], :root[data-night][data-theme='inventions'] {
+  --bg: #0b2240; --bg-2: #11304f; --ink: #dfe9f5; --ink-2: #9db6d0;
+  --accent: #f0c35a; --line: #2b4f78; --cool: #8acdf2;
+}

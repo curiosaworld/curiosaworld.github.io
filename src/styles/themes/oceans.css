@@ -1,0 +1,18 @@
+/* V. Océans — la planche de naturaliste et la carte des fonds. */
+[data-theme='oceans'] {
+  --bg: #e6eeeb; --bg-2: #d3e0dc; --ink: #0e2a35; --ink-2: #3e5d68;
+  --accent: #a33d27; --line: #a9c0bf; --cool: #1d6377;
+  --font-accent: 'Cormorant Variable', serif;
+  --font-h2: 'Fraunces Variable', serif;
+  --accent-case: none; --accent-track: 0.01em;
+  --t-axes: 'opsz' 144; --t-wght: 340; --t-track: -0.01em;
+  --grain: 0.35;
+  color-scheme: light;
+}
+/* Soir : « plongée de nuit ». */
+:root[data-night] [data-theme='oceans'], :root[data-night][data-theme='oceans'] {
+  --bg: #061a22; --bg-2: #0b2630; --ink: #d7e6e4; --ink-2: #93b0b4;
+  --accent: #f08a6c; --line: #24444f; --cool: #5fb3c7;
+  --grain: 0.1;
+  color-scheme: dark;
+}

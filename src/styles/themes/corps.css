@@ -1,0 +1,18 @@
+/* II. Corps humain — la planche anatomique ancienne. */
+[data-theme='corps'] {
+  --bg: #f4ebdc; --bg-2: #e9dcc5; --ink: #2b1d14; --ink-2: #6b5443;
+  --accent: #a3311c; --line: #c9b79c; --cool: #3e5c8a;
+  --font-accent: 'Cedarville Cursive', cursive;
+  --font-h2: 'Fraunces Variable', serif;
+  --accent-case: none; --accent-track: 0;
+  --t-axes: 'opsz' 96, 'SOFT' 100, 'WONK' 1; --t-wght: 560; --t-track: -0.015em;
+  --grain: 0.55;
+  color-scheme: light;
+}
+/* Soir : la « planche négative ». */
+:root[data-night] [data-theme='corps'], :root[data-night][data-theme='corps'] {
+  --bg: #1c1512; --bg-2: #271e19; --ink: #eadfcb; --ink-2: #b8a58e;
+  --accent: #e0664b; --line: #4a3a30; --cool: #7e9cc8;
+  --grain: 0.15;
+  color-scheme: dark;
+}

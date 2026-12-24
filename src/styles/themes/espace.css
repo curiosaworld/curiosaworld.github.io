@@ -1,0 +1,15 @@
+/* I. Espace — la nuit profonde. Jamais de noir pur. */
+[data-theme='espace'] {
+  --bg: #0b1026; --bg-2: #131a3a; --ink: #e8e4d8; --ink-2: #a9b0cc;
+  --accent: #e2c98f; --line: #3a4a7a; --cool: #7fa7d9;
+  --font-accent: 'Jost Variable', sans-serif;
+  --font-h2: 'Fraunces Variable', serif;
+  --accent-case: uppercase; --accent-track: 0.22em;
+  --t-axes: 'opsz' 144, 'SOFT' 0, 'WONK' 0; --t-wght: 220; --t-track: 0.01em;
+  --grain: 0;
+  color-scheme: dark;
+}
+:root[data-night] [data-theme='espace'], :root[data-night][data-theme='espace'] {
+  --bg: #070a1a; --bg-2: #0d1230; --ink: #d6d1c4; --ink-2: #9299b5;
+  --accent: #c9b27e; --line: #2c3963; --cool: #6d92c2;
+}

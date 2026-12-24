@@ -1,0 +1,30 @@
+---
+/**
+ * Légendes et zones de la planche Extinction ; l'image vient de src/reel/extinction.ts.
+ * 1 la falaise · 2 la forêt vivante · 3 la couche limite · 4 l'astéroïde · 5 le cratère · 6 la nuit
+ * 7 les fougères et le mammifère · 8 le merle. Les zones (data-part) suivent la falaise de face, étape 0.
+ */
+---
+<svg class="illu illu-extinction" style="--ink:#f8f2e6;--ink-2:#d2c6b4;--bg:#171310;--bg-2:#2a231d;--accent:#ffbe7a;--cool:#b9e08a" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="paleogene" class="trait"><path d="M0 68 L600 60 L600 344 C520 348 460 356 400 354 C300 346 180 344 0 340 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="cretace" class="trait"><path d="M0 354 C180 356 300 360 400 368 C460 370 520 362 600 356 L600 612 L0 612 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="limite-kpg" class="trait"><path d="M0 336 C180 340 300 344 400 352 C460 354 520 346 600 340 L600 358 C520 364 460 372 400 370 C300 362 180 358 0 356 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="triceratops" class="trait"><path d="M362 426 L428 432 L434 384 L446 390 L506 460 L540 510 L526 518 L470 492 L432 470 L440 462 L418 450 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="ammonite" class="trait"><path d="M66 562 C64 538 82 528 100 530 C118 532 126 546 128 562 L156 560 L150 586 C138 606 112 612 92 604 C74 596 66 580 66 562 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="mammifere" class="trait"><path d="M132 186 C146 168 176 168 200 174 C212 182 218 194 224 198 L206 206 L150 206 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="fougeres" class="trait"><path d="M20 62 L30 42 L60 34 L96 42 L146 44 L220 48 L280 36 L330 42 L360 42 L360 66 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="survivants" class="trait"><path d="M390 20 L404 6 L430 10 L452 50 L436 58 L412 54 Z M480 48 L506 22 L530 12 L536 24 L520 54 L500 60 Z" class="f-acc ink acc" stroke-width="2" /><rect x="384" y="0" width="160" height="62" fill="transparent" /></g>
+
+    <g class="no-explore">
+      <g data-only="1"><text x="566" y="196" text-anchor="end" class="lbl">plus récent</text><text x="566" y="540" text-anchor="end" class="lbl">plus ancien</text><path d="M582 190 L582 536 m-5 -8 l5 8 l5 -8" class="ink" /></g>
+      <g data-only="2"><text x="300" y="568" text-anchor="middle" class="lbl acc">la fin du Crétacé</text><text x="300" y="590" text-anchor="middle" class="lbl sm">T. rex et tricératops, au même endroit, au même moment</text></g>
+      <g data-only="3"><text x="300" y="250" text-anchor="middle" class="lbl acc">limite K-Pg : −66 millions d’années</text><text x="300" y="400" text-anchor="middle" class="lbl sm">argile riche en iridium</text></g>
+      <g data-only="4"><text x="580" y="120" text-anchor="end" class="lbl acc">un astéroïde d’environ 10 km</text><text x="580" y="142" text-anchor="end" class="lbl sm">(continents d’aujourd’hui)</text></g>
+      <g data-only="5"><text x="300" y="60" text-anchor="middle" class="lbl acc">Chicxulub : environ 180 km</text><text x="300" y="82" text-anchor="middle" class="lbl sm">Yucatán, Mexique</text></g>
+      <g data-only="6"><text x="300" y="70" text-anchor="middle" class="lbl">poussières et suies voilent le Soleil</text></g>
+      <g data-only="7"><text x="30" y="70" class="lbl acc">le Paléogène commence</text><text x="30" y="560" class="lbl sm">un petit mammifère, sous les jeunes fougères</text></g>
+      <g data-only="8"><text x="570" y="80" text-anchor="end" class="lbl acc">les oiseaux survivent</text></g>
+    </g>
+  </g>
+</svg>

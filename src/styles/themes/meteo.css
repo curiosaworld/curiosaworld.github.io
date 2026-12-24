@@ -1,0 +1,18 @@
+/* XI. Météo & climat — la carte synoptique : papier gris-bleu, isobares, fronts chauds rouges et froids bleus. */
+[data-theme='meteo'] {
+  --bg: #eff2f2; --bg-2: #dfe5e6; --ink: #172630; --ink-2: #4a5a64;
+  --accent: #b0302a; --line: #b6c3c8; --cool: #1d58a3;
+  --font-accent: 'Saira Variable', sans-serif;
+  --font-h2: 'Fraunces Variable', serif;
+  --accent-case: uppercase; --accent-track: 0.06em;
+  --t-axes: 'opsz' 144; --t-wght: 400; --t-track: -0.01em;
+  --grain: 0.2;
+  color-scheme: light;
+}
+/* Soir : l'écran radar. */
+:root[data-night] [data-theme='meteo'], :root[data-night][data-theme='meteo'] {
+  --bg: #0b1519; --bg-2: #122027; --ink: #dce8ec; --ink-2: #9db1ba;
+  --accent: #ff8b7c; --line: #26393f; --cool: #7db6ff;
+  --grain: 0.08;
+  color-scheme: dark;
+}

@@ -1,0 +1,15 @@
+---
+/**
+ * Une section du récit. `etape` pilote l'illustration fixe ;
+ * `vue` (« x y zoom », en unités du dessin) déplace la caméra ;
+ * `niveau` : 1 = L'essentiel, 2 = Comprendre, 3 = Approfondir.
+ */
+import { slugify } from '../lib/sujets';
+interface Props { titre: string; etape?: number; vue?: string; niveau?: 1 | 2 | 3 }
+const { titre, etape, vue, niveau = 1 } = Astro.props;
+const id = slugify(titre);
+---
+<section class="section" id={id} data-level={niveau} data-etape={etape} data-vue={vue}>
+  <h2 id={`h-${id}`}>{titre}</h2>
+  <slot />
+</section>

@@ -1,0 +1,29 @@
+---
+/**
+ * La Terre qui bouge. 1 les plaques vues de l'espace · 2 la dorsale · 3 les bandes magnétiques
+ * 4 la subduction et les séismes · 5 la ceinture de feu · 6 l'Himalaya et ses fossiles marins · 7 la Terre ouverte
+ * La scène est peinte en trois dimensions (src/reel/tectonique.ts). Ici : légendes, et zones (data-part) du schéma, étape 0.
+ */
+---
+<svg class="illu illu-tectonique" style="--ink:#eef7f8;--ink-2:#c3d6dc;--bg:#04121c;--bg-2:#0d2938;--accent:#ffb562;--cool:#8fdcf5" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="manteau" class="trait"><path d="M0 334 L70 322 L176 296 L196 412 L216 412 L232 302 L330 330 L410 336 L500 616 L500 640 L0 640 Z M470 336 L600 332 L600 640 L528 640 L500 420 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="continent-a" class="trait"><path d="M0 192 L92 192 L110 210 L72 228 L84 282 L50 318 L0 326 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="continent-b" class="trait"><path d="M446 190 L500 190 L540 152 L600 190 L600 326 L470 330 L446 306 L462 240 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="plaque-oceanique" class="trait"><path d="M92 288 L180 276 L228 276 L400 288 L440 326 L480 400 L524 616 L498 616 L460 440 L408 334 L330 318 L228 292 L180 292 L80 316 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="bandes" class="trait"><path d="M112 268 L190 252 L190 274 L112 288 Z M218 252 L292 268 L292 286 L218 274 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="dorsale" class="trait"><path d="M184 288 L204 254 L224 288 L214 406 L196 406 Z" class="f-acc ink acc" stroke-width="2" /><rect x="180" y="250" width="48" height="160" fill="transparent" /></g>
+    <g data-part="fosse" class="trait"><path d="M412 262 L462 238 L458 318 L438 330 L416 296 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="seismes" class="trait"><path d="M430 344 L476 332 L512 420 L526 490 L504 504 L484 440 L446 400 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="volcan-arc" class="trait"><path d="M536 160 L556 134 L576 160 L562 370 L556 384 L522 384 L518 362 L542 340 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g class="no-explore">
+      <g data-only="1"><text x="300" y="622" text-anchor="middle" class="lbl">des plaques qui flottent sur le manteau</text></g>
+      <g data-only="2"><text x="300" y="60" text-anchor="middle" class="lbl acc">la dorsale : l’océan s’ouvre</text></g>
+      <g data-only="3"><text x="300" y="60" text-anchor="middle" class="lbl sm">les roches gardent la trace</text><text x="300" y="80" text-anchor="middle" class="lbl sm">du champ magnétique</text></g>
+      <g data-only="4"><text x="24" y="60" text-anchor="start" class="lbl acc">subduction et séismes</text></g>
+      <g data-only="5"><text x="300" y="622" text-anchor="middle" class="lbl">un arc de volcans</text></g>
+      <g data-only="6"><text x="300" y="56" text-anchor="middle" class="lbl">Inde contre Asie : l’Himalaya</text></g>
+      <g data-only="7"><path d="M508 60 L372 176 M462 84 L350 262 M526 108 L306 306" class="ink-2" /><text x="590" y="64" text-anchor="end" class="num">manteau</text><text x="590" y="88" text-anchor="end" class="num">noyau liquide</text><text x="590" y="112" text-anchor="end" class="num">graine</text><text x="300" y="626" text-anchor="middle" class="lbl sm">la graine solide, découverte en 1936</text></g>
+    </g>
+  </g>
+</svg>

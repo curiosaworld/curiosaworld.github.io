@@ -1,0 +1,18 @@
+/* III. Histoire — le papier et l'encre. */
+[data-theme='histoire'] {
+  --bg: #efe3c8; --bg-2: #d9c49a; --ink: #2a2118; --ink-2: #5e4b33;
+  --accent: #8e2a1f; --line: #b9a273; --cool: #375161; --gilt: #a57c2c;
+  --font-accent: 'Bodoni Moda Variable', serif;
+  --font-h2: 'Bodoni Moda Variable', serif;
+  --accent-case: none; --accent-track: 0.02em;
+  --t-axes: 'opsz' 144, 'SOFT' 0, 'WONK' 0; --t-wght: 760; --t-track: -0.02em;
+  --grain: 0.8;
+  color-scheme: light;
+}
+/* Soir : « à la chandelle ». */
+:root[data-night] [data-theme='histoire'], :root[data-night][data-theme='histoire'] {
+  --bg: #1e1913; --bg-2: #2a231a; --ink: #e6d8b8; --ink-2: #b9a784;
+  --accent: #e9755e; --line: #4d4130; --cool: #7fa0b3; --gilt: #b8924a;
+  --grain: 0.2;
+  color-scheme: dark;
+}

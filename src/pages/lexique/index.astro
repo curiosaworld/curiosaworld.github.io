@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getSujets, urlOf, slugify } from '../../lib/sujets';
+import '../../styles/outils.css';
+const sujets = await getSujets();
+// Un même mot expliqué dans plusieurs planches n'apparaît qu'une fois, avec toutes ses planches.
+const mots = new Map<string, { mot: string; def: string; ou: { t: string; u: string }[] }>();
+for (const s of sujets) for (const v of Object.values(s.data.lexique)) {
+  const k = slugify(v.mot);
+  const m = mots.get(k) ?? { mot: v.mot, def: v.def, ou: [] };
+  m.ou.push({ t: s.data.titre, u: urlOf(s) });
+  mots.set(k, m);
+}
+const liste = [...mots.entries()].sort((a, b) => a[0].localeCompare(b[0], 'fr'));
+const lettres = [...new Set(liste.map(([k]) => k[0].toUpperCase()))];
+---
+<Base title="Le lexique" description={`${liste.length} mots expliqués simplement, avec les planches où les retrouver.`} theme="accueil" bodyClass="page-outil">
+  <Fragment slot="current">Le lexique</Fragment>
+  <div class="outil lexique">
+    <header class="o-head">
+      <p class="kicker">Les mots du livre</p>
+      <h1 class="display">Le lexique</h1>
+      <p class="o-intro">{liste.length} mots expliqués simplement, avec les planches où les retrouver.</p>
+    </header>
+    <div class="barre">
+      <label class="champ large"><span>Chercher un mot</span><input type="search" autocomplete="off" /></label>
+      <p class="compte" aria-live="polite">{liste.length} mots</p>
+    </div>
+    <nav class="abc" aria-label="Aller à une lettre">{lettres.map((l) => <a href={`#lettre-${l}`}>{l}</a>)}</nav>
+    {lettres.map((l) => (
+      <section class="lettre" id={`lettre-${l}`}>
+        <h2 class="display">{l}</h2>
+        <dl>
+          {liste.filter(([k]) => k[0].toUpperCase() === l).map(([k, m]) => (
+            <div class="lx" id={k}><dt>{m.mot}</dt><dd>{m.def}</dd><dd class="lx-ou">{m.ou.map((o, i) => <Fragment>{i > 0 && ' · '}<a href={o.u}>{o.t}</a></Fragment>)}</dd></div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+</Base>

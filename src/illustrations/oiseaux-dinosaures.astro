@@ -1,0 +1,118 @@
+---
+/**
+ * L'arbre de parenté des oiseaux, sur une échelle de temps verticale
+ * (y = 600 : −250 millions d'années ; y = 140 : aujourd'hui ; 1,84 unité par million d'années).
+ * 1 l'arbre · 2 le groupe des dinosaures · 3 caractères partagés · 4 la plume, étape par étape
+ * 5 Archaeopteryx · 6 la limite de −66 Ma · 7 aujourd'hui
+ */
+const y = (ma: number) => 140 + ma * 1.84;
+const KPG = y(66);
+const spine = [[80, y(245)], [172, y(230)], [264, y(170)], [356, y(165)], [448, y(155)], [540, y(155)]];
+const branches = [
+  { id: 'crocodiles', x: 80, from: y(245), to: 140, ext: false },
+  { id: 'sauropodes', x: 172, from: y(230), to: KPG, ext: true },
+  { id: 'tyrannosaures', x: 264, from: y(170), to: KPG, ext: true },
+  { id: 'dromeosaures', x: 356, from: y(165), to: KPG, ext: true },
+  { id: 'archaeopteryx', x: 448, from: y(155), to: y(150), ext: true },
+  { id: 'oiseaux', x: 540, from: y(155), to: 140, ext: false },
+];
+const feathers = [
+  'M0 30 L0 -30',
+  'M0 30 L0 0 M0 0 L-10 -28 M0 0 L-3 -30 M0 0 L4 -30 M0 0 L10 -27',
+  'M0 30 L0 -30 M0 -24 L-8 -30 M0 -14 L-9 -22 M0 -4 L-9 -12 M0 6 L-8 -2 M0 -24 L8 -30 M0 -14 L9 -22 M0 -4 L9 -12 M0 6 L8 -2',
+  'M0 30 L0 -32 C-12 -20 -12 6 0 18 C12 6 12 -20 0 -32',
+  'M0 30 L0 -32 C-6 -20 -8 6 0 18 C14 8 16 -18 0 -32',
+];
+---
+<svg class="illu illu-oiseaux" style="--ink:#f8f2e6;--ink-2:#d2c6b4;--bg:#171310;--bg-2:#2a231d;--accent:#ffbe7a;--cool:#8fcbff" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <!-- Échelle de temps -->
+    <g data-only="1" data-explore>
+      <path d={`M24 ${y(250)} L24 140`} class="ink-2 thin" />
+      {[0, 50, 100, 150, 200, 250].map((m) => (
+        <g><path d={`M20 ${y(m)} L28 ${y(m)}`} class="ink-2 thin" /><text x="32" y={y(m) + 4} class="num">{m ? `−${m} Ma` : 'auj.'}</text></g>
+      ))}
+    </g>
+
+    <!-- 2. Le groupe des dinosaures -->
+    <g class="trait" data-s="2">
+      <path d={`M150 ${y(236)} L590 ${y(236)} L590 118 L150 118 Z`} class="f-acc trait" opacity=".08" />
+      <path d={`M150 ${y(236)} L590 ${y(236)} L590 118 L150 118 Z`} class="ink acc thin" stroke-dasharray="5 4" />
+      <text x="580" y={y(236) - 8} text-anchor="end" class="lbl sm acc">dinosaures</text>
+    </g>
+
+    <!-- L'arbre -->
+    <path d={`M${spine.map((p) => p.join(' ')).join(' L')}`} class="ink draw trait" stroke-width="2" pathLength="1" />
+    {branches.map((b, i) => (
+      <g data-part={b.id}><g class="trait">
+        <path d={`M${b.x} ${b.from} L${b.x} ${b.to}`} class={`ink draw ${b.id === 'oiseaux' ? 'acc' : ''}`} stroke-width={b.id === 'oiseaux' ? 3 : 2} pathLength="1" style={`--d:${0.3 + i * 0.15}s`} />
+        <rect x={b.x - 22} y={Math.min(b.to, b.from) - 4} width="44" height={Math.abs(b.from - b.to) + 8} fill="transparent" /></g>
+        {b.ext && <text visibility="hidden" x={b.x} y={b.to - 62} text-anchor="middle" class="lbl sm" data-s="6">†</text>}
+      </g>
+    ))}
+
+    <!-- Silhouettes -->
+    <g data-part="crocodiles" class="trait"><path d="M50 128 C60 120 90 120 104 124 L116 124 L104 128 C90 132 64 134 50 128 Z M62 130 l-3 6 M78 131 l-2 6 M90 130 l2 6" class="f-ink" /></g>
+    <g data-part="sauropodes" class="trait"><path d={`M150 ${KPG - 14} C156 ${KPG - 26} 180 ${KPG - 28} 192 ${KPG - 20} C198 ${KPG - 36} 204 ${KPG - 52} 214 ${KPG - 58} L216 ${KPG - 54} C208 ${KPG - 46} 204 ${KPG - 30} 198 ${KPG - 14} Z M160 ${KPG - 14} l0 8 M188 ${KPG - 14} l0 8 M150 ${KPG - 18} C140 ${KPG - 18} 132 ${KPG - 14} 128 ${KPG - 10}`} class="f-ink" /></g>
+    <g data-part="tyrannosaures" class="trait"><path d={`M240 ${KPG - 26} C250 ${KPG - 34} 270 ${KPG - 34} 280 ${KPG - 30} L294 ${KPG - 34} L292 ${KPG - 26} C286 ${KPG - 22} 278 ${KPG - 20} 270 ${KPG - 20} L266 ${KPG - 8} M254 ${KPG - 22} L250 ${KPG - 8} M240 ${KPG - 26} C232 ${KPG - 24} 226 ${KPG - 20} 222 ${KPG - 16}`} class="f-ink ink" stroke-width="2" /></g>
+    <g data-part="dromeosaures" class="trait"><path d={`M334 ${KPG - 22} C342 ${KPG - 28} 360 ${KPG - 30} 372 ${KPG - 26} L380 ${KPG - 30} L380 ${KPG - 24} C372 ${KPG - 20} 364 ${KPG - 18} 358 ${KPG - 18} L360 ${KPG - 8} M346 ${KPG - 20} L342 ${KPG - 8} M334 ${KPG - 22} C324 ${KPG - 22} 316 ${KPG - 20} 310 ${KPG - 16} M360 ${KPG - 24} l8 6 l-4 2`} class="f-ink ink" stroke-width="1.6" /></g>
+    <g data-part="archaeopteryx" class="trait">
+      <path d={`M430 ${y(150) - 20} C440 ${y(150) - 30} 456 ${y(150) - 30} 464 ${y(150) - 22} L472 ${y(150) - 26} L470 ${y(150) - 20} L462 ${y(150) - 16} C454 ${y(150) - 10} 440 ${y(150) - 12} 430 ${y(150) - 20} Z M444 ${y(150) - 24} C438 ${y(150) - 44} 452 ${y(150) - 50} 466 ${y(150) - 46} C460 ${y(150) - 38} 452 ${y(150) - 30} 448 ${y(150) - 24} Z M430 ${y(150) - 20} L404 ${y(150) - 18} L404 ${y(150) - 14} L430 ${y(150) - 16}`} class="f-ink" />
+    </g>
+    <g data-part="oiseaux" class="trait"><path d="M520 128 C528 118 542 116 552 122 C560 112 574 112 584 120 C572 120 564 124 558 130 L552 130 C544 124 534 124 520 128 Z" class="f-acc" /></g>
+
+    <!-- 3. Caractères partagés : fourchette et os creux -->
+    <g data-s="3" class="trait">
+      {[264, 356, 540].map((x, i) => (
+        <g style={`--d:${i * 0.2}s`}>
+          <path d={`M${x + 12} ${y(120)} L${x + 20} ${y(120) + 16} L${x + 28} ${y(120)}`} class="ink acc" stroke-width="2" />
+          <circle cx={x + 20} cy={y(100)} r="6" class="ink acc" /><circle cx={x + 20} cy={y(100)} r="3" class="ink acc thin" />
+        </g>
+      ))}
+    </g>
+
+    <!-- 4. La plume, étape par étape -->
+    <g data-part="plumes" data-s="4">
+      {feathers.map((d, i) => (
+        <g transform={`translate(${305 + i * 60} 491)`} style={`--d:${i * 0.2}s`}>
+          <path d={d} class="ink acc trait" stroke-width="1.4" fill="none" />
+          <text y="48" text-anchor="middle" class="num" data-only="0" data-explore>{i + 1}</text>
+        </g>
+      ))}
+      <path d="M268 458 L268 552 L582 552 L582 458 Z" fill="transparent" />
+    </g>
+
+    <!-- 6. La limite K-Pg -->
+    <g data-part="limite" class="trait" data-s="6">
+      <path d={`M40 ${KPG} L590 ${KPG}`} class="ink acc" stroke-width="1.6" stroke-dasharray="6 4" />
+      <path d={`M540 ${KPG + 30} L540 ${KPG - 30}`} class="ink acc" stroke-width="5" opacity=".35" />
+    </g>
+
+    <!-- 7. Aujourd'hui -->
+    <g data-only="7" class="trait">
+      {Array.from({ length: 9 }, (_, i) => {
+        const x = 470 + (i % 3) * 36 + (i % 2) * 8, yy = 30 + Math.floor(i / 3) * 24;
+        return <path d={`M${x} ${yy} C${x + 5} ${yy - 6} ${x + 12} ${yy - 7} ${x + 16} ${yy - 3} C${x + 20} ${yy - 8} ${x + 28} ${yy - 8} ${x + 32} ${yy - 3} C${x + 26} ${yy - 2} ${x + 22} ${yy} ${x + 18} ${yy + 3} L${x + 15} ${yy + 3} C${x + 11} ${yy} ${x + 6} ${yy - 1} ${x} ${yy} Z`} class="f-ink" />;
+      })}
+    </g>
+
+    <!-- Légendes -->
+    <g class="no-explore">
+      <g data-only="1">
+        <text x="80" y="104" text-anchor="middle" class="lbl sm">crocodiles</text>
+        <text x="540" y="78" text-anchor="middle" class="lbl sm acc">oiseaux</text>
+        <text x="300" y={y(215)} text-anchor="middle" class="lbl mute">un arbre de famille</text>
+      </g>
+      <g data-only="2"><text x="300" y="592" text-anchor="middle" class="lbl acc">un dinosaure, sur votre balcon</text></g>
+      <g data-only="3"><text x="580" y="52" text-anchor="end" class="lbl acc">fourchette et os creux</text><text x="580" y="74" text-anchor="end" class="lbl sm">déjà chez leurs ancêtres</text></g>
+      <g data-only="4">
+        <text x="300" y="60" text-anchor="middle" class="lbl acc">du filament à la plume de vol</text>
+        <text x="300" y="82" text-anchor="middle" class="lbl sm">Sinosauropteryx, un dinosaure tout en filaments</text>
+        {feathers.map((d, i) => <g transform={`translate(${120 + i * 90} 556)`}><path d={d} class="ink acc" stroke-width="1.8" fill="none" /><text y="54" text-anchor="middle" class="num">{i + 1}</text></g>)}
+      </g>
+      <g data-only="5"><text x="20" y="34" class="lbl acc">Archaeopteryx</text><text x="20" y="56" class="lbl sm">−150 Ma · découvert en 1861</text></g>
+      <g data-only="6"><text x="300" y="70" text-anchor="middle" class="lbl acc">−66 Ma : une seule lignée passe</text></g>
+      <g data-only="7"><text x="300" y="80" text-anchor="middle" class="lbl acc">environ 11 000 espèces</text></g>
+    </g>
+  </g>
+</svg>

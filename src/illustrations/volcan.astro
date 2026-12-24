@@ -1,0 +1,28 @@
+---
+/**
+ * Un stratovolcan ouvert. 1 le cône et ses couches · 2 le magma et ses bulles · 3 la coulée de lave
+ * 4 l'explosion et ses éclairs · 5 la nuée ardente · 6 la station de mesure · 7 le voile dans la stratosphère
+ * La scène est peinte en trois dimensions (src/reel/volcan.ts). Ici : légendes, et zones (data-part) du schéma, étape 0.
+ */
+---
+<svg class="illu illu-volcan" style="--ink:#eef7f8;--ink-2:#c3d6dc;--bg:#04121c;--bg-2:#0d2938;--accent:#ffb562;--cool:#8fdcf5" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="cone" class="trait"><path d="M270 152 C210 270 110 344 0 372 L0 382 L360 412 L390 414 L342 200 L324 152 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="filon" class="trait"><path d="M150 318 L164 316 L218 430 L204 438 Z M220 244 L232 240 L288 304 L284 318 Z" class="f-acc ink acc" stroke-width="2" /><rect x="146" y="310" width="76" height="126" fill="transparent" /><rect x="216" y="236" width="64" height="80" fill="transparent" /></g>
+    <g data-part="cheminee" class="trait"><path d="M282 156 L310 156 L310 432 L284 432 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="chambre" class="trait"><path d="M146 498 C160 452 210 440 280 434 L336 430 L346 524 L290 530 L200 530 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="coulee" class="trait"><path d="M344 218 L374 234 L432 340 L444 390 L418 388 L410 340 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="panache" class="trait"><path d="M272 0 L384 0 L336 112 L314 136 L284 136 L276 90 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="nuee" class="trait"><path d="M264 136 L276 152 L186 264 L64 346 L32 342 L40 306 L126 266 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="cratere" class="trait"><path d="M268 134 L328 134 L318 160 L280 160 Z" class="f-acc ink acc" stroke-width="2" /><rect x="264" y="130" width="68" height="34" fill="transparent" /></g>
+    <g class="no-explore">
+      <g data-only="1"><text x="24" y="64" text-anchor="start" class="lbl">un stratovolcan</text><text x="24" y="86" text-anchor="start" class="lbl sm">couches de lave et de cendres</text></g>
+      <g data-only="2"><text x="300" y="592" text-anchor="middle" class="lbl">chambre magmatique</text><text x="300" y="614" text-anchor="middle" class="lbl sm">700 à 1 200 °C</text></g>
+      <g data-only="3"><text x="300" y="60" text-anchor="middle" class="lbl acc">coulée de lave</text></g>
+      <g data-only="4"><text x="24" y="64" text-anchor="start" class="lbl">panache de cendres</text><text x="24" y="86" text-anchor="start" class="lbl sm">jusqu’à des dizaines</text><text x="24" y="106" text-anchor="start" class="lbl sm">de kilomètres</text></g>
+      <g data-only="5"><text x="24" y="64" text-anchor="start" class="lbl acc">nuée ardente</text><text x="24" y="86" text-anchor="start" class="lbl sm">plus de 100 km/h</text></g>
+      <g data-only="6"><text x="284" y="350" text-anchor="middle" class="lbl sm acc">sismographe</text></g>
+      <g data-only="7"><text x="300" y="592" text-anchor="middle" class="lbl acc">un voile de gouttelettes</text><text x="300" y="614" text-anchor="middle" class="lbl sm acc">soufrées, très haut</text></g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+---
+/**
+ * Les nuages. 1 la vapeur · 2 l’air s’élève · 3 la naissance · 4 les gouttelettes · 5 les étages du ciel · 6 la pluie · 7 le géant
+ * La scène est en trois dimensions (src/reel/nuages.ts). Ici : légendes, et zones (data-part) du schéma, étape 0.
+ */
+---
+<svg class="illu illu-nuages" style="--ink:#eef7f8;--ink-2:#c3d6dc;--bg:#0a0d14;--bg-2:#1a2430;--accent:#ffb978;--cool:#93d8f5" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="sol" class="trait"><path d="M0 556 L600 556 L600 640 L0 640 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="ascendance" class="trait"><path d="M124 488 L222 488 L254 560 L104 560 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="cirrus" class="trait"><path d="M62 196 L322 196 L322 278 L62 278 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="altocumulus" class="trait"><path d="M0 372 A152 50 0 1 1 304 372 A152 50 0 1 1 0 372 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="stratus" class="trait"><path d="M0 526 L112 534 L112 556 L0 556 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="cumulus" class="trait"><path d="M106 482 L110 458 L138 438 L160 416 L190 414 L212 440 L242 460 L240 482 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="cumulonimbus" class="trait"><path d="M318 206 L350 160 L430 145 L600 150 L600 492 L296 490 L292 440 L310 360 L362 340 L378 260 L330 236 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="goutte" class="trait"><path d="M440 212 A62 62 0 1 1 564 212 A62 62 0 1 1 440 212 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g class="no-explore">
+      <g data-only="1"><text x="300" y="96" text-anchor="middle" class="lbl">la vapeur est invisible</text></g>
+      <g data-only="2"><text x="300" y="48" text-anchor="middle" class="lbl">l’air chaud monte et se refroidit</text></g>
+      <g data-only="3"><text x="300" y="60" text-anchor="middle" class="lbl">les gouttelettes naissent</text><path d="M20 408 L580 408" stroke="#fff" stroke-width="1.4" stroke-dasharray="6 6" /><text x="300" y="434" text-anchor="middle" class="lbl sm">base plate : le seuil</text></g>
+      <g data-only="4"><text x="300" y="48" text-anchor="middle" class="lbl">elles tombent très lentement</text><path d="M118 300 L142 268" stroke="#fff" stroke-width="1.4" /><text x="150" y="262" class="lbl sm">gouttelette</text><text x="300" y="616" text-anchor="middle" class="lbl sm">une goutte = un million de gouttelettes</text></g>
+      <g data-only="5"><text x="410" y="40" text-anchor="middle" class="lbl sm">cirrus, de glace</text><text x="300" y="250" text-anchor="middle" class="lbl sm">altocumulus</text><text x="90" y="440" text-anchor="middle" class="lbl sm">stratus</text><text x="500" y="398" text-anchor="middle" class="lbl sm">cumulus</text></g>
+      <g data-only="6"><text x="300" y="60" text-anchor="middle" class="lbl">la pluie</text></g>
+      <g data-only="7"><path d="M20 112 L580 112" stroke="#fff" stroke-width="1.4" stroke-dasharray="6 6" /><text x="24" y="102" class="num">tropopause</text><text x="570" y="96" text-anchor="end" class="lbl">l’enclume</text><text x="300" y="520" text-anchor="middle" class="lbl">cumulonimbus</text></g>
+    </g>
+  </g>
+</svg>

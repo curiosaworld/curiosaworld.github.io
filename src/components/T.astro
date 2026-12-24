@@ -1,0 +1,6 @@
+---
+/** Un terme du lexique : souligné en pointillés, sa définition s'ouvre en bulle. */
+interface Props { k: string }
+const { k } = Astro.props;
+---
+<span class="terme" tabindex="0" data-k={k} aria-describedby={`def-${k}`}><slot /></span>

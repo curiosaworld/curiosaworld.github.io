@@ -1,0 +1,283 @@
+---
+import '../styles/global.css';
+import Search from '../components/Search.astro';
+import Menu from '../components/Menu.astro';
+import Reglages from '../components/Reglages.astro';
+import { THEMES } from '../data/themes';
+
+interface Props {
+  title: string;
+  description: string;
+  theme: 'accueil' | import('../data/themes').ThemeId;
+  bodyClass?: string;
+  /** Image d'aperçu pour le partage (1200 × 630), générée par scripts/og.mjs. */
+  image?: string;
+}
+const { title, description: brute, theme, bodyClass, image = '/og/accueil.jpg' } = Astro.props;
+// Les moteurs de recherche coupent vers 160 caractères : on s'arrête à la fin d'une phrase ou d'un mot.
+const court = (t: string, max = 158) => {
+  if (t.length <= max) return t;
+  const c = t.slice(0, max);
+  const phrase = c.lastIndexOf('. ');
+  return phrase > 70 ? c.slice(0, phrase + 1) : `${c.slice(0, c.lastIndexOf(' ')).replace(/[,;:]$/, '')}…`;
+};
+const description = court(brute);
+const absolu = (p: string) => new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + p, Astro.site).href;
+const canonique = new URL(Astro.url.pathname, Astro.site).href;
+const themeColor = { accueil: '#f6f3ee', espace: '#0b1026', corps: '#f4ebdc', histoire: '#efe3c8', terre: '#e6d3ae', oceans: '#e6eeeb', chimie: '#f3f1ea', inventions: '#143c66', volcans: '#ebe6e1', lumiere: '#131219', vivant: '#f5f1f5', meteo: '#eff2f2', 'et-si': '#0d1c20' }[theme];
+const fullTitle = title === 'CURIOSA' ? 'CURIOSA — l’encyclopédie vivante' : `${title} · CURIOSA`;
+---
+<!doctype html>
+<html lang="fr" data-theme={theme} data-depth="2">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="CURIOSA" />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={absolu(image)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonique} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`/fonts/literata-latin-wght-${bodyClass === 'page-accueil' ? 'italic' : 'normal'}.woff2`} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Préférences appliquées avant le premier affichage : pas de flash.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var n = localStorage.getItem('curiosa-soir');
+          if (n === '1' || (n === null && matchMedia('(prefers-color-scheme: dark)').matches)) d.setAttribute('data-night', '');
+          var p = localStorage.getItem('curiosa-profondeur');
+          if (p === '1' || p === '2' || p === '3') d.setAttribute('data-depth', p);
+          var r = JSON.parse(localStorage.getItem('curiosa-reglages') || '{}');
+          for (var k in r) if (r[k]) d.setAttribute('data-' + k, r[k] === true ? '' : r[k]);
+        } catch (e) {}
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <defs>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--ink)" stroke-width="0.8" />
+        </pattern>
+        <pattern id="hatch-fine" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+          <line x1="0" y1="0" x2="0" y2="3.2" style="stroke:var(--ink)" stroke-width="0.55" />
+        </pattern>
+        <pattern id="hatch-cross" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M0 0V5M0 0H5" style="stroke:var(--ink)" stroke-width="0.6" />
+        </pattern>
+        <pattern id="hatch-acc" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="4" style="stroke:var(--accent)" stroke-width="1.1" />
+        </pattern>
+        <pattern id="hatch-cool" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <line x1="0" y1="0" x2="0" y2="4" style="stroke:var(--cool)" stroke-width="1.1" />
+        </pattern>
+        <pattern id="stipple" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="0.0" cy="10.3" r="0.57" style="fill:var(--ink)" /><circle cx="1.0" cy="19.8" r="0.61" style="fill:var(--ink)" /><circle cx="11.9" cy="10.8" r="0.64" style="fill:var(--ink)" /><circle cx="6.5" cy="5.0" r="0.74" style="fill:var(--ink)" /><circle cx="3.2" cy="8.7" r="0.69" style="fill:var(--ink)" /><circle cx="19.0" cy="8.8" r="0.48" style="fill:var(--ink)" /><circle cx="5.0" cy="16.9" r="0.69" style="fill:var(--ink)" /><circle cx="12.8" cy="11.0" r="0.54" style="fill:var(--ink)" /><circle cx="7.1" cy="18.3" r="0.45" style="fill:var(--ink)" /></pattern>
+        <pattern id="stipple-line" width="6" height="6" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.6" style="fill:var(--line)" />
+          <circle cx="4.5" cy="4.5" r="0.5" style="fill:var(--line)" />
+        </pattern>
+        <radialGradient id="glow">
+          <stop offset="0" style="stop-color:var(--accent)" stop-opacity="0.9" />
+          <stop offset="1" style="stop-color:var(--accent)" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="glow-cool">
+          <stop offset="0" style="stop-color:var(--cool)" stop-opacity="0.75" />
+          <stop offset="1" style="stop-color:var(--cool)" stop-opacity="0" />
+        </radialGradient>
+        <!-- Dégradés de matière, partagés par les planches -->
+        <linearGradient id="g-flame" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#fff4c9" />
+          <stop offset="0.35" stop-color="#ffc94a" />
+          <stop offset="0.75" stop-color="#f08a24" />
+          <stop offset="1" stop-color="#d9531e" stop-opacity="0.85" />
+        </linearGradient>
+        <radialGradient id="g-halo-warm">
+          <stop offset="0" stop-color="#ffd27a" stop-opacity="0.75" />
+          <stop offset="0.45" stop-color="#ffb347" stop-opacity="0.22" />
+          <stop offset="1" stop-color="#ffb347" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="g-lava" cx="0.5" cy="0.35" r="0.7">
+          <stop offset="0" stop-color="#ffd36b" />
+          <stop offset="0.35" stop-color="#f2702c" />
+          <stop offset="1" stop-color="#8f2614" />
+        </radialGradient>
+        <linearGradient id="g-lava-v" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffb347" />
+          <stop offset="0.5" stop-color="#ef6a2a" />
+          <stop offset="1" stop-color="#a8331a" />
+        </linearGradient>
+        <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--cool)" stop-opacity="0.32" />
+          <stop offset="1" style="stop-color:var(--cool)" stop-opacity="0.05" />
+        </linearGradient>
+        <linearGradient id="g-shade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" style="stop-color:var(--ink)" stop-opacity="0.16" />
+          <stop offset="0.35" style="stop-color:var(--ink)" stop-opacity="0" />
+          <stop offset="0.7" style="stop-color:var(--ink)" stop-opacity="0.04" />
+          <stop offset="1" style="stop-color:var(--ink)" stop-opacity="0.22" />
+        </linearGradient>
+        <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--accent)" stop-opacity="0" />
+          <stop offset="1" style="stop-color:var(--accent)" stop-opacity="0.14" />
+        </linearGradient>
+        <radialGradient id="g-light">
+          <stop offset="0" stop-color="#fff1b8" stop-opacity="0.95" />
+          <stop offset="0.3" stop-color="#ffd54f" stop-opacity="0.45" />
+          <stop offset="1" stop-color="#ffd54f" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="g-temp" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" style="stop-color:var(--cool)" stop-opacity="0.35" />
+          <stop offset="0.3" style="stop-color:var(--accent)" stop-opacity="0.3" />
+          <stop offset="0.6" style="stop-color:var(--accent)" stop-opacity="0.25" />
+          <stop offset="1" style="stop-color:var(--cool)" stop-opacity="0.45" />
+        </linearGradient>
+        <linearGradient id="g-sunset" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fffbe8" />
+          <stop offset="0.45" stop-color="#ffd27a" />
+          <stop offset="1" stop-color="#ec6a2c" />
+        </linearGradient>
+        <linearGradient id="g-cloud-base" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5b6f82" stop-opacity="0" />
+          <stop offset="1" stop-color="#5b6f82" stop-opacity="0.35" />
+        </linearGradient>
+        <linearGradient id="g-sky-blue" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7fa6cf" stop-opacity="0.55" />
+          <stop offset="0.7" stop-color="#bcd3e6" stop-opacity="0.35" />
+          <stop offset="1" stop-color="#f3e7cf" stop-opacity="0.4" />
+        </linearGradient>
+        <linearGradient id="g-storm" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#56657a" stop-opacity="0.5" />
+          <stop offset="1" stop-color="#9aa8b4" stop-opacity="0.25" />
+        </linearGradient>
+        <radialGradient id="g-sphere" cx="0.34" cy="0.3" r="0.8">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />
+          <stop offset="0.32" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="0.72" stop-color="#000000" stop-opacity="0.16" />
+          <stop offset="1" stop-color="#000000" stop-opacity="0.5" />
+        </radialGradient>
+        <radialGradient id="g-sphere-nuit" cx="0.3" cy="0.32" r="0.85">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.35" />
+          <stop offset="0.3" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="0.62" stop-color="#000000" stop-opacity="0.3" />
+          <stop offset="1" stop-color="#000000" stop-opacity="0.8" />
+        </radialGradient>
+        <linearGradient id="g-cyl" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#000000" stop-opacity="0.3" />
+          <stop offset="0.24" stop-color="#ffffff" stop-opacity="0.3" />
+          <stop offset="0.48" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="0.82" stop-color="#000000" stop-opacity="0.12" />
+          <stop offset="1" stop-color="#000000" stop-opacity="0.36" />
+        </linearGradient>
+        <radialGradient id="g-sun" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff8dc" />
+          <stop offset="0.7" stop-color="#ffd36b" />
+          <stop offset="0.93" stop-color="#f6a23c" />
+          <stop offset="1" stop-color="#d9662a" />
+        </radialGradient>
+        <linearGradient id="g-deep" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7cc9d6" />
+          <stop offset="0.03" stop-color="#3b97ad" />
+          <stop offset="0.12" stop-color="#1b6481" />
+          <stop offset="0.3" stop-color="#0c3b55" />
+          <stop offset="0.55" stop-color="#061f31" />
+          <stop offset="1" stop-color="#02080f" />
+        </linearGradient>
+        <linearGradient id="g-ray" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e9fbff" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#e9fbff" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="g-bio">
+          <stop offset="0" stop-color="#bff6ff" stop-opacity="1" />
+          <stop offset="0.35" stop-color="#6fe3ff" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#6fe3ff" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="g-ventre" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#000000" stop-opacity="0.32" />
+          <stop offset="0.45" stop-color="#000000" stop-opacity="0" />
+          <stop offset="0.7" stop-color="#ffffff" stop-opacity="0.12" />
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0.4" />
+        </linearGradient>
+        <linearGradient id="g-sediment" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a4a52" />
+          <stop offset="0.12" stop-color="#202b31" />
+          <stop offset="1" stop-color="#0b1014" />
+        </linearGradient>
+        <filter id="blur-s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" /></filter>
+        <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" />
+          <feDisplacementMap in="SourceGraphic" scale="2.4" />
+        </filter>
+      </defs>
+    </svg>
+
+    <header class="runhead">
+      <a class="brand" href="/" aria-label="CURIOSA, accueil">CURIOSA</a>
+      <button class="tool" type="button" popovertarget="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <span class="label">Sommaire</span>
+      </button>
+      <p class="current"><slot name="current" /></p>
+      <div class="tools">
+        <slot name="outils" />
+        <button class="tool" type="button" data-open-search aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span class="label">Rechercher</span>
+        </button>
+        <button class="tool" type="button" popovertarget="reglages">
+          <span class="aa" aria-hidden="true">Aa</span><span class="label">Confort</span>
+        </button>
+        <button class="tool" type="button" data-night-toggle aria-pressed="false">
+          <svg class="i-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+          <svg class="i-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+          <span class="label">Lecture du soir</span>
+        </button>
+      </div>
+      <div class="progress" aria-hidden="true"></div>
+    </header>
+    <Menu />
+    <Reglages />
+    <slot name="panneaux" />
+
+    <slot name="backdrop" />
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer class="colophon">
+      <div class="co-marque"><p class="co-nom">CURIOSA</p><p>Un livre où chaque page en ouvre une autre. Illustrations dessinées en code, sources citées au bas de chaque planche.</p></div>
+      <nav aria-label="Univers"><p class="kicker">Univers</p><ul class="co-deux">{THEMES.map((t) => <li><a href={`/${t.id}/`}>{t.court}</a></li>)}</ul></nav>
+      <nav aria-label="Explorer autrement"><p class="kicker">Explorer</p><ul>
+        <li><a href="/planches/">Toutes les planches</a></li><li><a href="/frise/">La grande frise</a></li><li><a href="/echelles/">Comparateur d’échelles</a></li><li><a href="/liens/">La carte des liens</a></li><li><a href="/lexique/">Le lexique</a></li><li><a href="/a-propos/">Mode d’emploi</a></li>
+      </ul></nav>
+    </footer>
+
+    <Search />
+
+    <div class="bulle" role="tooltip" id="bulle" aria-hidden="true">
+      <svg class="b-picto" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></svg>
+      <span class="b-mot"></span><span class="b-def"></span>
+    </div>
+
+    <script>
+      import '../scripts/chrome';
+      import '../scripts/reglages';
+    </script>
+  </body>
+</html>

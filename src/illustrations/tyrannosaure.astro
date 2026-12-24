@@ -1,0 +1,27 @@
+---
+/**
+ * Légendes et zones de la planche T. rex ; l'image vient de src/reel/tyrannosaure.ts.
+ * 1 l'animal et l'humain · 2 le squelette · 3 la gueule · 4 les bras · 5 la course · 6 les sens · 7 la coupe d'os
+ * Les zones (data-part) suivent la vue d'ensemble, étape 0.
+ */
+---
+<svg class="illu illu-trex" style="--ink:#f8f2e6;--ink-2:#d2c6b4;--bg:#171310;--bg-2:#2a231d;--accent:#ffbe7a;--cool:#b9e08a" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="corps" class="trait"><path d="M98 250 C130 256 150 270 180 264 C230 260 270 258 300 268 C340 282 380 292 430 298 C490 304 550 308 600 308 L600 312 C540 322 480 324 430 326 C380 332 340 340 300 344 C280 354 240 362 200 362 C170 360 146 352 138 338 C128 318 110 306 96 294 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="jambes" class="trait"><path d="M218 352 C214 372 226 392 262 408 C262 424 254 440 246 452 L208 462 L212 467 L262 466 L300 460 L298 440 C308 424 312 412 306 400 C300 384 292 366 288 350 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="bras" class="trait"><path d="M146 372 L154 354 L176 346 L196 350 L190 360 L168 362 L156 374 Z" class="f-acc ink acc" stroke-width="2" /><circle cx="170" cy="360" r="20" fill="transparent" /></g>
+    <g data-part="crane" class="trait"><path d="M20 260 C30 250 60 246 78 246 C92 246 102 256 102 272 C100 288 88 294 72 292 L34 290 C24 286 18 272 20 260 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="dents" class="trait"><path d="M24 274 C40 280 60 282 80 278 L80 290 C60 294 40 292 28 288 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="humain" class="trait"><path d="M484 388 L498 386 L500 400 L502 430 L498 482 L484 482 L482 430 L480 404 Z" class="f-acc ink acc" stroke-width="2" /><rect x="470" y="378" width="42" height="110" fill="transparent" /></g>
+
+    <g class="no-explore">
+      <g data-only="1"><text x="300" y="44" text-anchor="middle" class="lbl">à l’échelle d’un humain</text><text x="300" y="592" text-anchor="middle" class="lbl acc">environ 12 m, du museau à la queue</text></g>
+      <g data-only="2"><text x="300" y="560" text-anchor="middle" class="lbl acc">un squelette d’oiseau… géant</text><text x="300" y="582" text-anchor="middle" class="lbl sm">fourchette, os creux, trois orteils</text></g>
+      <g data-only="3"><text x="30" y="70" class="lbl acc">des dents comme</text><text x="30" y="92" class="lbl acc">des bananes</text><text x="30" y="116" class="lbl sm">jusqu’à 30 cm avec la racine</text></g>
+      <g data-only="4"><text x="300" y="592" text-anchor="middle" class="lbl acc">bras d’environ 1 m</text><text x="300" y="614" text-anchor="middle" class="lbl sm">deux doigts, très musclés</text></g>
+      <g data-only="5"><text x="300" y="566" text-anchor="middle" class="lbl acc">≈ 20 km/h au plus ?</text></g>
+      <g data-only="6"><text x="30" y="70" class="lbl acc">odorat exceptionnel</text><text x="30" y="92" class="lbl sm">et vision en relief</text></g>
+      <g data-only="7"><text x="30" y="70" class="lbl acc">un os, des cernes</text><text x="30" y="92" class="lbl sm">un par année de vie</text></g>
+    </g>
+  </g>
+</svg>

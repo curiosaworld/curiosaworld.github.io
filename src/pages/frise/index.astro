@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import { THEMES, themeById } from '../../data/themes';
+import { getSujets, urlOf } from '../../lib/sujets';
+import { annee, EPOQUES } from '../../lib/dates';
+import '../../styles/outils.css';
+
+const sujets = await getSujets();
+const dates = sujets
+  .flatMap((s) => s.data.frise.map((f) => ({ ...f, s, an: annee(f.date) })))
+  .sort((a, b) => a.an - b.an)
+  // Une même date racontée dans deux planches avec les mêmes mots n'apparaît qu'une fois.
+  .filter((d, i, tous) => tous.findIndex((x) => x.date === d.date && x.texte === d.texte) === i);
+const epoques = EPOQUES.map((e, i) => ({ ...e, liste: dates.filter((d) => d.an < e.avant && d.an >= (i ? EPOQUES[i - 1].avant : -Infinity)) })).filter((e) => e.liste.length);
+---
+<Base title="La grande frise" description="Toutes les dates de CURIOSA réunies sur une seule ligne du temps, à filtrer par univers." theme="accueil" bodyClass="page-outil">
+  <Fragment slot="current">La grande frise</Fragment>
+  <div class="outil">
+    <header class="o-head">
+      <p class="kicker">Un outil du livre</p>
+      <h1 class="display">La grande frise</h1>
+      <p class="o-intro">{dates.length} dates venues de {sujets.length} planches, rangées sur une seule ligne. Les distances ne sont pas à l’échelle : le temps profond écraserait tout le reste.</p>
+    </header>
+
+    <div class="filtres" role="group" aria-label="Filtrer par univers">
+      <button type="button" aria-pressed="true" data-f="">Tout</button>
+      {THEMES.map((t) => (<button type="button" aria-pressed="false" data-f={t.id}><i data-theme={t.id} aria-hidden="true"></i>{t.court}</button>))}
+    </div>
+    <p class="compte" aria-live="polite"></p>
+
+    <nav class="sauts" aria-label="Aller à une époque">
+      {epoques.map((e) => <a href={`#${e.id}`}>{e.nom}</a>)}
+    </nav>
+
+    {epoques.map((e) => (
+      <section class="epoque" id={e.id}>
+        <h2 class="display">{e.nom}</h2>
+        <ol class="tl">
+          {e.liste.map((d) => (
+            <li data-t={d.s.data.theme}>
+              <span class="tl-date">{d.date}</span>
+              <i class="tl-dot" data-theme={d.s.data.theme} aria-hidden="true"></i>
+              <div>
+                <p>{d.texte}</p>
+                <a href={urlOf(d.s)}>{themeById(d.s.data.theme).court} · {d.s.data.titre} →</a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<script>
+  const boutons = [...document.querySelectorAll<HTMLButtonElement>('.filtres button')];
+  const items = [...document.querySelectorAll<HTMLElement>('.tl li')];
+  const choisis = new Set<string>();
+  const maj = () => {
+    let n = 0;
+    items.forEach((li) => { li.hidden = choisis.size > 0 && !choisis.has(li.dataset.t!); if (!li.hidden) n++; });
+    document.querySelectorAll<HTMLElement>('.epoque').forEach((e) => (e.hidden = !e.querySelector('li:not([hidden])')));
+    document.querySelectorAll<HTMLAnchorElement>('.sauts a').forEach((a) => (a.hidden = document.querySelector<HTMLElement>(a.getAttribute('href')!)!.hidden));
+    boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f ? choisis.has(b.dataset.f) : !choisis.size)));
+    document.querySelector('.compte')!.textContent = `${n} dates affichées`;
+  };
+  boutons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f!;
+    if (!f) choisis.clear(); else if (choisis.has(f)) choisis.delete(f); else choisis.add(f);
+    maj();
+  }));
+  maj();
+</script>

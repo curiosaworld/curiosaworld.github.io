@@ -1,0 +1,31 @@
+---
+/**
+ * Un nuage dessiné à l'encre : contour d'un seul trait autour des bulles,
+ * ombre en bas, reflets en haut, base plate.
+ */
+import { nuage } from './geo';
+interface Props {
+  x: number; y: number; w: number; h: number; seed?: number; n?: number;
+  forme?: 'cumulus' | 'tour' | 'nappe'; haut?: string; bas?: string; trait?: number; base?: boolean; class?: string;
+}
+const { trait = 1.8, base = true, class: cls, ...o } = Astro.props;
+const bulles = nuage(o);
+const id = `nb-${o.seed ?? 3}-${Math.round(o.x)}-${Math.round(o.y)}`;
+const bas = o.y;
+// La base plate ne déborde pas du nuage : on la limite aux bulles qui touchent le sol du nuage.
+const touche = bulles.filter((b) => b.cy + b.r > bas);
+const x0 = Math.min(...touche.map((b) => b.cx - Math.sqrt(Math.max(0, b.r * b.r - (bas - b.cy) ** 2))));
+const x1 = Math.max(...touche.map((b) => b.cx + Math.sqrt(Math.max(0, b.r * b.r - (bas - b.cy) ** 2))));
+---
+<g class:list={['nuage', cls]}>
+  <clipPath id={id}><rect x={o.x - o.w} y={o.y - o.h * 2} width={o.w * 3} height={o.h * 2 + (base ? 0 : o.h)} /></clipPath>
+  <clipPath id={`${id}-b`}>{bulles.map((b) => <circle cx={b.cx.toFixed(1)} cy={b.cy.toFixed(1)} r={b.r.toFixed(1)} />)}</clipPath>
+  <g clip-path={`url(#${id})`}>
+    <!-- Contour : chaque bulle, un peu plus grande et couleur d'encre, sous les bulles claires -->
+    {bulles.map((b) => <circle cx={b.cx.toFixed(1)} cy={b.cy.toFixed(1)} r={(b.r + trait).toFixed(1)} class="f-ink" />)}
+    {bulles.map((b) => <circle cx={b.cx.toFixed(1)} cy={b.cy.toFixed(1)} r={b.r.toFixed(1)} fill={b.fill} />)}
+    {bulles.filter((b) => b.hl).map((b) => <circle cx={(b.cx - b.r * 0.28).toFixed(1)} cy={(b.cy - b.r * 0.3).toFixed(1)} r={(b.r * 0.5).toFixed(1)} fill="#ffffff" opacity=".38" />)}
+    {base && <rect x={o.x - o.w} y={bas - o.h * 0.22} width={o.w * 3} height={o.h * 0.22} fill="url(#g-cloud-base)" clip-path={`url(#${id}-b)`} />}
+  </g>
+  {base && touche.length > 0 && <path d={`M${(x0 - trait).toFixed(1)} ${bas} L${(x1 + trait).toFixed(1)} ${bas}`} class="ink" stroke-width={trait} stroke-linecap="round" />}
+</g>

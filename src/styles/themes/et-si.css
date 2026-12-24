@@ -1,0 +1,17 @@
+/* XII. Et si… ? — le monde à un détail près : nuit de pétrole, lueur de braise, et une place vide dans le ciel. */
+[data-theme='et-si'] {
+  --bg: #0d1c20; --bg-2: #15292e; --ink: #ecebe2; --ink-2: #a8bcbd;
+  --accent: #ff9d78; --line: #2e4a50; --cool: #8ad2d0;
+  --font-accent: 'Cormorant Variable', serif;
+  --font-h2: 'Fraunces Variable', serif;
+  --accent-case: none; --accent-track: 0.01em;
+  --t-axes: 'opsz' 144, 'SOFT' 100, 'WONK' 1; --t-wght: 320; --t-track: -0.015em;
+  --grain: 0.06;
+  color-scheme: dark;
+}
+/* Soir : la nuit sans Lune. */
+:root[data-night] [data-theme='et-si'], :root[data-night][data-theme='et-si'] {
+  --bg: #071013; --bg-2: #0e1b1f; --ink: #e2e1d8; --ink-2: #99adae;
+  --accent: #f2906b; --line: #22383d; --cool: #7cc0be;
+  --grain: 0.04;
+}

@@ -1,0 +1,49 @@
+---
+/** Grande scène animée qui ouvre un univers : image fixe tout de suite, 3D ensuite (src/reel/ouvertures/<univers>.ts). */
+export const OUVERTURES = ['terre', 'oceans', 'volcans', 'corps', 'vivant', 'histoire', 'inventions', 'espace', 'lumiere', 'meteo', 'chimie', 'et-si'];
+interface Props { univers: string }
+const { univers } = Astro.props;
+---
+<div class="ouverture-univers">
+  <div class="ouverture-scene" data-scene={univers} aria-hidden="true">
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, h = document.currentScript.parentNode, i = new Image();
+        var poser = function () { if (!h.classList.contains('en-3d')) i.src = '/reel/ouverture-' + h.dataset.scene + '-' + (innerWidth < innerHeight ? 'portrait' : 'paysage') + '-' + (d.hasAttribute('data-night') ? 'soir' : 'jour') + '.webp'; };
+        i.alt = ''; i.fetchPriority = 'high'; poser(); h.appendChild(i);
+        new MutationObserver(poser).observe(d, { attributes: true, attributeFilter: ['data-night'] }); addEventListener('resize', poser);
+      })();
+    </script>
+    <noscript><img src={`/reel/ouverture-${univers}-paysage-jour.webp`} alt="" /></noscript>
+  </div>
+  <slot />
+</div>
+<script>
+  import '../scripts/accueil-scene';
+</script>
+<style>
+  .ouverture-univers { --ink: #fdf6ea; --ink-2: #ebe2d6; --accent: #ffc58f; --line: #ffffff55; --bg: #17130d; --voile: 16 12 6; color: var(--ink); position: relative; isolation: isolate; min-height: min(100svh, 66rem); padding: calc(var(--head-h) + 9vh) var(--gutter) 16vh; text-shadow: 0 1px 16px rgb(12 9 4 / 0.65); }
+  .ouverture-univers:has([data-scene="oceans"]) { --voile: 2 22 34; }
+  .ouverture-univers:has([data-scene="corps"]) { --voile: 24 9 10; }
+  .ouverture-univers:has([data-scene="histoire"]) { --voile: 30 18 6; }
+  .ouverture-univers:has([data-scene="inventions"]) { --voile: 14 12 12; }
+  .ouverture-univers:has([data-scene="espace"]) { --voile: 4 6 14; }
+  .ouverture-univers:has([data-scene="lumiere"]) { --voile: 12 18 24; }
+  .ouverture-univers:has([data-scene="meteo"]) { --voile: 14 20 32; }
+  .ouverture-univers:has([data-scene="chimie"]) { --voile: 18 10 6; }
+  .ouverture-univers:has([data-scene="et-si"]) { --voile: 5 9 16; }
+  .ouverture-univers:has([data-scene="vivant"]) { --voile: 3 22 28; }
+  .ouverture-scene { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: linear-gradient(#3b4a44, #2a2318); -webkit-mask-image: linear-gradient(#000 88%, transparent 100%); mask-image: linear-gradient(#000 88%, transparent 100%); }
+  .ouverture-scene :global(:is(img, canvas)) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .ouverture-scene :global(canvas) { opacity: 0; transition: opacity 1.4s; }
+  .ouverture-scene:global(.en-3d) :global(canvas) { opacity: 1; }
+  .ouverture-univers::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(100deg, rgb(var(--voile) / 0.80), rgb(var(--voile) / 0.72) 44%, transparent 70%); -webkit-mask-image: linear-gradient(#000 80%, transparent 97%); mask-image: linear-gradient(#000 80%, transparent 97%); }
+  .ouverture-univers :global(.ch-head) { max-width: min(46rem, 48vw); margin-bottom: 0; }
+  .ouverture-univers :global(.ch-title) { font-size: clamp(3.2rem, 1.4rem + 5vw, 7rem); }
+  @media (max-aspect-ratio: 1/1) {
+    .ouverture-univers { padding: calc(var(--head-h) + 4vh) var(--gutter) 46svh; }
+    .ouverture-univers::before { background: linear-gradient(rgb(var(--voile) / 0.78), rgb(var(--voile) / 0.66) 48%, transparent 68%); }
+    .ouverture-univers :global(.ch-head) { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ouverture-scene :global(canvas) { transition: none; } }
+</style>

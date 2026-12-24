@@ -1,0 +1,26 @@
+---
+/**
+ * La course à l’espace. 1 les deux fusées · 2 Spoutnik · 3 Vostok · 4 Saturn V · 5 l’orbite lunaire · 6 l’alunissage · 7 Apollo-Soyouz
+ * La scène est en trois dimensions (src/reel/course-espace.ts). Ici : légendes, et zones (data-part) du schéma, étape 0.
+ */
+---
+<svg class="illu illu-course" style="--ink:#eef7f8;--ink-2:#c3d6dc;--bg:#0a0d14;--bg-2:#1a2430;--accent:#ffb978;--cool:#93d8f5" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="terre" class="trait"><path d="M48 500 A102 102 0 1 1 252 500 A102 102 0 1 1 48 500 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="trajectoire" class="trait"><path d="M236 456 C300 372 380 220 438 140 C462 92 512 80 522 122 C520 150 480 162 440 176 C376 226 300 366 226 470 L240 480 C312 380 392 236 450 190 C500 170 540 150 536 116 C524 60 448 70 424 134 C366 214 286 366 224 448 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="lune" class="trait"><path d="M434 118 A36 36 0 1 1 506 118 A36 36 0 1 1 434 118 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="module-lunaire" class="trait"><path d="M444 184 A34 26 0 1 1 512 184 A34 26 0 1 1 444 184 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="spoutnik" class="trait"><path d="M236 446 A26 18 0 1 1 288 446 A26 18 0 1 1 236 446 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="vostok" class="trait"><path d="M277 536 A26 22 0 1 1 329 536 A26 22 0 1 1 277 536 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="saturn-v" class="trait"><path d="M512 626 L512 440 L520 360 L528 318 L536 360 L544 440 L544 626 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g class="no-explore">
+      <g data-only="1"><text x="300" y="40" text-anchor="middle" class="lbl">deux géants face à face</text></g>
+      <g data-only="2"><text x="300" y="560" text-anchor="middle" class="lbl">Spoutnik 1</text><text x="300" y="584" text-anchor="middle" class="lbl sm">4 octobre 1957 · « bip… bip… »</text></g>
+      <g data-only="3"><text x="300" y="590" text-anchor="middle" class="lbl acc">Vostok 1</text><text x="300" y="614" text-anchor="middle" class="lbl sm">Gagarine · 108 minutes</text></g>
+      <g data-only="4"><text x="24" y="60" class="lbl">Saturn V</text><text x="24" y="84" class="lbl sm">près de 3 000 t</text><text x="24" y="102" class="lbl sm">au décollage</text></g>
+      <g data-only="5"><text x="300" y="60" text-anchor="middle" class="lbl acc">retour libre : le tour de la Lune</text></g>
+      <g data-only="6"><text x="300" y="48" text-anchor="middle" class="lbl acc">20 juillet 1969</text><text x="300" y="72" text-anchor="middle" class="lbl sm">« un petit pas… »</text></g>
+      <g data-only="7"><text x="300" y="48" text-anchor="middle" class="lbl acc">17 juillet 1975</text><text x="300" y="72" text-anchor="middle" class="lbl sm">Apollo et Soyouz s’amarrent</text></g>
+    </g>
+  </g>
+</svg>

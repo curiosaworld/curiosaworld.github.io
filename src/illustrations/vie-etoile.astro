@@ -1,0 +1,30 @@
+---
+/**
+ * La vie d’une étoile. 1 la nébuleuse · 2 la proto-étoile · 3 l’équilibre · 4 la géante rouge · 5 la nébuleuse planétaire · 6 la supergéante · 7 la supernova · 8 les restes
+ * La scène est en trois dimensions (src/reel/vie-etoile.ts). Ici : légendes, et zones (data-part) du schéma, étape 0.
+ */
+---
+<svg class="illu illu-etoile" style="--ink:#eef7f8;--ink-2:#c3d6dc;--bg:#0a0d14;--bg-2:#1a2430;--accent:#ffb978;--cool:#93d8f5" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="nebuleuse" class="trait"><path d="M110 100 A190 94 0 1 1 490 100 A190 94 0 1 1 110 100 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="protoetoile" class="trait"><path d="M252 176 A48 20 0 1 1 348 176 A48 20 0 1 1 252 176 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="sequence-principale" class="trait"><path d="M268 268 A32 32 0 1 1 332 268 A32 32 0 1 1 268 268 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="geante-rouge" class="trait"><path d="M87 392 A63 63 0 1 1 213 392 A63 63 0 1 1 87 392 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="nebuleuse-planetaire" class="trait"><path d="M94 540 A56 56 0 1 1 206 540 A56 56 0 1 1 94 540 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="naine-blanche" class="trait"><path d="M138 540 A12 12 0 1 1 162 540 A12 12 0 1 1 138 540 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="supergeante" class="trait"><path d="M367 380 A83 83 0 1 1 533 380 A83 83 0 1 1 367 380 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="supernova" class="trait"><path d="M394 510 A56 56 0 1 1 506 510 A56 56 0 1 1 394 510 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="etoile-neutrons" class="trait"><path d="M373 592 A19 19 0 1 1 411 592 A19 19 0 1 1 373 592 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="trou-noir" class="trait"><path d="M492 592 A28 28 0 1 1 548 592 A28 28 0 1 1 492 592 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g class="no-explore">
+      <g data-only="1"><text x="300" y="612" text-anchor="middle" class="lbl">un nuage de gaz et de poussière</text></g>
+      <g data-only="2"><text x="300" y="560" text-anchor="middle" class="lbl">la proto-étoile</text><text x="300" y="584" text-anchor="middle" class="lbl sm">s’effondre et chauffe</text></g>
+      <g data-only="3"><text x="300" y="596" text-anchor="middle" class="lbl acc">cœur : 15 millions de degrés</text><text x="300" y="620" text-anchor="middle" class="lbl sm">l’hydrogène fusionne en hélium</text></g>
+      <g data-only="4"><text x="300" y="40" text-anchor="middle" class="lbl sm mute">étoile comme le Soleil</text><text x="300" y="606" text-anchor="middle" class="lbl">la géante rouge</text></g>
+      <g data-only="5"><text x="300" y="44" text-anchor="middle" class="lbl">nébuleuse planétaire</text><text x="300" y="618" text-anchor="middle" class="lbl sm">au centre : une naine blanche</text></g>
+      <g data-only="6"><text x="300" y="40" text-anchor="middle" class="lbl sm mute">étoile de plus de 8 soleils</text><text x="300" y="612" text-anchor="middle" class="lbl">couches de fusion : H → Fe</text></g>
+      <g data-only="7"><text x="300" y="614" text-anchor="middle" class="lbl">supernova !</text></g>
+      <g data-only="8"><text x="300" y="144" class="lbl">étoile à neutrons</text><text x="330" y="616" text-anchor="middle" class="lbl">trou noir</text></g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,152 @@
+---
+/**
+ * La Lune, face visible (nord en haut, est à droite).
+ * 1 disque · 2 mers et cratères · 3 phases · 4 distance à l'échelle et marées
+ * 5 rotation synchrone · 6 l'impact géant · 7 les sites Apollo
+ */
+const CX = 300, CY = 220, R = 160;
+const P = (latDeg: number, lonDeg: number) => {
+  const la = (latDeg * Math.PI) / 180, lo = (lonDeg * Math.PI) / 180;
+  return [CX + R * Math.cos(la) * Math.sin(lo), CY - R * Math.sin(la)];
+};
+// Contour de mer « organique » : courbe lissée autour d'un centre.
+const blob = (cx: number, cy: number, rx: number, ry: number, seed: number, n = 9) => {
+  const pts = Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2;
+    const k = 0.78 + (((seed * (i + 3) * 7919) % 97) / 97) * 0.4;
+    return [cx + rx * k * Math.cos(a), cy + ry * k * Math.sin(a)];
+  });
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d + 'Z';
+};
+const mers = [
+  { id: 'ocean-tempetes', lat: 15, lon: -57, rx: 46, ry: 70, s: 3 },
+  { id: 'mer-pluies', lat: 33, lon: -16, rx: 44, ry: 34, s: 5 },
+  { id: 'mer-serenite', lat: 28, lon: 17.5, rx: 27, ry: 25, s: 7 },
+  { id: 'mer-tranquillite', lat: 8.5, lon: 31.4, rx: 30, ry: 26, s: 11 },
+  { id: 'mer-crises', lat: 17, lon: 59, rx: 13, ry: 17, s: 13 },
+  { id: 'mer-fecondite', lat: -7.8, lon: 51.3, rx: 15, ry: 22, s: 17 },
+  { id: 'mer-nuees', lat: -21, lon: -16.6, rx: 26, ry: 20, s: 19 },
+];
+const craters = Array.from({ length: 34 }, (_, i) => {
+  const a = i * 2.39996, rr = Math.sqrt((i + 0.5) / 34) * (R - 14);
+  return [CX + rr * Math.cos(a), CY + rr * Math.sin(a), 2 + ((i * 7) % 5)];
+});
+const [tx, ty] = P(-43.3, -11.4);
+const [cpx, cpy] = P(9.6, -20);
+const apollo = [
+  { n: 11, lat: 0.67, lon: 23.47 }, { n: 12, lat: -3.01, lon: -23.42 }, { n: 14, lat: -3.65, lon: -17.47 },
+  { n: 15, lat: 26.13, lon: 3.63 }, { n: 16, lat: -8.97, lon: 15.5 }, { n: 17, lat: 20.19, lon: 30.77 },
+];
+const phases = [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875];
+const etoiles = Array.from({ length: 60 }, (_, i) => [(i * 137.5) % 600, (i * 89.3) % 640, i % 7 === 0 ? 1.5 : 0.8]);
+const names = ['nouvelle', '', 'premier quartier', '', 'pleine', '', 'dernier quartier', ''];
+---
+<svg class="illu illu-lune" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <defs>
+      <clipPath id="lu-disque"><circle cx={CX} cy={CY} r={R} /></clipPath>
+      <filter id="lu-roche" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="5" seed="8" result="n" />
+        <feDiffuseLighting in="n" surfaceScale="3.2" diffuseConstant="1.05" lighting-color="#fbf6ea"><feDistantLight azimuth="215" elevation="52" /></feDiffuseLighting>
+      </filter>
+    </defs>
+    <g class="trait">{etoiles.map(([x, y, e], i) => <circle cx={x.toFixed(0)} cy={y.toFixed(0)} r={e} fill="#fff4d6" opacity=".55" class:list={[i % 7 === 0 && 'a-glow']} style={`--i:${i}`} />)}
+    <circle cx={CX} cy={CY} r={R + 60} fill="url(#g-halo-warm)" opacity=".28" />
+    <circle cx={CX} cy={CY} r={R} fill="#cfcac0" />
+    <g clip-path="url(#lu-disque)">
+      <rect x={CX - R} y={CY - R} width={R * 2} height={R * 2} filter="url(#lu-roche)" opacity=".8" />
+      {mers.map((m) => { const [x, y] = P(m.lat, m.lon); return <path d={blob(x, y, m.rx, m.ry, m.s)} fill="#55565c" opacity=".5" filter="url(#blur-s)" />; })}
+      {craters.map(([x, y, r], i) => <g><circle cx={x} cy={y} r={r * (i % 4 ? 0.8 : 1.5)} fill="#77746e" opacity=".55" /><path d={`M${x - r} ${y + r * 0.2} A${r} ${r} 0 0 0 ${x + r * 0.8} ${y + r * 0.6}`} stroke="#fffdf4" stroke-width="1.1" fill="none" opacity=".7" /></g>)}
+      <circle cx={tx} cy={ty} r="46" fill="url(#g-light)" opacity=".35" />
+      <circle cx={CX} cy={CY} r={R} fill="url(#g-sphere-nuit)" opacity=".85" />
+    </g></g>
+
+    <!-- Les mers -->
+    <g class="trait">
+      {mers.map((m, i) => {
+        const [x, y] = P(m.lat, m.lon);
+        return (
+          <g data-part={m.id} style={`--d:${i * 0.12}s`}>
+            <path d={blob(x, y, m.rx, m.ry, m.s)} fill="#2e3140" opacity=".38" clip-path="url(#lu-disque)" />
+            <path d={blob(x, y, m.rx, m.ry, m.s)} stroke="#f3e7c4" stroke-width=".8" fill="none" opacity=".6" clip-path="url(#lu-disque)" />
+          </g>
+        );
+      })}
+      <!-- Cratères -->
+
+      <g data-part="tycho">
+        {Array.from({ length: 14 }, (_, i) => {
+          const a = (i / 14) * Math.PI * 2, L = 40 + ((i * 29) % 70);
+          return <path d={`M${tx} ${ty} L${(tx + L * Math.cos(a)).toFixed(1)} ${(ty + L * Math.sin(a)).toFixed(1)}`} stroke="#fffdf4" stroke-width="1.2" opacity=".4" clip-path="url(#lu-disque)" />;
+        })}
+        <circle cx={tx} cy={ty} r="7" fill="#a39e94" /><circle cx={tx} cy={ty} r="7" fill="url(#g-sphere)" /><circle cx={tx} cy={ty} r="7" stroke="#fffdf4" stroke-width="1.4" fill="none" /><circle cx={tx} cy={ty} r="1.8" fill="#fffdf4" />
+      </g>
+      <g data-part="copernic">
+        <circle cx={cpx} cy={cpy} r="22" fill="url(#g-light)" opacity=".5" /><circle cx={cpx} cy={cpy} r="8" fill="#8d8980" /><circle cx={cpx} cy={cpy} r="8" fill="url(#g-sphere)" /><circle cx={cpx} cy={cpy} r="8" stroke="#fffdf4" stroke-width="1.4" fill="none" />
+      </g>
+    </g>
+
+
+    <!-- Sites Apollo -->
+    <g data-part="apollo" data-only="9" data-explore>
+      {apollo.map((a) => {
+        const [x, y] = P(a.lat, a.lon);
+        return (
+          <g>
+            <circle cx={x} cy={y} r={a.n === 11 ? 5 : 3.5} class="f-acc" />
+            <circle cx={x} cy={y} r="9" class="ink acc thin" />
+            <text x={x + 10} y={y - 6} class="num" style="fill:var(--accent);font-size:10px">{a.n}</text>
+          </g>
+        );
+      })}
+    </g>
+
+    <!-- Les phases -->
+    <g data-only="3">
+      {phases.map((_, i) => {
+        const x = 52 + i * 71;
+        return (
+          <g style={`--d:${i * 0.1}s`}>
+            <circle cx={x} cy="500" r="24.5" class="ink-2 thin" opacity=".45" />
+            {names[i] && <text x={x} y="546" text-anchor="middle" class="lbl sm">{names[i]}</text>}
+          </g>
+        );
+      })}
+      <path d="M40 588 L560 588" class="ink-2 thin" />
+      <path d="M560 588 l-8 -4 m8 4 l-8 4" class="ink-2" />
+      <text x="300" y="610" text-anchor="middle" class="lbl sm mute">un cycle complet : 29,5 jours</text>
+    </g>
+
+    <!-- Légendes -->
+    <g class="no-explore">
+      <g data-only="1"><text x="300" y="586" text-anchor="middle" class="lbl">3 474 km de diamètre</text></g>
+      <g data-only="2">
+        <text x="584" y="612" text-anchor="end" class="lbl">les « mers » : de la lave figée</text>
+        <circle cx="271" cy="512" r="24" fill="none" stroke="#fff" stroke-width="1.4" />
+        <path d="M293 521 L446 552" stroke="#fff" stroke-width="1.4" />
+        <text x="452" y="557" class="lbl acc">Tycho</text>
+      </g>
+      <g data-only="4">
+        <text x="300" y="566" text-anchor="middle" class="lbl">384 400 km, à l’échelle</text>
+        <text x="300" y="590" text-anchor="middle" class="lbl sm mute">environ 30 Terres côte à côte</text>
+        <text x="506" y="160" text-anchor="middle" class="lbl sm">la Lune</text>
+      </g>
+      <g data-only="5"><text x="300" y="596" text-anchor="middle" class="lbl acc">toujours la même face</text></g>
+      <g data-only="6">
+        <text x="190" y="620" text-anchor="middle" class="lbl">la jeune Terre</text>
+        <text x="446" y="46" text-anchor="middle" class="lbl">Théia</text>
+      </g>
+      <g data-only="7">
+        <text x="300" y="54" text-anchor="middle" class="lbl acc">Apollo 11</text>
+        <text x="300" y="78" text-anchor="middle" class="lbl sm mute">mer de la Tranquillité</text>
+      </g>
+    </g>
+  </g>
+</svg>

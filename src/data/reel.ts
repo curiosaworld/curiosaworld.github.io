@@ -1,0 +1,2 @@
+/** Planches dotées d'une scène réaliste (src/reel/<id>.ts) et de leurs images fixes (public/reel). */
+export const REEL = ['lune', 'volcan', 'coeur', 'systeme-solaire', 'vie-etoile', 'course-espace', 'ciel-bleu', 'tectonique', 'extinction', 'abysses', 'baleine-bleue', 'courants', 'nuages', 'orage', 'effet-serre', 'feu', 'feux-artifice', 'pompei', 'cellule', 'virus', 'microbiote', 'cerveau', 'bouchee', 'oeil-couleurs', 'tyrannosaure', 'oiseaux-dinosaures', 'pyramides', 'imprimerie', 'roue', 'pain', 'electricite', 'internet', 'arc-en-ciel', 'lune-disparue'];

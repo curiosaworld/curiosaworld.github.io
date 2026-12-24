@@ -1,0 +1,23 @@
+import { Maille, bruit3, cone, oeuf, mixV, pas, sin, abs, type Os, type Piece, type V3 } from './atelier.ts';
+// 1,75 m, tenue de terrain. Regarde vers les x négatifs.
+const cote = (s: 1 | -1, n: string): Os[] => [{ nom: 'cuisse' + n, parent: 'bassin', p: [0, 0.94, s * 0.09] }, { nom: 'tibia' + n, parent: 'cuisse' + n, p: [-0.02, 0.5, s * 0.1] }, { nom: 'pied' + n, parent: 'tibia' + n, p: [0.03, 0.09, s * 0.11] }, { nom: 'bras' + n, parent: 'torse', p: [0.01, 1.42, s * 0.18] }, { nom: 'avant' + n, parent: 'bras' + n, p: [0.04, 1.14, s * 0.25] }, { nom: 'main' + n, parent: 'avant' + n, p: [-0.02, 0.9, s * 0.27] }];
+export const os: Os[] = [{ nom: 'bassin', parent: null, p: [0, 0.98, 0] }, { nom: 'torse', parent: 'bassin', p: [0, 1.1, 0] }, { nom: 'tete', parent: 'torse', p: [0.01, 1.5, 0] }, ...cote(1, 'G'), ...cote(-1, 'D')];
+const P: Piece[] = [
+  { os: 'bassin', d: oeuf([0, 0.98, 0], [0.115, 0.13, 0.165]), k: 0.06 }, { os: 'torse', d: cone([0, 1.08, 0], [0, 1.33, 0], 0.125, 0.15, 1.18), k: 0.08 }, { os: 'torse', d: oeuf([0.01, 1.41, 0], [0.095, 0.07, 0.19]), k: 0.07 }, { os: 'torse', d: cone([0.01, 1.42, 0], [0, 1.52, 0], 0.062, 0.054), k: 0.04 },
+  { os: 'tete', d: oeuf([0.012, 1.655, 0], [0.098, 0.105, 0.078]), k: 0.03 }, { os: 'tete', d: oeuf([-0.035, 1.585, 0], [0.062, 0.062, 0.055]), k: 0.04 }, { os: 'tete', d: cone([-0.088, 1.65, 0], [-0.108, 1.612, 0], 0.011, 0.016), k: 0.018 }, { os: 'tete', d: oeuf([-0.075, 1.672, 0], [0.022, 0.013, 0.05]), k: 0.02 }, { os: 'tete', d: oeuf([-0.09, 1.578, 0], [0.012, 0.013, 0.024]), k: 0.012 },
+  ...[1, -1].map((s): Piece => ({ os: 'tete', d: oeuf([0.012, 1.63, s * 0.08], [0.018, 0.03, 0.011]), k: 0.008 })),
+  // Chapeau à large bord
+  { os: 'tete', d: oeuf([0.012, 1.745, 0], [0.108, 0.062, 0.09]), k: 0.012 }, { os: 'tete', d: oeuf([0.0, 1.712, 0], [0.185, 0.012, 0.165], -0.06), k: 0.012 },
+  // Sac à dos
+  { os: 'torse', d: oeuf([0.19, 1.28, 0], [0.09, 0.19, 0.13]), k: 0.012 },
+  ...([['G', 1], ['D', -1]] as [string, number][]).flatMap(([n, s]): Piece[] => [
+    { os: 'cuisse' + n, d: cone([0, 0.95, s * 0.085], [-0.015, 0.52, s * 0.1], 0.1, 0.068), k: 0.045 }, { os: 'tibia' + n, d: cone([-0.015, 0.52, s * 0.1], [0.03, 0.16, s * 0.11], 0.068, 0.054), k: 0.04 }, { os: 'tibia' + n, d: oeuf([0.035, 0.38, s * 0.105], [0.055, 0.12, 0.056]), k: 0.04 },
+    { os: 'pied' + n, d: cone([0.035, 0.17, s * 0.11], [0.03, 0.07, s * 0.11], 0.057, 0.052), k: 0.02 }, { os: 'pied' + n, d: cone([0.03, 0.05, s * 0.11], [-0.16, 0.036, s * 0.125], 0.05, 0.04), k: 0.03 },
+    { os: 'bras' + n, d: cone([0.01, 1.42, s * 0.185], [0.04, 1.14, s * 0.25], 0.062, 0.044), k: 0.05 }, { os: 'avant' + n, d: cone([0.04, 1.14, s * 0.25], [-0.02, 0.91, s * 0.27], 0.043, 0.027), k: 0.025 },
+    { os: 'main' + n, d: oeuf([-0.035, 0.85, s * 0.272], [0.034, 0.05, 0.017], 0.2), k: 0.018 }, ...[0, 1, 2, 3].map((i): Piece => ({ os: 'main' + n, d: cone([-0.06 + i * 0.017, 0.82, s * 0.272], [-0.075 + i * 0.014, 0.758 + abs(i - 1.4) * 0.006, s * 0.262], 0.0095, 0.0075), k: 0.006 })), { os: 'main' + n, d: cone([-0.055, 0.87, s * 0.265], [-0.088, 0.82, s * 0.252], 0.011, 0.008), k: 0.012 }])];
+const teinte = (p: V3, _n: V3, o: string): [number, number, number, number] => { const [x, y, z] = p, b = bruit3(x * 9, y * 9, z * 9) * 0.05, t = (c: V3, m: number): [number, number, number, number] => [c[0] + b, c[1] + b, c[2] + b, m];
+  if (o === 'tete') { if (y > 1.697) return t(y < 1.728 && Math.hypot(x, z) < 0.13 ? [0.2, 0.13, 0.08] : [0.56, 0.45, 0.3], 5); if ((x > 0.03 && y > 1.57) || (x > -0.01 && y > 1.66)) return t([0.17, 0.11, 0.07], 5); if (x < -0.07 && abs(y - 1.652) < 0.007 && abs(abs(z) - 0.03) < 0.012) return [0.1, 0.07, 0.05, 2]; if (x < -0.08 && abs(y - 1.576) < 0.005 && abs(z) < 0.022) return t([0.55, 0.27, 0.22], 5); return t([0.72, 0.51, 0.39], 5); }
+  if (o.startsWith('main')) return t([0.7, 0.49, 0.37], 5); if (o.startsWith('avant') && y < 1.08) return t([0.7, 0.49, 0.37], 5); if (o.startsWith('pied') || (o.startsWith('tibia') && y < 0.2)) return t(y < 0.022 ? [0.08, 0.07, 0.06] : [0.3, 0.19, 0.11], 5);
+  if (o === 'torse' && x > 0.115 && y > 1.08 && y < 1.48) return t([0.42, 0.2, 0.11], 5); if (abs(y - 1.045) < 0.016 && !/bras|avant/.test(o)) return t([0.2, 0.12, 0.07], 5); if (y > 1.045) return t([0.66, 0.6, 0.45], 5); return t([0.36, 0.33, 0.25], 5); };
+const m = new Maille(os); m.sculpter(P, { pas: 0.0112, boite: [[-0.24, -0.02, -0.34], [0.32, 1.84, 0.34]], couleur: teinte, etal: 0.02, ombre: 0.4, finir: (d, x, y, z) => d + (y < 1.44 && y > 0.18 ? 0.0035 * sin(y * 46 + bruit3(x * 9, y * 9, z * 9) * 5) * pas(0.2, 0.5, abs(bruit3(x * 5, y * 4, z * 5) + 0.4)) : 0) });
+m.ecrire('humain'); void mixV;

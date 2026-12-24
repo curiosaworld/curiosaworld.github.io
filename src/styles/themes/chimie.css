@@ -1,0 +1,17 @@
+/* VI. Chimie du quotidien — le carnet de laboratoire quadrillé. */
+[data-theme='chimie'] {
+  --bg: #f3f1ea; --bg-2: #e4e1d4; --ink: #1d2321; --ink-2: #4f5754;
+  --accent: #1f5aa0; --line: #c9cdc3; --cool: #256640;
+  --font-accent: 'IBM Plex Mono', monospace;
+  --font-h2: 'Fraunces Variable', serif;
+  --accent-case: none; --accent-track: 0;
+  --t-axes: 'opsz' 72; --t-wght: 600; --t-track: -0.02em;
+  --grain: 0.2;
+  color-scheme: light;
+}
+:root[data-night] [data-theme='chimie'], :root[data-night][data-theme='chimie'] {
+  --bg: #141917; --bg-2: #1d2421; --ink: #e3e7e2; --ink-2: #a5aea8;
+  --accent: #7fb2ec; --line: #333d38; --cool: #6fcf97;
+  --grain: 0.08;
+  color-scheme: dark;
+}

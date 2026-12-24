@@ -1,0 +1,16 @@
+/* Page de garde : neutre, pour que chaque univers éclate au survol. */
+[data-theme='accueil'] {
+  --bg: #f6f3ee; --bg-2: #ece7df; --ink: #161412; --ink-2: #5c5750;
+  --accent: #7a2e1e; --line: #c9c1b4; --cool: #3d5a6c;
+  --font-accent: 'Instrument Sans Variable', sans-serif;
+  --font-h2: 'Fraunces Variable', serif;
+  --t-axes: 'opsz' 144, 'SOFT' 30, 'WONK' 0; --t-wght: 380; --t-track: -0.02em;
+  --grain: 0.35;
+  color-scheme: light;
+}
+:root[data-night] [data-theme='accueil'], :root[data-night][data-theme='accueil'] {
+  --bg: #141210; --bg-2: #1d1a17; --ink: #ece6dc; --ink-2: #a8a095;
+  --accent: #e08a6e; --line: #3a352f; --cool: #8fb0c2;
+  --grain: 0.12;
+  color-scheme: dark;
+}

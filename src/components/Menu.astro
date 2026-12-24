@@ -1,0 +1,55 @@
+---
+/** Le sommaire, accessible depuis toutes les pages. */
+import { THEMES } from '../data/themes';
+import { getSujets, urlOf } from '../lib/sujets';
+const sujets = await getSujets();
+const ici = Astro.url.pathname;
+const OUTILS = [
+  ['/planches/', 'Toutes les planches'], ['/echelles/', 'Comparateur d’échelles'], ['/frise/', 'La grande frise'],
+  ['/liens/', 'La carte des liens'], ['/lexique/', 'Le lexique'], ['/a-propos/', 'Mode d’emploi'],
+];
+---
+<div id="menu" class="menu" popover role="dialog" aria-label="Sommaire">
+  <nav aria-label="Sommaire complet">
+    <ul class="m-outils">
+      <li><a href="/" aria-current={ici === '/' ? 'page' : undefined}>Accueil</a></li>
+      {OUTILS.map(([u, t]) => <li><a href={u} aria-current={ici === u ? 'page' : undefined}>{t}</a></li>)}
+    </ul>
+    <ul class="m-themes">
+      {THEMES.map((t) => (
+        <li>
+          <a class="m-theme" href={`/${t.id}/`} aria-current={ici === `/${t.id}/` ? 'page' : undefined}><i data-theme={t.id} aria-hidden="true"></i><span>{t.num}</span>{t.court}</a>
+          <ul>
+            {sujets.filter((s) => s.data.theme === t.id).map((s) => <li><a href={urlOf(s)} data-lue={s.id} aria-current={ici === urlOf(s) ? 'page' : undefined}>{s.data.titre}</a></li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<style>
+  .menu {
+    position: fixed; inset: var(--head-h) 0 auto 0; margin: 0; width: 100%; max-width: none; max-height: calc(100dvh - var(--head-h)); overflow: auto; overscroll-behavior: contain;
+    border: 0; border-bottom: 1px solid var(--line); padding: 1.6rem var(--gutter) 2.4rem; background: var(--bg); color: var(--ink);
+    font-family: var(--font-ui); font-size: 0.92rem; line-height: 1.35; box-shadow: 0 30px 50px -34px rgb(0 0 0 / 0.5);
+  }
+  .menu::backdrop { background: rgb(10 10 14 / 0.35); top: var(--head-h); }
+  .menu:popover-open { animation: descend 0.28s var(--ease); }
+  @keyframes descend { from { opacity: 0; transform: translateY(-10px); } }
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .m-outils { display: flex; flex-wrap: wrap; gap: 0.4rem; padding-bottom: 1.4rem; margin-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+  .m-outils a { display: block; padding: 0.5rem 0.95rem; border: 1px solid var(--line); border-radius: 999px; }
+  .m-outils a[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .m-themes { columns: 4 14rem; column-gap: 2.4rem; }
+  .m-themes > li { break-inside: avoid; padding-bottom: 1.4rem; }
+  .m-theme { display: flex; align-items: center; gap: 0.5rem; font-weight: 650; padding: 0.35rem 0; }
+  .m-theme span { color: var(--ink-2); font-weight: 500; min-width: 1.6rem; font-size: 0.8rem; }
+  .m-theme i { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: linear-gradient(135deg, var(--bg) 50%, var(--accent) 50%); outline: 1px solid var(--ink-2); flex: none; }
+  .m-themes ul { padding-left: 3.4rem; }
+  .m-themes ul a { display: inline-block; padding: 0.3rem 0; }
+  .m-themes [aria-current] { color: var(--accent); }
+  @media (max-width: 700px) { .m-themes { columns: 1; } .m-themes ul { padding-left: 1.3rem; } .m-theme, .m-themes ul a { padding-block: 0.45rem; } }
+</style>

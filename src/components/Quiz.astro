@@ -1,0 +1,60 @@
+---
+import { QUIZ } from '../data/quiz';
+import { fr } from '../lib/fr.mjs';
+interface Props { id: string }
+const questions = QUIZ[Astro.props.id];
+---
+{questions && (
+  <section class="quiz" aria-labelledby="quiz-h">
+    <header class="block-head">
+      <p class="kicker">Pour s’en souvenir</p>
+      <h2 id="quiz-h" class="display">Vrai ou faux ?</h2>
+      <p class="block-sub">Aucun score : juste le plaisir de vérifier.</p>
+    </header>
+    <ol class="quiz-list">
+      {questions.map(([q, v, e]) => (
+        <li class="qz" data-v={v ? '1' : '0'}>
+          <p class="qz-q">{fr(q)}</p>
+          <div class="qz-btns">
+            <button type="button" data-r="1">Vrai</button>
+            <button type="button" data-r="0">Faux</button>
+          </div>
+          <div aria-live="polite">
+            <p class="qz-a" hidden><strong class="qz-verdict"></strong> <span>{v ? 'C’est vrai.' : 'C’est faux.'} {fr(e)}</span></p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.qz').forEach((li) => {
+    const boutons = [...li.querySelectorAll<HTMLButtonElement>('button')];
+    boutons.forEach((b) => b.addEventListener('click', () => {
+      const juste = b.dataset.r === li.dataset.v;
+      boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      li.classList.toggle('juste', juste);
+      li.classList.add('repondu');
+      li.querySelector('.qz-verdict')!.textContent = juste ? 'Bien vu.' : 'Eh non.';
+      li.querySelector<HTMLElement>('.qz-a')!.hidden = false;
+    }));
+  });
+</script>
+
+<style>
+  .quiz { max-width: 82rem; margin: 0 auto; padding: 6vh var(--gutter) 4vh; }
+  :global([data-theme='terre']) .quiz { padding-left: calc(var(--gutter) + 18px); }
+  .quiz-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .qz { border: 1px solid var(--line); border-radius: 4px; padding: 1.3rem; display: flex; flex-direction: column; gap: 1rem; background: color-mix(in oklab, var(--bg-2) 40%, transparent); }
+  .qz-q { margin: 0; font-size: 1.1rem; line-height: 1.4; flex: 1; }
+  .qz-btns { display: flex; gap: 0.6rem; }
+  .qz-btns button { flex: 1; font: 600 0.9rem var(--font-ui); color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.6rem; cursor: pointer; }
+  .qz-btns button:hover { border-color: var(--accent); }
+  .qz-btns button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .qz.repondu { border-color: var(--accent); }
+  .qz-a { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+  .qz-verdict { color: var(--accent); }
+  @media (max-width: 860px) { .quiz-list { grid-template-columns: 1fr; } }
+  @media print { .quiz { display: none; } }
+</style>

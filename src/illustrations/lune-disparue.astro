@@ -1,0 +1,74 @@
+---
+/**
+ * Et si la Lune disparaissait ? Le schéma montre ce que la Lune fait à la Terre.
+ * 1 la dernière lumière · 2 la marée du Mont-Saint-Michel · 3 la nuit sans Lune · 4 le plancton de l'Arctique
+ * 5 les vagues internes · 6 l'axe qui penche · 7 le clair de Terre
+ */
+const E = { x: 250, y: 372, r: 118 }, L = { x: 505, y: 165, r: 32 };
+const pt = (cx: number, cy: number, r: number, deg: number) => [cx + r * Math.sin((deg * Math.PI) / 180), cy - r * Math.cos((deg * Math.PI) / 180)].map((v) => +v.toFixed(1));
+const [a1x, a1y] = pt(E.x, E.y, 160, 23), [a2x, a2y] = pt(E.x, E.y, 160, 203);
+const [b1x, b1y] = pt(E.x, E.y, E.r, 23), [b2x, b2y] = pt(E.x, E.y, E.r, 203);
+const G = { x: 300, y: 330 };
+const angles = [0, 23, 45].map((d) => ({ d, a: pt(G.x, G.y, 232, d), b: pt(G.x, G.y, 242, d), t: pt(G.x, G.y, 256, d) }));
+const claires = '--ink:#f0efe8;--ink-2:#b9cacb;--bg:#0a171b;--bg-2:#15292e;--accent:#ffa27e;--cool:#8ad2d0';
+---
+<svg class="illu illu-lune-disparue" viewBox="0 0 600 640" aria-hidden="true" focusable="false" style={claires}>
+  <g class="cam">
+    <g class="trait" data-only="6" data-explore>
+      <rect x="-400" y="-400" width="1400" height="1500" class="f-bg" />
+    </g>
+    <g data-only="0" data-explore>
+      <g data-part="soleil" class="trait">
+        <path d={`M20 ${E.y - 90} L112 ${E.y - 72} M20 ${E.y} L96 ${E.y} M20 ${E.y + 90} L112 ${E.y + 72}`} class="ink acc" stroke-width="2" />
+        <path d={`M${E.x} ${E.y - E.r} A${E.r} ${E.r} 0 0 0 ${E.x} ${E.y + E.r} Z`} class="f-acc" />
+      </g>
+      <g data-part="bourrelets" class="trait"><path d={`M${E.x - 160} ${E.y} a160 124 0 1 0 320 0 a160 124 0 1 0 -320 0 Z M${E.x - 120} ${E.y} a120 120 0 1 1 240 0 a120 120 0 1 1 -240 0 Z`} transform={`rotate(-36 ${E.x} ${E.y})`} class="ink cool" stroke-width="2" style="fill:var(--cool);fill-rule:evenodd" /></g>
+      <g data-part="nuit" class="trait"><path d={`M${E.x + 40} ${E.y - 111} A${E.r} ${E.r} 0 0 1 ${E.x + 40} ${E.y + 111} A190 190 0 0 0 ${E.x + 40} ${E.y - 111} Z`} class="f-ink ink" stroke-width="2" /></g>
+      <g data-part="axe" class="trait"><path d={`M${a1x} ${a1y} L${b1x} ${b1y} M${b2x} ${b2y} L${a2x} ${a2y}`} class="ink acc" stroke-width="7" stroke-linecap="round" /></g>
+      <g data-part="lune" class="trait"><circle cx={L.x} cy={L.y} r={L.r + 4} class="f-ink ink" stroke-width="2" /></g>
+    </g>
+
+    <g class="no-explore">
+      <g data-only="1">
+        <text x="20" y="336" class="lbl">sa dernière lumière : 1,28 seconde</text>
+        <text x="20" y="358" class="lbl sm mute">scène très ralentie</text>
+      </g>
+      <g data-only="2">
+        <path d="M212 328 h12 V616 h-12" class="ink" stroke-width="1.6" />
+        <text x="236" y="350" class="lbl">14 m</text>
+        <text x="236" y="370" class="lbl sm">avec la Lune</text>
+        <path d="M236 427 h12 v91 h-12" class="ink acc" stroke-width="1.6" />
+        <text x="260" y="470" class="lbl acc">environ 4 m</text>
+        <text x="260" y="490" class="lbl sm">avec le Soleil seul</text>
+        <text x="122" y="268" text-anchor="end" class="lbl sm">1,75 m</text>
+      </g>
+      <g data-only="3">
+        <text x="300" y="40" text-anchor="middle" class="lbl">25 à 50 fois plus sombre</text>
+        <text x="300" y="60" text-anchor="middle" class="lbl sm mute">qu’une nuit de pleine lune</text>
+      </g>
+      <g data-only="4">
+        <path d="M40 84 V482 M34 84 H46 M34 482 H46" class="ink-2" stroke-width="1.4" />
+        <text x="54" y="112" class="lbl sm">surface</text>
+        <text x="54" y="487" class="lbl acc">50 m</text>
+        <text x="300" y="606" text-anchor="middle" class="lbl sm mute">copépodes très agrandis</text>
+      </g>
+      <g data-only="5">
+        <text x="20" y="150" class="lbl sm">eau plus tiède</text>
+        <text x="20" y="350" class="lbl sm">eau froide</text>
+        <text x="392" y="350" class="lbl acc">vagues internes</text>
+        <text x="300" y="622" text-anchor="middle" class="lbl sm mute">montagnes sous-marines (hauteurs exagérées)</text>
+      </g>
+      <g data-only="6">
+        <path d={`M${pt(G.x, G.y, 232, 0).join(' ')} A232 232 0 0 1 ${pt(G.x, G.y, 232, 45).join(' ')}`} class="ink-2 thin" stroke-dasharray="3 5" fill="none" />
+        {angles.map(({ d, a, b, t }) => <g><path d={`M${a.join(' ')} L${b.join(' ')}`} class={d === 23 ? 'ink acc' : 'ink'} stroke-width="1.8" /><text x={t[0]} y={t[1]} text-anchor={d ? 'start' : 'middle'} class:list={['lbl', d === 23 && 'acc']}>{d}°</text></g>)}
+        <text x="300" y="596" text-anchor="middle" class="lbl">des millions d’années pour changer</text>
+        <text x="300" y="616" text-anchor="middle" class="lbl sm mute">ici, en quelques secondes</text>
+      </g>
+      <g data-only="7">
+        <text x="236" y="98" text-anchor="middle" class="lbl">la Terre, vue de la Lune</text>
+        <text x="360" y="262" class="lbl sm">un laser mesure la distance</text>
+        <text x="360" y="284" class="lbl acc">+ 3,8 cm par an</text>
+      </g>
+    </g>
+  </g>
+</svg>

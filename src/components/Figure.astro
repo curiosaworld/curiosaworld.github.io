@@ -1,0 +1,18 @@
+---
+/**
+ * Enveloppe d'une illustration de sujet (src/illustrations/<id>.astro).
+ * mode : scrolly (pilotée par le récit) · explore (schéma) · thumb (vignette).
+ * Les planches « réelles » (src/data/reel.ts) posent leurs légendes sur une image, que la 3D remplace quand elle le peut.
+ */
+import { REEL } from '../data/reel';
+const illus = import.meta.glob<{ default: any }>('../illustrations/*.astro', { eager: true });
+interface Props { id: string; mode: 'scrolly' | 'explore' | 'thumb'; alt: string; class?: string }
+const { id, mode, alt, class: cls } = Astro.props;
+const Illu = illus[`../illustrations/${id}.astro`]?.default;
+const reel = REEL.includes(id);
+---
+<div class:list={['illu-wrap', cls, reel && 'reel']} data-mode={mode} data-reel={reel ? id : undefined}>
+  {alt && <p class="visually-hidden">Illustration : {alt}</p>}
+  {reel && <img class="reel-fond" src={`/reel/${id}-${mode === 'scrolly' ? 1 : 'schema'}.webp`} alt="" width="1200" height="1280" loading={mode === 'scrolly' ? 'eager' : 'lazy'} decoding="async" />}
+  {Illu ? <Illu /> : <p>Illustration manquante : {id}</p>}
+</div>

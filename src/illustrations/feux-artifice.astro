@@ -1,0 +1,26 @@
+---
+/**
+ * Le feu d’artifice. 1 le mortier · 2 la poudre noire · 3 la bombe ouverte · 4 le bouquet · 5 les couleurs des métaux · 6 le bleu · 7 l’éclair avant le bruit
+ * La scène est en trois dimensions (src/reel/feux-artifice.ts). Ici : légendes, et zones (data-part) du schéma, étape 0.
+ */
+---
+<svg class="illu illu-feux" style="--ink:#eef7f8;--ink-2:#c3d6dc;--bg:#0a0d14;--bg-2:#1a2430;--accent:#ffb978;--cool:#93d8f5" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="mortier" class="trait"><path d="M100 496 L200 496 L200 624 L100 624 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="charge-propulsion" class="trait"><path d="M112 578 L188 578 L188 612 L112 612 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="bombe" class="trait"><path d="M109 530 A40 40 0 1 1 189 530 A40 40 0 1 1 109 530 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="etoiles" class="trait"><path d="M113 530 A36 36 0 1 1 185 530 A36 36 0 1 1 113 530 Z M127 530 A22 22 0 1 0 171 530 A22 22 0 1 0 127 530 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="charge-eclatement" class="trait"><path d="M129 530 A20 20 0 1 1 169 530 A20 20 0 1 1 129 530 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="eclatement" class="trait"><path d="M225 190 A130 130 0 1 1 485 190 A130 130 0 1 1 225 190 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="spectre" class="trait"><path d="M224 416 L576 416 L576 574 L224 574 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g class="no-explore">
+      <g data-only="1"><text x="300" y="38" text-anchor="middle" class="lbl">une « bombe » dans son mortier</text></g>
+      <g data-only="2"><text x="300" y="48" text-anchor="middle" class="lbl acc">poudre noire : elle propulse</text><text x="108" y="226" text-anchor="middle" class="lbl sm">salpêtre</text><text x="290" y="184" text-anchor="middle" class="lbl sm">charbon</text><text x="500" y="226" text-anchor="middle" class="lbl sm">soufre</text></g>
+      <g data-only="3"><text x="300" y="30" text-anchor="middle" class="lbl">les « étoiles » colorées</text><text x="300" y="52" text-anchor="middle" class="lbl sm">autour de la charge d’éclatement</text></g>
+      <g data-only="4"><text x="300" y="44" text-anchor="middle" class="lbl">à quelques centaines de mètres</text></g>
+      <g data-only="5"><text x="300" y="26" text-anchor="middle" class="lbl">chaque élément a ses raies</text><text x="300" y="46" text-anchor="middle" class="lbl sm mute">(simplifiées)</text><text x="92" y="108" text-anchor="end" class="num">strontium</text><text x="92" y="151" text-anchor="end" class="num">baryum</text><text x="92" y="195" text-anchor="end" class="num">cuivre</text><text x="92" y="238" text-anchor="end" class="num">sodium</text><text x="99" y="296" text-anchor="middle" class="num">400 nm</text><text x="255.2" y="296" text-anchor="middle" class="num">500 nm</text><text x="411.4" y="296" text-anchor="middle" class="num">600 nm</text><text x="567.6" y="296" text-anchor="middle" class="num">700 nm</text></g>
+      <g data-only="6"><text x="300" y="48" text-anchor="middle" class="lbl">le bleu, le plus difficile</text></g>
+      <g data-only="7"><text x="300" y="40" text-anchor="middle" class="lbl">le son : 3 secondes par kilomètre</text></g>
+    </g>
+  </g>
+</svg>

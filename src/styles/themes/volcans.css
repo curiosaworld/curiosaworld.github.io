@@ -1,0 +1,18 @@
+/* VIII. Volcans & séismes — la cendre et la lave. */
+[data-theme='volcans'] {
+  --bg: #ebe6e1; --bg-2: #dbd3cb; --ink: #1f1715; --ink-2: #594944;
+  --accent: #a5231b; --line: #bfb2a6; --cool: #3a4b58;
+  --font-accent: 'Oswald Variable', sans-serif;
+  --font-h2: 'Fraunces Variable', serif;
+  --accent-case: uppercase; --accent-track: 0.06em;
+  --t-axes: 'opsz' 96; --t-wght: 820; --t-track: -0.03em;
+  --grain: 0.55;
+  color-scheme: light;
+}
+/* Soir : « coulée dans la nuit ». */
+:root[data-night] [data-theme='volcans'], :root[data-night][data-theme='volcans'] {
+  --bg: #160f0d; --bg-2: #221714; --ink: #ecdfd6; --ink-2: #b3a196;
+  --accent: #ff7a4d; --line: #42302a; --cool: #8fa6b8;
+  --grain: 0.15;
+  color-scheme: dark;
+}

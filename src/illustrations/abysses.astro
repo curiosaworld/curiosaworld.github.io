@@ -1,0 +1,148 @@
+---
+/**
+ * Les abysses, profondeurs à l'échelle : 0 m en haut (y = 40), 11 000 m en bas (y = 620).
+ * 1 la colonne d'eau · 2 la zone éclairée · 3 le crépuscule · 4 minuit et bioluminescence
+ * 5 la plaine abyssale et la neige marine · 6 les sources hydrothermales · 7 la fosse
+ */
+import { scatter, rng } from '../components/illu/geo';
+const Y = (m: number) => 40 + m * (580 / 11000);
+const zones = [
+  { id: 'zone-soleil', a: 0, b: 200 },
+  { id: 'zone-crepuscule', a: 200, b: 1000 },
+  { id: 'zone-minuit', a: 1000, b: 4000 },
+  { id: 'zone-abysses', a: 4000, b: 6000 },
+];
+const FLOOR = Y(4500);
+const trench = `M330 ${FLOOR} C370 ${FLOOR + 10} 400 ${Y(7000)} 420 ${Y(9500)} C430 ${Y(10935)} 470 ${Y(10935)} 482 ${Y(9800)} C500 ${Y(7600)} 520 ${Y(5200)} 600 ${Y(4800)}`;
+const fond = `M60 ${FLOOR + 4} C140 ${FLOOR - 6} 220 ${FLOOR + 6} 330 ${FLOOR} ${trench.replace(`M330 ${FLOOR}`, '')}`;
+const ticks = [0, 1000, 2000, 4000, 6000, 8000, 11000];
+const r = rng(41);
+const lueurs = scatter(46, { x: 70, y: Y(1050), w: 520, h: Y(3900) - Y(1050) }, 9, 22);
+const neige = scatter(70, { x: 66, y: Y(300), w: 530, h: FLOOR - Y(300) - 10 }, 17, 16);
+const plancton = scatter(40, { x: 66, y: 44, w: 530, h: Y(200) - 46 }, 4, 9);
+// Le cachalot, vers 1 500 m : grosse tête carrée, mâchoire fine, nageoire caudale
+const C = { x: 128, y: Y(1500) };
+const cachalot = `M${C.x} ${C.y - 4} C${C.x} ${C.y - 14} ${C.x + 8} ${C.y - 17} ${C.x + 34} ${C.y - 17} C${C.x + 62} ${C.y - 17} ${C.x + 84} ${C.y - 12} ${C.x + 104} ${C.y - 5} C${C.x + 112} ${C.y - 3} ${C.x + 118} ${C.y - 2} ${C.x + 124} ${C.y - 10} L${C.x + 130} ${C.y - 12} L${C.x + 128} ${C.y} L${C.x + 132} ${C.y + 9} L${C.x + 124} ${C.y + 6} C${C.x + 116} ${C.y + 3} ${C.x + 108} ${C.y + 5} ${C.x + 96} ${C.y + 7} C${C.x + 72} ${C.y + 10} ${C.x + 40} ${C.y + 10} ${C.x + 20} ${C.y + 8} C${C.x + 8} ${C.y + 7} ${C.x} ${C.y + 4} ${C.x} ${C.y - 4} Z`;
+// La baudroie, vers 2 300 m
+const B = { x: 254, y: Y(2300) };
+---
+<svg class="illu illu-abysses" style="--ink:#eef7f8;--ink-2:#a9c9d2;--bg:#04121c;--bg-2:#0d2938;--accent:#ffb562;--cool:#8fdcf5" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <!-- Le ciel et l'océan, du turquoise au noir -->
+    <g class="trait"><rect x="0" y="-200" width="600" height="240" fill="url(#g-sky-blue)" />
+    <rect x="60" y="40" width="540" height="600" fill="url(#g-deep)" /></g>
+    {zones.map((z, i) => (
+      <g data-part={z.id} data-only="1" data-explore>
+        <rect x="60" y={Y(z.a)} width="540" height={Y(z.b) - Y(z.a)} fill="#7fd6e6" opacity=".05" />
+        <path d={`M60 ${Y(z.b)} L600 ${Y(z.b)}`} stroke="#bfeaf2" stroke-width=".7" stroke-dasharray="3 5" opacity=".45" />
+      </g>
+    ))}
+
+    <!-- Les rais de lumière, sous la surface -->
+    <g class="trait">
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <path d={`M${110 + i * 86} 40 L${150 + i * 86} 40 L${126 + i * 78 + 34} ${Y(1200)} L${92 + i * 78} ${Y(1200)} Z`} fill="url(#g-ray)" opacity=".7" class="a-glow" style={`--i:${i * 3}`} />
+      ))}
+    </g>
+    <g class="trait">{plancton.map(([x, y], i) => <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r=".9" fill="#e9fbff" opacity=".7" class="a-glow" style={`--i:${i}`} />)}</g>
+
+    <!-- Le fond : plaine abyssale et fosse -->
+    <g data-part="plaine" class="trait">
+      <path d={`${fond} L600 640 L60 640 Z`} fill="url(#g-sediment)" />
+      <path d={`${fond} L600 640 L60 640 Z`} fill="url(#stipple)" opacity=".35" />
+      {[[100, 2], [150, 4], [262, 3], [318, 2], [560, 3]].map(([x, s]) => <ellipse cx={x} cy={FLOOR + 3} rx={s * 3} ry={s * 1.6} fill="#2c3a41" />)}
+      <path d={fond} stroke="#6f8a93" stroke-width="1.6" fill="none" class="draw" pathLength="1" />
+    </g>
+
+    <!-- Surface, ciel et échelle -->
+    <g class="trait"><path d="M60 40 C90 34 120 46 150 40 S210 34 240 40 S300 46 330 40 S390 34 420 40 S480 46 510 40 S570 34 600 40" stroke="#e9fbff" stroke-width="2" fill="none" class="draw" pathLength="1" /></g>
+    <g data-only="1" data-explore><path d="M50 40 L50 620" class="ink-2" />
+    {ticks.map((m) => (
+      <g><path d={`M44 ${Y(m)} L56 ${Y(m)}`} class="ink-2" /><text x="40" y={Y(m) + 4} text-anchor="end" class="num">{m === 0 ? '0' : `${m / 1000} km`}</text></g>
+    ))}</g>
+
+    <!-- 2. La lumière pénètre à peine -->
+    <g data-s="2">
+      <g class="trait"><circle cx="560" cy="16" r="22" fill="url(#g-halo-warm)" />
+      <circle cx="560" cy="16" r="10" fill="#f6c445" /></g>
+      <path d={`M60 ${Y(200)} L600 ${Y(200)}`} stroke="#ffe08a" stroke-width="1.4" opacity=".75" />
+    </g>
+
+    <!-- 3. Le cachalot plonge, un calmar l'attend -->
+    <g data-part="cachalot" data-s="3" class="trait">
+      <path d={`M${C.x + 40} ${Y(200)} C${C.x + 30} ${Y(600)} ${C.x + 20} ${Y(1100)} ${C.x + 22} ${Y(1450)}`} stroke="#bfeaf2" stroke-width=".8" stroke-dasharray="2 4" fill="none" opacity=".6" />
+      <g class="a-swim">
+        <path d={cachalot} fill="#4a5963" />
+        <path d={cachalot} fill="url(#g-sphere)" opacity=".5" />
+        <path d={cachalot} stroke="#0d171c" stroke-width="1.2" fill="none" />
+        <path d={`M${C.x + 3} ${C.y + 5} C${C.x + 20} ${C.y + 9} ${C.x + 40} ${C.y + 9} ${C.x + 52} ${C.y + 7}`} stroke="#c9d3d8" stroke-width="1.2" fill="none" />
+        <circle cx={C.x + 38} cy={C.y - 2} r="1.4" fill="#0d171c" />
+        <path d={`M${C.x + 44} ${C.y + 6} L${C.x + 52} ${C.y + 15} L${C.x + 58} ${C.y + 8}`} fill="#3a464e" />
+        {[0, 1, 2, 3, 4].map((i) => <path d={`M${C.x + 50 + i * 9} ${C.y - 12 + (i % 2)} q3 4 0 8`} stroke="#6c7c86" stroke-width=".7" fill="none" />)}
+      </g>
+      <g class="a-swim" transform="translate(22 -30)" style="--i:2">
+        <path d={`M${C.x + 150} ${C.y + 30} c10 -4 20 -4 26 0 c-6 4 -16 4 -26 0 Z`} fill="#b5523e" />
+        {[0, 1, 2, 3].map((i) => <path d={`M${C.x + 150} ${C.y + 30} q-10 ${i * 3 - 4} -20 ${i * 4 - 6}`} stroke="#b5523e" stroke-width="1.2" fill="none" />)}
+      </g>
+    </g>
+
+    <!-- 4. La baudroie et les lueurs -->
+    <g data-s="4" class="trait">
+      {lueurs.map(([x, y], i) => <g class="a-glow" style={`--i:${i}`}><circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={(3 + r() * 5).toFixed(1)} fill="url(#g-bio)" /><circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="1" fill="#e6fdff" /></g>)}
+      <g class="a-swim" style="--i:3">
+        <path d="M420 230 c8 -10 26 -12 40 -4 c-12 2 -16 8 -14 14 c-8 -2 -18 -4 -26 -10 Z" fill="#2f5f6a" opacity=".8" />
+        {[0, 1, 2, 3, 4].map((k) => <circle cx={424 + k * 7} cy={229 + (k % 2)} r="1.4" fill="#8ff3ff" class="a-glow" style={`--i:${k * 2}`} />)}
+      </g>
+    </g>
+    <g data-part="baudroie" data-s="4" class="trait">
+      <g class="a-swim" style="--i:1">
+        <path d={`M${B.x - 26} ${B.y} C${B.x - 24} ${B.y - 18} ${B.x + 4} ${B.y - 24} ${B.x + 22} ${B.y - 10} L${B.x + 38} ${B.y - 18} L${B.x + 34} ${B.y} L${B.x + 40} ${B.y + 16} L${B.x + 22} ${B.y + 8} C${B.x + 8} ${B.y + 20} ${B.x - 22} ${B.y + 18} ${B.x - 26} ${B.y} Z`} fill="#20282c" />
+        <path d={`M${B.x - 26} ${B.y} C${B.x - 24} ${B.y - 18} ${B.x + 4} ${B.y - 24} ${B.x + 22} ${B.y - 10} L${B.x + 38} ${B.y - 18} L${B.x + 34} ${B.y} L${B.x + 40} ${B.y + 16} L${B.x + 22} ${B.y + 8} C${B.x + 8} ${B.y + 20} ${B.x - 22} ${B.y + 18} ${B.x - 26} ${B.y} Z`} stroke="#5d6f75" stroke-width="1" fill="none" />
+        <path d={`M${B.x - 26} ${B.y} L${B.x - 8} ${B.y + 2}`} stroke="#0a0f11" stroke-width="2" />
+        {[0, 1, 2, 3, 4, 5].map((k) => <path d={`M${B.x - 24 + k * 3} ${B.y - 1} l1.2 ${k % 2 ? 4 : -4}`} stroke="#e8e4d8" stroke-width=".9" />)}
+        <circle cx={B.x - 10} cy={B.y - 8} r="2.2" fill="#d8eef2" /><circle cx={B.x - 10} cy={B.y - 8} r="1" fill="#0a0f11" />
+        <path d={`M${B.x - 6} ${B.y - 16} C${B.x - 10} ${B.y - 34} ${B.x - 28} ${B.y - 38} ${B.x - 34} ${B.y - 30}`} stroke="#5d6f75" stroke-width="1.2" fill="none" />
+        <g class="a-glow"><circle cx={B.x - 34} cy={B.y - 29} r="13" fill="url(#g-bio)" /><circle cx={B.x - 34} cy={B.y - 29} r="2.6" fill="#f4feff" /></g>
+      </g>
+    </g>
+
+    <!-- 5. La neige marine -->
+    <g data-s="5" class="trait">
+      <g>{neige.map(([x, y], i) => <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={i % 5 ? 0.9 : 1.5} fill="#e4eef0" opacity=".7" class="a-fall" style={`--i:${i}`} />)}</g>
+    </g>
+
+    <!-- 6. Une source hydrothermale -->
+    <g data-part="cheminee" data-s="6" class="trait">
+      <path d={`M186 ${FLOOR + 2} L192 ${FLOOR - 22} L188 ${FLOOR - 30} L196 ${FLOOR - 44} L206 ${FLOOR - 46} L210 ${FLOOR - 30} L214 ${FLOOR - 22} L220 ${FLOOR + 2} Z`} fill="#141a1d" stroke="#6f8a93" stroke-width="1" />
+      <path d={`M196 ${FLOOR - 30} L208 ${FLOOR - 32} M194 ${FLOOR - 14} L212 ${FLOOR - 16}`} stroke="#c06a3a" stroke-width="1" opacity=".7" />
+      <g>{Array.from({ length: 12 }, (_, i) => <circle cx={201 + ((i * 7) % 10) - 5} cy={FLOOR - 50} r={4 + (i % 4) * 2.5} fill="#3a3f42" opacity=".75" class="a-rise" style={`--i:${i}`} />)}</g>
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+        const x = 160 + i * 8 + (i > 3 ? 46 : 0), h = 14 + ((i * 5) % 9);
+        return <g class="a-sway" style={`--i:${i}`}><path d={`M${x} ${FLOOR + 2} L${x} ${FLOOR - h}`} stroke="#e8e0d0" stroke-width="2.6" stroke-linecap="round" /><path d={`M${x - 3} ${FLOOR - h} q3 -8 6 0 Z`} fill="#d23a2a" /></g>;
+      })}
+      {[0, 1, 2].map((i) => <path d={`M${232 + i * 9} ${FLOOR - 2} l4 -3 l4 3 l-1 2 l-6 0 Z`} fill="#e8d6c0" />)}
+    </g>
+
+    <!-- 7. La fosse, Trieste et l'Everest -->
+    <g data-part="everest" data-s="7" class="trait">
+      <path d={`M430 ${Y(10935)} L462 ${Y(2086)} L470 ${Y(2400)} L478 ${Y(2200)} L510 ${Y(10935)}`} stroke="#ffb08a" stroke-width="1.4" stroke-dasharray="4 3" fill="#ffb08a" fill-opacity=".06" />
+      <path d={`M455 ${Y(2700)} L462 ${Y(2086)} L470 ${Y(2400)} L478 ${Y(2200)} L484 ${Y(2700)} L470 ${Y(2550)} Z`} fill="#ffffff" opacity=".5" />
+    </g>
+    <g data-part="trieste" data-s="7" class="trait">
+      <rect x="438" y={Y(10935) - 24} width="30" height="11" rx="5.5" fill="#d9dde0" stroke="#0d171c" />
+      <circle cx="453" cy={Y(10935) - 8} r="5.5" fill="#9aa5ab" stroke="#0d171c" />
+      <circle cx="453" cy={Y(10935) - 8} r="12" fill="url(#g-halo-warm)" opacity=".7" />
+    </g>
+
+    <!-- Légendes -->
+    <g class="no-explore">
+      <g data-only="1"><text x="330" y="300" text-anchor="middle" class="lbl">profondeurs à l’échelle</text></g>
+      <g data-only="2"><text x="300" y="560" text-anchor="middle" class="lbl acc">la zone éclairée</text><text x="300" y="582" text-anchor="middle" class="lbl sm">200 m à peine</text></g>
+      <g data-only="3"><text x="300" y="566" text-anchor="middle" class="lbl acc">un cachalot en chasse</text><text x="300" y="588" text-anchor="middle" class="lbl sm">à plus de 1 000 m, en apnée</text></g>
+      <g data-only="4"><text x="300" y="580" text-anchor="middle" class="lbl acc">la baudroie et sa canne à pêche</text></g>
+      <g data-only="5"><text x="300" y="60" text-anchor="middle" class="lbl acc">la neige marine</text><text x="300" y="82" text-anchor="middle" class="lbl sm">vers 4 500 m, dans la lumière d’un sous-marin</text></g>
+      <g data-only="6"><text x="580" y="60" text-anchor="end" class="lbl acc">fumeurs noirs</text><text x="580" y="82" text-anchor="end" class="lbl sm">jusqu’à 400 °C environ</text></g>
+      <g data-only="7"><text x="300" y="56" text-anchor="middle" class="lbl acc">fosse des Mariannes, près de 11 000 m</text><text x="300" y="78" text-anchor="middle" class="lbl sm">le Trieste, 23 janvier 1960</text></g>
+    </g>
+  </g>
+</svg>

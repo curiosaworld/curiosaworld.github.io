@@ -1,0 +1,284 @@
+---
+import Base from '../layouts/Base.astro';
+import Backdrop from '../components/Backdrop.astro';
+import { THEMES } from '../data/themes';
+import { getSujets, urlOf } from '../lib/sujets';
+
+const sujets = await getSujets();
+const curiosites = sujets.flatMap((s) => s.data.curiosites.map((c) => ({ c, s })));
+---
+<Base title="CURIOSA" description="Un livre illustré vivant : l’espace, le corps, l’histoire, la Terre et bien d’autres mondes, racontés par planches qui s’animent sous vos yeux." theme="accueil" bodyClass="page-accueil">
+  <Fragment slot="current">Encyclopédie vivante · Tome I</Fragment>
+  <Backdrop slot="backdrop" themes={THEMES.map((t) => t.id)} home />
+
+  <div class="prologue">
+    <div class="ouverture-scene" aria-hidden="true">
+      <script is:inline>
+        // L'image fixe qui convient à l'écran et à l'heure, demandée tout de suite ; la 3D prendra sa place.
+        (function () {
+          var d = document.documentElement, h = document.currentScript.parentNode, i = new Image();
+          var poser = function () { if (!h.classList.contains('en-3d')) i.src = '/reel/accueil-' + (innerWidth < innerHeight ? 'portrait' : 'paysage') + '-' + (d.hasAttribute('data-night') ? 'soir' : 'jour') + '.webp'; };
+          i.alt = ''; i.fetchPriority = 'high'; poser(); h.appendChild(i);
+          new MutationObserver(poser).observe(d, { attributes: true, attributeFilter: ['data-night'] }); addEventListener('resize', poser);
+        })();
+      </script>
+      <noscript><img src="/reel/accueil-paysage-jour.webp" alt="" /></noscript>
+    </div>
+    <header class="garde">
+      <p class="kicker garde-k">Encyclopédie vivante · Tome I</p>
+      <h1 class="garde-title">CURIOSA</h1>
+      <p class="garde-hook">Un livre où chaque page en ouvre une autre.</p>
+      <i class="fleuron garde-fleuron" aria-hidden="true"></i>
+    </header>
+
+    <div class="acces">
+      <button type="button" class="acces-ch" data-open-search aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Une étoile, un os, un pharaon…</button>
+      <a class="acces-b" href="/planches/">Toutes les planches</a>
+      <a class="acces-b" href={urlOf(sujets[0])} data-hasard={JSON.stringify(sujets.map(urlOf))}>Au hasard <span aria-hidden="true">↝</span></a>
+    </div>
+    <aside class="reprendre" hidden aria-label="Reprendre ma lecture">
+      <a href="#">
+        <span class="kicker">Reprendre ma lecture</span>
+        <span class="rp-title"></span>
+        <span class="rp-bar" aria-hidden="true"><span></span></span>
+      </a>
+    </aside>
+  </div>
+
+  <div class="accueil">
+    <nav class="sommaire" aria-label="Sommaire des thèmes">
+      <p class="kicker sommaire-k">Sommaire</p>
+      <ol>
+        {THEMES.map((t, n) => {
+          const list = sujets.filter((s) => s.data.theme === t.id);
+          return (
+            <li class="chap" data-t={t.id}>
+              <a class="chap-link" href={`/${t.id}/`}>
+                <span class="chap-num">{t.num}</span>
+                <span class="chap-name display" data-theme-font={t.id} style={`view-transition-name: vt-t-${t.id}`}>{t.nom}</span>
+                <span class="chap-devise">{t.devise}</span>
+              </a>
+              <ul class="chap-sujets">
+                {list.map((s, i) => (
+                  <li class:list={[list.length === 1 && 'seule']}><a href={urlOf(s)} data-lue={s.id}><img src={`/vignettes/${s.id}.webp`} srcset={`/vignettes/petites/${s.id}.webp 337w, /vignettes/${s.id}.webp 562w`} sizes="(max-width: 1000px) 30vw, 140px" alt="" width="562" height="600" loading="lazy" decoding="async" /><span>{s.data.titre}</span></a></li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+
+    <nav class="outils" aria-labelledby="outils-h">
+      <p class="kicker" id="outils-h">Voyager autrement</p>
+      <ul>
+        <li><a href="/echelles/"><span>Le comparateur d’échelles</span><small>D’un virus à l’orbite de Neptune</small></a></li>
+        <li><a href="/frise/"><span>La grande frise</span><small>Toutes les dates sur une seule ligne</small></a></li>
+        <li><a href="/liens/"><span>La carte des liens</span><small>La constellation des planches</small></a></li>
+      </ul>
+    </nav>
+
+
+    <footer class="curiosite" aria-labelledby="cj-h">
+      <p class="kicker" id="cj-h">La curiosité du jour</p>
+      <ul class="cj-list">
+        {curiosites.map(({ c, s }, i) => (
+          <li data-i={i}>
+            <p class="cj-text">{c}</p>
+            <a class="cj-link" href={urlOf(s)}>Lire « {s.data.titre} » →</a>
+          </li>
+        ))}
+      </ul>
+      <script is:inline>
+        // Choisie avant le premier affichage : pas de clignotement. Sans JavaScript, la première s'affiche.
+        (function () {
+          var items = document.querySelectorAll('.cj-list li');
+          var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+          for (var i = 0; i < items.length; i++) items[i].hidden = i !== day % items.length;
+        })();
+      </script>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  /* Mise en page au défilement : sa police italique (80 Ko) n’est demandée qu’à l’approche. */
+  .curiosite { content-visibility: auto; contain-intrinsic-size: auto 320px; }
+  .accueil { padding: 3vh var(--gutter) 6vh; max-width: 96rem; margin: 0 auto; }
+  :global(.page-accueil .runhead .current) { opacity: 0; }
+
+  /* Le livre s'ouvre : un ciel sombre en haut pour le titre, le relief en bas, et la page qui reprend dans la brume. */
+  .prologue {
+    --ink: #fdf6ea; --ink-2: #ebe2d6; --accent: #ffb48f; --line: #ffffff55; --bg: #101626; color: var(--ink);
+    position: relative; isolation: isolate; min-height: min(100svh, 66rem); padding: calc(var(--head-h) + 5.5vh) var(--gutter) clamp(19rem, 50svh, 34rem);
+  }
+  .ouverture-scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(#0d1730, #6d5668 62%, transparent 96%); -webkit-mask-image: linear-gradient(#000 86%, transparent 100%); mask-image: linear-gradient(#000 86%, transparent 100%); }
+  :global(:root[data-night]) .ouverture-scene { background: linear-gradient(#04060f, #10182a 62%, transparent 96%); }
+  .ouverture-scene :global(:is(img, canvas)) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .ouverture-scene :global(img) { animation: approche 2.6s var(--ease) both; }
+  .ouverture-scene :global(canvas) { opacity: 0; transition: opacity 1.4s; }
+  .ouverture-scene:global(.en-3d) :global(canvas) { opacity: 1; }
+  /* Un voile sombre derrière le titre : il reste lisible à toute heure. */
+  .prologue::before { content: ''; position: absolute; inset: 0 0 auto; height: 26rem; z-index: -1; background: linear-gradient(rgb(10 15 36 / 0.68), rgb(10 15 36 / 0.56) 64%, transparent); pointer-events: none; }
+  @media (min-width: 560px) and (max-aspect-ratio: 1/1) { .prologue::before { height: 32rem; background: linear-gradient(rgb(10 15 36 / 0.78), rgb(10 15 36 / 0.66) 60%, transparent); } }
+  .ouverture-scene { z-index: -2; }
+  @keyframes approche { from { transform: scale(1.05); } }
+
+  .garde { text-align: center; margin-bottom: 4vh; text-shadow: 0 1px 18px rgb(8 12 28 / 0.55); }
+  .garde :is(.kicker, .garde-hook) { color: var(--ink); }
+  .garde-title {
+    margin: 1rem 0 0.6rem;
+    font-family: var(--font-title);
+    font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
+    font-weight: 300;
+    font-size: clamp(2.5rem, 1.1rem + 5.6vw, 6rem);
+    letter-spacing: 0.34em;
+    padding: 0.06em 0 0.06em 0.34em; margin-inline: -0.34em;
+    line-height: 1;
+    animation: garde 1.4s var(--ease) both, reflet 3.2s ease-in-out 1.2s both;
+    background: linear-gradient(105deg, var(--ink) 42%, var(--accent) 50%, var(--ink) 58%) 0% 0 / 260% 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  @keyframes garde { from { letter-spacing: 0.6em; opacity: 0; } }
+  @keyframes reflet { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+  .garde-fleuron { margin-top: 1.6rem; }
+  .garde-hook { font-style: italic; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); color: var(--ink-2); margin: 0; }
+
+  .acces { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin: 0 0 3vh; font-family: var(--font-ui); }
+  .acces-ch, .acces-b { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0 1.3rem; border: 1px solid var(--ink-2); border-radius: 999px; background: rgb(14 19 34 / 0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--ink); text-decoration: none; font-size: 0.95rem; cursor: pointer; transition: border-color 0.25s, color 0.25s; }
+  .acces-ch { width: min(24rem, 100%); color: var(--ink-2); }
+  .acces-ch svg { width: 1.1rem; height: 1.1rem; }
+  .acces-ch:hover, .acces-b:hover { border-color: var(--accent); color: var(--accent); }
+
+  .sommaire-k { margin-bottom: 0; border-bottom: 1px solid var(--line); padding-bottom: 0.6rem; }
+  .sommaire ol { list-style: none; margin: 0; padding: 0; }
+  .chap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 1rem 3rem; align-items: center; border-bottom: 1px solid color-mix(in oklab, var(--line) 70%, transparent); padding: 1.5rem 0; }
+  .chap-link { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: baseline; gap: 0.2rem 1rem; text-decoration: none; color: var(--ink); }
+  .chap-link:hover { color: var(--ink); }
+  .chap-num { font-family: var(--font-title); font-size: clamp(1rem, 0.8rem + 0.6vw, 1.4rem); color: var(--ink-2); font-variant-numeric: lining-nums; }
+  .chap-name {
+    font-size: clamp(2.3rem, 1rem + 4.5vw, 5.2rem); line-height: 1; padding-block: 0.04em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30, 'WONK' 0; font-weight: 380; letter-spacing: -0.02em;
+    transition: color var(--morph) var(--ease), font-variation-settings var(--morph) var(--ease), font-weight var(--morph) var(--ease), letter-spacing var(--morph) var(--ease);
+  }
+  .chap-devise { grid-column: 2; font-style: italic; color: var(--ink-2); font-size: 1.05rem; line-height: 1.4; }
+  .chap-sujets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; font-family: var(--font-ui); font-size: 0.86rem; line-height: 1.3; }
+  .chap-sujets a { display: grid; gap: 0.5rem; text-decoration: none; }
+  .chap-sujets img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; outline: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); outline-offset: -1px; transition: transform 0.4s var(--ease), box-shadow 0.4s; }
+  /* Un univers à une seule planche : une image large plutôt que deux cases vides. */
+  .chap-sujets .seule { grid-column: 1 / -1; }
+  .chap-sujets .seule img { aspect-ratio: 2.7; object-position: 50% 62%; }
+  .chap-sujets a:hover img, .chap-sujets a:focus-visible img { transform: translateY(-4px); box-shadow: 0 16px 26px -16px rgb(0 0 0 / 0.55); }
+  .chap-sujets a:hover span { text-decoration: underline; }
+
+  /* Le thème actif prend la police de son univers, les autres s'effacent un peu. */
+  .chap.active .chap-name { font-variation-settings: var(--t-axes); font-weight: var(--t-wght); letter-spacing: var(--t-track); }
+  .chap.active .chap-num { color: var(--accent); }
+  .sommaire.has-active .chap:not(.active) .chap-name { color: var(--ink-2); }
+  .sommaire.has-active .chap:not(.active) img { opacity: 0.55; }
+
+  .curiosite { margin: 9vh auto 4vh; }
+  .outils { margin-top: 8vh; }
+  .outils ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+  .outils a { display: grid; gap: 0.3rem; height: 100%; padding: 1.3rem; border: 1px solid var(--line); border-radius: 4px; text-decoration: none; color: var(--ink); transition: border-color 0.3s; }
+  .outils a:hover { border-color: var(--accent); }
+  .outils span { font-family: var(--font-title); font-size: 1.4rem; }
+  .outils small { font-family: var(--font-ui); font-size: 0.84rem; color: var(--ink-2); }
+
+  .reprendre { margin: 0 auto; width: fit-content; max-width: 100%; }
+  .reprendre a { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.9rem; text-decoration: none; padding: 0.65rem 1.5rem 0.75rem; border: 1px solid var(--line); border-radius: 14px; background: rgb(14 19 34 / 0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-align: center; color: var(--ink); }
+  .rp-title { font-family: var(--font-title); font-size: 1.15rem; }
+  .rp-bar { position: absolute; inset: auto 0 0; height: 3px; background: var(--line); }
+  .rp-bar span { display: block; height: 100%; background: var(--accent); width: var(--w, 0%); }
+
+  .curiosite { margin: 9vh auto 4vh; max-width: 46rem; text-align: center; }
+  .cj-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .cj-text {
+    font-family: var(--font-title); font-variation-settings: 'opsz' 48, 'SOFT' 60; font-style: italic; font-weight: 340;
+    font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2.2rem); line-height: 1.25; margin: 0 0 1rem; text-wrap: balance;
+  }
+  .cj-text::before { content: '« '; color: var(--accent); }
+  .cj-text::after { content: ' »'; color: var(--accent); }
+  .cj-link { font-family: var(--font-ui); font-size: 0.9rem; letter-spacing: 0.04em; }
+  :global(html:not(.js)) .cj-list li:not(:first-child) { display: none; }
+  .hasard { margin: 3rem 0 0; }
+  .hasard a {
+    display: inline-flex; gap: 0.5rem; align-items: center; padding: 0.7rem 1.3rem;
+    border: 1px solid var(--line); border-radius: 999px; text-decoration: none;
+    font-family: var(--font-ui); font-size: 0.9rem; letter-spacing: 0.03em;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .hasard a:hover { border-color: var(--accent); background: color-mix(in oklab, var(--bg-2) 60%, transparent); }
+
+  @media (max-width: 900px) {
+    .chap { grid-template-columns: 1fr; padding: 2rem 0; }
+    .chap-link { grid-template-columns: 2.4rem minmax(0, 1fr); }
+    .sommaire.has-active .chap:not(.active) img { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .garde-title, .ouverture-scene :global(img) { animation: none; } .ouverture-scene :global(canvas) { transition: none; } }
+  :global(:root[data-calme]) .ouverture-scene :global(img) { animation: none; }
+</style>
+
+<script>
+  import '../scripts/accueil-scene';
+  const root = document.documentElement;
+  const sommaire = document.querySelector<HTMLElement>('.sommaire')!;
+  const chaps = [...document.querySelectorAll<HTMLElement>('.chap')];
+  let leaveTimer = 0;
+
+  const enter = (chap: HTMLElement | null) => {
+    clearTimeout(leaveTimer);
+    chaps.forEach((c) => c.classList.toggle('active', c === chap));
+    sommaire.classList.toggle('has-active', !!chap);
+    root.setAttribute('data-theme', chap ? chap.dataset.t! : 'accueil');
+  };
+
+  const mobile = matchMedia('(max-width: 760px)');
+  chaps.forEach((c) => {
+    c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !mobile.matches) enter(c); });
+    c.addEventListener('focusin', () => enter(c));
+  });
+  sommaire.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && !mobile.matches) leaveTimer = window.setTimeout(() => enter(null), 180);
+  });
+  sommaire.addEventListener('focusout', (e) => { if (!sommaire.contains(e.relatedTarget as Node)) enter(null); });
+
+  // Sur mobile (et sur écrans tactiles) : l'univers s'installe quand le thème arrive au centre.
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!mobile.matches && matchMedia('(hover: hover)').matches) return;
+      const vis = entries.filter((e) => e.isIntersecting);
+      if (vis.length) enter(vis[0].target as HTMLElement);
+      else if (scrollY < innerHeight * 0.4) enter(null);
+    },
+    { rootMargin: '-40% 0px -40% 0px' },
+  );
+  chaps.forEach((c) => io.observe(c));
+  addEventListener('scroll', () => {
+    if ((mobile.matches || !matchMedia('(hover: hover)').matches) && scrollY < innerHeight * 0.3) enter(null);
+  }, { passive: true });
+
+  // Une planche au hasard (jamais celle qu'on lisait en dernier)
+  const hasard = document.querySelector<HTMLAnchorElement>('[data-hasard]');
+  hasard?.addEventListener('click', (e) => {
+    const urls: string[] = JSON.parse(hasard.dataset.hasard!);
+    let last = '';
+    try { last = JSON.parse(localStorage.getItem('curiosa-reprendre') ?? '{}').u ?? ''; } catch {}
+    const pool = urls.filter((u) => u !== last);
+    e.preventDefault();
+    location.href = pool[Math.floor(Math.random() * pool.length)];
+  });
+
+  // Reprendre ma lecture
+  try {
+    const r = JSON.parse(localStorage.getItem('curiosa-reprendre') ?? 'null');
+    if (r && r.u && r.p > 3 && r.p < 97) {
+      const box = document.querySelector<HTMLElement>('.reprendre')!;
+      const a = box.querySelector('a')!;
+      a.href = `${r.u}#reprendre`;
+      box.querySelector('.rp-title')!.textContent = `${r.t} — ${r.th}`;
+      box.querySelector<HTMLElement>('.rp-bar span')!.style.setProperty('--w', `${r.p}%`);
+      box.hidden = false;
+    }
+  } catch {}
+</script>

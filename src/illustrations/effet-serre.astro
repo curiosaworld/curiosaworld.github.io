@@ -1,0 +1,28 @@
+---
+/**
+ * L’effet de serre. 1 la lumière entre · 2 la chaleur repart · 3 la couverture · 4 un monde vivable · 5 la courbe · 6 les effets en chaîne · 7 les leviers
+ * La scène est en trois dimensions (src/reel/effet-serre.ts). Ici : légendes, et zones (data-part) du schéma, étape 0.
+ */
+---
+<svg class="illu illu-effet-serre" style="--ink:#eef7f8;--ink-2:#c3d6dc;--bg:#0a0d14;--bg-2:#1a2430;--accent:#ffb978;--cool:#93d8f5" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="sol" class="trait"><path d="M0 462 L600 452 L600 640 L0 640 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="soleil" class="trait"><path d="M36 66 A34 34 0 1 1 104 66 A34 34 0 1 1 36 66 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="albedo" class="trait"><path d="M114 462 L240 46 L262 48 L134 466 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="infrarouge" class="trait"><path d="M336 50 L360 50 L352 200 L350 300 L340 462 L308 462 L322 300 L334 200 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="gaz" class="trait"><path d="M87 250 A25 14 0 1 1 137 250 A25 14 0 1 1 87 250 Z M169 298 A25 14 0 1 1 219 298 A25 14 0 1 1 169 298 Z M255 236 A25 14 0 1 1 305 236 A25 14 0 1 1 255 236 Z M345 298 A25 14 0 1 1 395 298 A25 14 0 1 1 345 298 Z M425 246 A25 14 0 1 1 475 246 A25 14 0 1 1 425 246 Z M503 304 A25 14 0 1 1 553 304 A25 14 0 1 1 503 304 Z M127 346 A25 14 0 1 1 177 346 A25 14 0 1 1 127 346 Z M299 358 A25 14 0 1 1 349 358 A25 14 0 1 1 299 358 Z M463 362 A25 14 0 1 1 513 362 A25 14 0 1 1 463 362 Z M215 206 A25 14 0 1 1 265 206 A25 14 0 1 1 215 206 Z M395 202 A25 14 0 1 1 445 202 A25 14 0 1 1 395 202 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="banquise" class="trait"><path d="M0 534 L60 522 L180 528 L202 556 L150 588 L0 596 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="solutions" class="trait"><path d="M322 572 L340 552 L296 552 L230 522 L232 420 L208 396 L270 398 L300 438 L330 380 L402 398 L390 500 L386 545 L505 545 L532 608 L324 614 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="courbe" data-only="9" data-explore><g transform="translate(328 0) scale(.75)"><rect x="44" y="22" width="292" height="196" rx="8" style="fill:#0b1018;opacity:.86" /><path d="M64 56 L64 184 L320 184" class="ink-2" fill="none" /><path d="M64.0 177.0 L103.1 168.0 L142.1 155.0 L181.2 140.0 L220.3 124.0 L259.3 104.0 L298.4 80.0 L314.0 70.0" class="ink acc" stroke-width="3" fill="none" /><text x="64" y="206" class="num">1960</text><text x="314" y="206" text-anchor="end" class="num">2024</text><text x="64" y="46" class="num">CO₂ · de 317 à 424 ppm</text></g></g>
+    <g class="no-explore">
+      <g data-only="5"><g transform="translate(250 0)"><rect x="44" y="22" width="292" height="196" rx="8" style="fill:#0b1018;opacity:.86" /><path d="M64 56 L64 184 L320 184" class="ink-2" fill="none" /><path d="M64.0 177.0 L103.1 168.0 L142.1 155.0 L181.2 140.0 L220.3 124.0 L259.3 104.0 L298.4 80.0 L314.0 70.0" class="ink acc" stroke-width="3" fill="none" /><text x="64" y="206" class="num">1960</text><text x="314" y="206" text-anchor="end" class="num">2024</text><text x="64" y="46" class="num">CO₂ · de 317 à 424 ppm</text></g></g>
+      <g data-only="1"><text x="300" y="44" text-anchor="middle" class="lbl">une partie est renvoyée</text><text x="300" y="612" text-anchor="middle" class="lbl">la lumière chauffe le sol</text></g>
+      <g data-only="2"><text x="300" y="60" text-anchor="middle" class="lbl">infrarouge</text></g>
+      <g data-only="3"><text x="300" y="616" text-anchor="middle" class="lbl">les gaz renvoient une partie vers le bas</text></g>
+      <g data-only="4"><text x="300" y="64" text-anchor="middle" class="lbl">température moyenne</text><text x="144" y="452" text-anchor="middle" class="lbl">sans : −18 °C</text><text x="444" y="452" text-anchor="middle" class="lbl">avec : 15 °C</text></g>
+      <g data-only="5"><text x="300" y="612" text-anchor="middle" class="lbl sm">davantage de gaz, davantage de chaleur retenue</text></g>
+      <g data-only="6"><text x="300" y="60" text-anchor="middle" class="lbl">la glace recule</text></g>
+      <g data-only="7"><text x="300" y="612" text-anchor="middle" class="lbl">des leviers existent</text></g>
+    </g>
+  </g>
+</svg>

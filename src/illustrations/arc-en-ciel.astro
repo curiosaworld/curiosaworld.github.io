@@ -1,0 +1,28 @@
+---
+/**
+ * L’arc-en-ciel. 1 le Soleil dans le dos · 2 le prisme · 3 entrer dans la goutte · 4 le rebond · 5 une goutte, une couleur · 6 le double arc · 7 le cercle
+ * La scène est en trois dimensions (src/reel/arc-en-ciel.ts). Ici : légendes, et zones (data-part) du schéma, étape 0.
+ */
+---
+<svg class="illu illu-arc-en-ciel" style="--ink:#eef7f8;--ink-2:#c3d6dc;--bg:#0a0d14;--bg-2:#1a2430;--accent:#ffb978;--cool:#93d8f5" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="observateur" class="trait"><path d="M276 566 L278 474 L286 456 L301 456 L309 472 L310 522 L304 566 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="bande-sombre" class="trait"><path d="M0 430 A379 379 0 0 1 600 430 L538 425 A307 307 0 0 0 62 425 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="arc-primaire" class="trait"><path d="M62 425 A307 307 0 0 1 538 425 L511 425 A287 287 0 0 0 89 425 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="arc-secondaire" class="trait"><path d="M0 393 A403 403 0 0 1 600 393 L600 430 A379 379 0 0 0 0 430 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="soleil" class="trait"><path d="M0 55 L250 55 L250 75 L0 75 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="goutte" class="trait"><path d="M206 146 A94 94 0 1 1 394 146 A94 94 0 1 1 206 146 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="refraction" class="trait"><path d="M226 65 A26 26 0 1 1 278 65 A26 26 0 1 1 226 65 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="reflexion" class="trait"><path d="M361 112 A26 26 0 1 1 413 112 A26 26 0 1 1 361 112 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="dispersion" class="trait"><path d="M312 236 L326 246 L36 516 L2 492 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g class="no-explore">
+      <g data-only="1"><text x="300" y="48" text-anchor="middle" class="lbl">rouge dehors, violet dedans</text><text x="24" y="596" class="lbl sm">le Soleil,</text><text x="24" y="616" class="lbl sm">dans votre dos</text></g>
+      <g data-only="2"><text x="300" y="60" text-anchor="middle" class="lbl">la lumière blanche contient</text><text x="300" y="86" text-anchor="middle" class="lbl">toutes les couleurs</text></g>
+      <g data-only="3"><text x="300" y="60" text-anchor="middle" class="lbl">la lumière entre et se courbe</text></g>
+      <g data-only="4"><text x="490" y="190" class="lbl">rebond</text><text x="270" y="470" text-anchor="middle" class="lbl acc">42°</text></g>
+      <g data-only="5"><text x="300" y="584" text-anchor="middle" class="lbl">chaque goutte envoie</text><text x="300" y="610" text-anchor="middle" class="lbl">une seule couleur vers votre œil</text></g>
+      <g data-only="6"><text x="300" y="108" text-anchor="middle" class="lbl sm">arc secondaire : couleurs inversées</text><text x="300" y="204" text-anchor="middle" class="lbl sm">bande d’Alexandre</text></g>
+      <g data-only="7"><text x="300" y="612" text-anchor="middle" class="lbl">vu d’avion : un cercle complet</text></g>
+    </g>
+  </g>
+</svg>

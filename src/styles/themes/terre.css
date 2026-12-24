@@ -1,0 +1,20 @@
+/* IV. Terre & Dinosaures — les strates. */
+[data-theme='terre'] {
+  --bg: #e6d3ae; --bg-2: #d8c095; --ink: #2a211a; --ink-2: #5a4a3a;
+  --accent: #7c351b; --line: #b89a6a; --cool: #424b29;
+  --ochre: #c8892e; --fossil: #5e6b3a; --slate: #4a4540;
+  --font-accent: 'Barlow Condensed', sans-serif;
+  --font-h2: 'Fraunces Variable', serif;
+  --accent-case: uppercase; --accent-track: 0.08em;
+  --t-axes: 'opsz' 72, 'SOFT' 50, 'WONK' 0; --t-wght: 860; --t-track: -0.03em;
+  --grain: 0.7;
+  color-scheme: light;
+}
+/* Soir : « galerie du muséum, la nuit ». */
+:root[data-night] [data-theme='terre'], :root[data-night][data-theme='terre'] {
+  --bg: #1a1714; --bg-2: #24201c; --ink: #e8dcc6; --ink-2: #b5a68e;
+  --accent: #d9774f; --line: #4a4038; --cool: #9aae6a;
+  --ochre: #d9a14e; --fossil: #9aae6a; --slate: #3a3632;
+  --grain: 0.2;
+  color-scheme: dark;
+}

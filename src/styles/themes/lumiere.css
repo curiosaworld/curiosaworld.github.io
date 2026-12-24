@@ -1,0 +1,17 @@
+/* IX. Lumière & couleurs — le banc d'optique dans une pièce obscure : velours noir, prisme, spectre. */
+[data-theme='lumiere'] {
+  --bg: #131219; --bg-2: #1d1b26; --ink: #f1eee6; --ink-2: #b6b1c4;
+  --accent: #f6b44a; --line: #3a3746; --cool: #8db7ff;
+  --font-accent: 'Space Grotesk Variable', sans-serif;
+  --font-h2: 'Fraunces Variable', serif;
+  --accent-case: none; --accent-track: 0.01em;
+  --t-axes: 'opsz' 144; --t-wght: 300; --t-track: 0.01em;
+  --grain: 0.08;
+  color-scheme: dark;
+}
+/* Soir : la chambre noire, encore plus sombre. */
+:root[data-night] [data-theme='lumiere'], :root[data-night][data-theme='lumiere'] {
+  --bg: #09080d; --bg-2: #121019; --ink: #e9e5dc; --ink-2: #a9a3b8;
+  --accent: #f3a93a; --line: #2b2935; --cool: #7fa9f5;
+  --grain: 0.05;
+}

@@ -1,0 +1,6 @@
+---
+/** Un passage réservé aux lectures plus profondes (2 = Comprendre, 3 = Approfondir). */
+interface Props { n: 2 | 3 }
+const { n } = Astro.props;
+---
+<div class="niveau" data-level={n}><slot /></div>

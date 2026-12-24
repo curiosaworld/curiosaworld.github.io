@@ -1,0 +1,27 @@
+---
+/**
+ * Le feu. 1 le foyer · 2 le triangle, sous une cloche · 3 la cire et la mèche · 4 les zones de la flamme · 5 la suie · 6 les atomes · 7 la flamme sans pesanteur
+ * La scène est en trois dimensions (src/reel/feu.ts). Ici : légendes, et zones (data-part) du schéma, étape 0.
+ */
+---
+<svg class="illu illu-feu" style="--ink:#eef7f8;--ink-2:#c3d6dc;--bg:#0a0d14;--bg-2:#1a2430;--accent:#ffb978;--cool:#93d8f5" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+  <g class="cam">
+    <g data-part="cire" class="trait"><path d="M248 378 L353 378 L353 602 L248 602 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="meche" class="trait"><path d="M290 336 L304 336 L307 382 L293 382 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="manteau" class="trait"><path d="M300 120 C318 170 344 220 344 276 C344 324 326 352 300 352 C274 352 256 324 256 276 C256 220 282 170 300 120 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="zone-jaune" class="trait"><path d="M300 150 C314 194 334 232 334 270 C334 302 318 322 300 322 C282 322 266 302 266 270 C266 232 286 194 300 150 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="zone-bleue" class="trait"><path d="M262 304 C264 338 282 356 300 356 C318 356 336 338 338 304 C328 326 314 334 300 334 C286 334 272 326 262 304 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="zone-sombre" class="trait"><path d="M300 262 C310 276 314 296 310 310 C306 320 294 320 290 310 C286 296 290 276 300 262 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g data-part="triangle" data-only="9" data-explore><path d="M130 78 L48 220 L212 220 Z" class="f-acc ink acc" stroke-width="2" style="fill-opacity:.35" /><text x="130" y="64" text-anchor="middle" class="lbl sm">chaleur</text><text x="30" y="244" class="lbl sm">combustible</text><text x="222" y="244" text-anchor="middle" class="lbl sm">oxygène</text></g>
+    <g data-part="flamme-espace" class="trait"><path d="M400.5 480 A79.5 79.5 0 1 1 559.5 480 A79.5 79.5 0 1 1 400.5 480 Z" class="f-acc ink acc" stroke-width="2" /></g>
+    <g class="no-explore">
+      <g data-only="1"><text x="300" y="52" text-anchor="middle" class="lbl">le premier outil de l’humanité</text></g>
+      <g data-only="2"><text x="300" y="44" text-anchor="middle" class="lbl">sous la cloche, l’oxygène s’épuise</text><path d="M462 300 L314 300" stroke="#fff" stroke-width="1.4" /><text x="468" y="305" class="lbl sm">chaleur</text><path d="M462 470 L336 470" stroke="#fff" stroke-width="1.4" /><text x="468" y="475" class="lbl sm">combustible</text><path d="M140 340 L206 340" stroke="#fff" stroke-width="1.4" /><text x="134" y="345" text-anchor="end" class="lbl sm">oxygène</text></g>
+      <g data-only="3"><path d="M404 346 L322 424" stroke="#fff" stroke-width="1.4" /><text x="410" y="340" class="lbl acc">la cire fondue</text><text x="410" y="362" class="lbl sm">monte par la mèche</text></g>
+      <g data-only="4"><path d="M200 424 L288 424" stroke="#fff" stroke-width="1.4" /><text x="194" y="429" text-anchor="end" class="lbl sm">vapeur de cire</text><path d="M200 492 L262 476" stroke="#fff" stroke-width="1.4" /><text x="194" y="497" text-anchor="end" class="lbl sm">zone bleue</text><path d="M400 300 L322 300" stroke="#fff" stroke-width="1.4" /><text x="406" y="305" class="lbl sm">zone jaune</text><path d="M400 222 L346 250" stroke="#fff" stroke-width="1.4" /><text x="406" y="227" class="lbl sm">manteau</text></g>
+      <g data-only="5"><text x="40" y="556" class="lbl">des grains de suie</text><text x="40" y="580" class="lbl sm">chauffés à blanc</text></g>
+      <g data-only="6"><text x="116" y="48" text-anchor="middle" class="lbl sm">cire + oxygène</text><text x="116" y="72" text-anchor="middle" class="lbl">↓</text><text x="116" y="96" text-anchor="middle" class="lbl sm">CO₂ + eau</text><text x="116" y="120" text-anchor="middle" class="lbl sm acc">+ chaleur et lumière</text><text x="116" y="148" text-anchor="middle" class="lbl sm">les atomes se réarrangent</text></g>
+      <g data-only="7"><text x="300" y="112" text-anchor="middle" class="lbl">en apesanteur</text></g>
+    </g>
+  </g>
+</svg>

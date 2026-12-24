@@ -1,0 +1,297 @@
+---
+/**
+ * Les décors fixes de chaque univers. Sur l'accueil, les quatre sont posés
+ * l'un sur l'autre et se révèlent en fondu au survol d'un thème.
+ */
+interface Props { themes: import('../data/themes').ThemeId[]; home?: boolean }
+const { themes, home = false } = Astro.props;
+const strata = [
+  { c: 'var(--bg-2)', h: 9 }, { c: 'var(--ochre)', h: 6 }, { c: 'var(--line)', h: 11 },
+  { c: 'var(--accent)', h: 3 }, { c: 'var(--fossil)', h: 8 }, { c: 'var(--ink-2)', h: 13 },
+  { c: 'var(--ochre)', h: 7 }, { c: 'var(--slate)', h: 16 }, { c: 'var(--ink)', h: 27 },
+];
+let acc = 0;
+---
+<div class:list={['backdrop', { home }]} aria-hidden="true">
+  {themes.includes('espace') && (
+    <div class="bd bd-espace" data-for="espace">
+      <canvas class="stars" data-depth="0.08"></canvas>
+      <canvas class="stars" data-depth="0.2"></canvas>
+      <canvas class="stars" data-depth="0.4"></canvas>
+      <div class="twinkles">
+        {Array.from({ length: 14 }, (_, i) => (
+          <i style={`left:${(i * 37.3) % 97}%;top:${(i * 53.7 + 11) % 93}%;animation-delay:${(i * 0.73) % 5}s`} />
+        ))}
+      </div>
+      <svg class="bd-orbits" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+        <ellipse cx="820" cy="180" rx="420" ry="120" transform="rotate(-18 820 180)" />
+        <ellipse cx="820" cy="180" rx="640" ry="190" transform="rotate(-18 820 180)" />
+        <ellipse cx="820" cy="180" rx="900" ry="270" transform="rotate(-18 820 180)" />
+      </svg>
+    </div>
+  )}
+  {themes.includes('corps') && (
+    <div class="bd bd-corps" data-for="corps">
+      <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" class="bd-rules">
+        <line x1="22" y1="0" x2="22" y2="1000" />
+        <line x1="27" y1="0" x2="27" y2="1000" />
+      </svg>
+    </div>
+  )}
+  {themes.includes('histoire') && (
+    <div class="bd bd-histoire" data-for="histoire">
+      <div class="foxing"></div>
+    </div>
+  )}
+  {themes.includes('terre') && (
+    <div class="bd bd-terre" data-for="terre">
+      <div class="column">
+        {strata.map((s) => {
+          const top = acc; acc += s.h;
+          return <span style={`top:${top}%;height:${s.h}%;background:${s.c}`} />;
+        })}
+        <b class="marker"></b>
+      </div>
+      {home && (
+        <svg class="bd-strata" viewBox="0 0 1200 400" preserveAspectRatio="none">
+          <path d="M0 120 C200 100 380 150 600 128 S980 90 1200 118 V400 H0Z" style="fill:var(--bg-2)" />
+          <path d="M0 190 C220 170 420 214 640 196 S1000 160 1200 186 V400 H0Z" style="fill:var(--ochre)" opacity=".55" />
+          <path d="M0 240 C240 226 430 262 650 248 S1010 220 1200 240 V400 H0Z" style="fill:var(--accent)" opacity=".45" />
+          <path d="M0 262 C250 250 460 280 660 270 S1020 246 1200 262 V400 H0Z" style="fill:var(--fossil)" opacity=".5" />
+          <path d="M0 312 C260 300 470 330 680 318 S1030 298 1200 312 V400 H0Z" style="fill:var(--slate)" opacity=".55" />
+        </svg>
+      )}
+    </div>
+  )}
+  {themes.includes('oceans') && (
+    <div class="bd bd-oceans" data-for="oceans">
+      <svg class="bd-bathy" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <path d={`M-50 ${180 + i * 120} C200 ${130 + i * 120 + (i % 2) * 40} 420 ${240 + i * 118} 620 ${190 + i * 122} S900 ${150 + i * 118} 1050 ${210 + i * 120}`} />
+        ))}
+      </svg>
+      {!home && (
+        <div class="gauge" aria-hidden="true"><b class="g-mark"><span class="g-val">0 m</span></b></div>
+      )}
+    </div>
+  )}
+  {themes.includes('chimie') && <div class="bd bd-chimie" data-for="chimie"></div>}
+  {themes.includes('inventions') && (
+    <div class="bd bd-inventions" data-for="inventions">
+      <svg class="bd-cotes" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+        <circle cx="860" cy="170" r="120" /><circle cx="860" cy="170" r="36" />
+        <path d="M700 170 H1020 M860 10 V330 M760 340 L960 340 M760 332 V348 M960 332 V348" />
+      </svg>
+    </div>
+  )}
+  {themes.includes('lumiere') && (
+    <div class="bd bd-lumiere" data-for="lumiere">
+      <svg class="bd-beam" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+        <path d="M-40 120 L560 470 L560 486 L-40 150 Z" class="beam-in" />
+        <path d="M560 470 L540 440 L600 440 Z" class="prism" />
+        {['#ff3b30', '#ff9500', '#ffd60a', '#34c759', '#0a84ff', '#5e5ce6', '#bf5af2'].map((c, i) => (
+          <path d={`M578 470 L1060 ${560 + i * 34} L1060 ${594 + i * 34} Z`} style={`fill:${c}`} />
+        ))}
+      </svg>
+    </div>
+  )}
+  {themes.includes('vivant') && (
+    <div class="bd bd-vivant" data-for="vivant">
+      <div class="field"></div>
+      {!home && <div class="scale"><span>10 µm</span></div>}
+    </div>
+  )}
+  {themes.includes('meteo') && (
+    <div class="bd bd-meteo" data-for="meteo">
+      <svg class="bd-isobars" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+        {[0, 1, 2, 3, 4].map((i) => <ellipse cx="880" cy="200" rx={70 + i * 85} ry={50 + i * 66} transform={`rotate(${-12 + i * 3} 880 200)`} />)}
+        {[0, 1, 2, 3].map((i) => <ellipse cx="90" cy="880" rx={80 + i * 90} ry={60 + i * 70} transform={`rotate(${8 - i * 2} 90 880)`} />)}
+        <text x="880" y="214" class="hl h">A</text>
+        <text x="90" y="894" class="hl l">D</text>
+      </svg>
+    </div>
+  )}
+  {themes.includes('et-si') && (
+    <div class="bd bd-et-si" data-for="et-si">
+      <svg class="bd-absente" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+        <circle cx="810" cy="210" r="92" stroke-dasharray="5 9" />
+        {[0, 1, 2, 3, 4, 5].map((i) => <circle cx="810" cy="210" r={150 + i * 74 + i * i * 9} opacity={0.75 - i * 0.12} />)}
+      </svg>
+    </div>
+  )}
+  {themes.includes('volcans') && (
+    <div class="bd bd-volcans" data-for="volcans">
+      <svg class="bd-sismo" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d={'M0 60 ' + Array.from({ length: 240 }, (_, i) => { const x = i * 5; const a = i > 120 && i < 160 ? 48 * Math.sin(i * 1.7) * Math.exp(-(i - 128) / 18) : 4 * Math.sin(i * 2.3); return `L${x} ${(60 + a).toFixed(1)}`; }).join(' ')} />
+      </svg>
+    </div>
+  )}
+</div>
+
+<style>
+  .backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .bd { position: absolute; inset: 0; transition: opacity var(--morph) var(--ease); }
+  .home .bd { opacity: 0; }
+  :global(:root[data-theme='espace']) .home .bd-espace,
+  :global(:root[data-theme='corps']) .home .bd-corps,
+  :global(:root[data-theme='histoire']) .home .bd-histoire,
+  :global(:root[data-theme='terre']) .home .bd-terre,
+  :global(:root[data-theme='oceans']) .home .bd-oceans,
+  :global(:root[data-theme='chimie']) .home .bd-chimie,
+  :global(:root[data-theme='inventions']) .home .bd-inventions,
+  :global(:root[data-theme='volcans']) .home .bd-volcans,
+  :global(:root[data-theme='lumiere']) .home .bd-lumiere,
+  :global(:root[data-theme='vivant']) .home .bd-vivant,
+  :global(:root[data-theme='meteo']) .home .bd-meteo,
+  :global(:root[data-theme='et-si']) .home .bd-et-si { opacity: 1; }
+
+  /* Espace */
+  .stars { position: absolute; left: 0; top: 0; width: 100%; height: 200%; will-change: transform; }
+  .twinkles i {
+    position: absolute; width: 3px; height: 3px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 8px 2px color-mix(in oklab, var(--accent) 60%, transparent);
+    animation: twinkle 5s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.9; } }
+  .bd-orbits { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--line); stroke-width: 0.8; opacity: 0.55; }
+
+  /* Corps : double filet de marge, comme sur une planche reliée */
+  .bd-rules { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bd-rules line { stroke: var(--accent); stroke-width: 1; opacity: 0.22; vector-effect: non-scaling-stroke; }
+  @media (max-width: 900px) { .bd-rules { display: none; } }
+
+  /* Histoire : vignettage et rousseurs du vieux papier */
+  .bd-histoire { background: radial-gradient(ellipse at 50% 45%, transparent 55%, color-mix(in oklab, var(--bg-2) 85%, transparent) 100%); }
+  .foxing {
+    position: absolute; inset: 0; opacity: 0.35;
+    background:
+      radial-gradient(circle at 12% 18%, color-mix(in oklab, var(--gilt, #a57c2c) 30%, transparent) 0 1.5%, transparent 3.5%),
+      radial-gradient(circle at 88% 72%, color-mix(in oklab, var(--gilt, #a57c2c) 26%, transparent) 0 1%, transparent 2.8%),
+      radial-gradient(circle at 76% 12%, color-mix(in oklab, var(--gilt, #a57c2c) 20%, transparent) 0 0.6%, transparent 2%),
+      radial-gradient(circle at 22% 86%, color-mix(in oklab, var(--gilt, #a57c2c) 22%, transparent) 0 0.8%, transparent 2.4%);
+  }
+  :global(:root[data-night]) .foxing { opacity: 0.12; }
+
+  /* Terre : la colonne stratigraphique qui court dans la marge */
+  .column { position: absolute; left: 0; top: var(--head-h); bottom: 0; width: 14px; border-right: 1px solid var(--ink); opacity: 0.85; }
+  .column span { position: absolute; left: 0; right: 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 40%, transparent); }
+  .marker {
+    position: absolute; left: 14px; width: 18px; height: 2px; background: var(--ink);
+    top: calc(var(--p, 0) * 100%); transition: top 0.2s linear;
+  }
+  .marker::after { content: ''; position: absolute; right: -6px; top: -4px; border: 5px solid transparent; border-left-color: var(--ink); }
+  .home .column { display: none; }
+  .bd-strata { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 42vh; }
+  @media (max-width: 700px) { .column { width: 8px; } .marker { left: 8px; width: 10px; } }
+
+  /* Océans : lignes de bathymétrie et jauge de profondeur */
+  .bd-oceans { background: linear-gradient(transparent 40%, color-mix(in oklab, var(--cool) 10%, transparent)); }
+  .bd-bathy { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--cool); stroke-width: 0.8; opacity: 0.18; }
+  .gauge { position: absolute; right: 10px; top: calc(var(--head-h) + 16px); bottom: 16px; width: 1px; background: color-mix(in oklab, var(--ink) 30%, transparent); }
+  .g-mark { position: absolute; right: 0; width: 10px; height: 2px; background: var(--accent); top: calc(var(--p, 0) * 100%); }
+  .g-val { position: absolute; right: 14px; top: -0.55em; font: 500 0.68rem var(--font-ui); color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) { .gauge { display: none; } }
+
+  /* Chimie : le papier quadrillé du carnet */
+  .bd-chimie {
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--cool) 14%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--cool) 14%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .bd-chimie::before { content: ''; position: absolute; top: 0; bottom: 0; left: 64px; width: 1px; background: color-mix(in oklab, var(--accent) 35%, transparent); }
+  @media (max-width: 900px) { .bd-chimie::before { display: none; } }
+
+  /* Inventions : la grille du plan bleu */
+  .bd-inventions {
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--ink) 13%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--ink) 13%, transparent) 1px, transparent 1px),
+      linear-gradient(color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  }
+  .bd-cotes { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 0.8; opacity: 0.18; stroke-dasharray: 6 4; }
+
+  /* Volcans : la lueur de la lave et le tracé d'un sismographe */
+  .bd-volcans { background: radial-gradient(ellipse at 50% 120%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 55%); }
+  .bd-sismo { position: absolute; left: 0; right: 0; bottom: 1.5vh; width: 100%; height: 6vh; fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0.16; vector-effect: non-scaling-stroke; }
+
+  /* Lumière : un rayon blanc qui traverse un prisme et se déplie en spectre */
+  .bd-beam { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.11; }
+  .bd-beam .beam-in { fill: #fffbe8; }
+  .bd-beam .prism { fill: none; stroke: #fffbe8; stroke-width: 1.2; }
+  :global(:root[data-night]) .bd-beam { opacity: 0.08; }
+
+  /* Vivant invisible : le cercle du champ du microscope et sa barre d'échelle */
+  .bd-vivant .field {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 46%, transparent 0 58vmax, color-mix(in oklab, var(--cool) 7%, transparent) 62vmax, color-mix(in oklab, var(--ink) 9%, transparent) 75vmax);
+  }
+  .bd-vivant .scale { position: absolute; right: 18px; bottom: 18px; width: 90px; height: 3px; background: color-mix(in oklab, var(--ink) 45%, transparent); }
+  .bd-vivant .scale span { position: absolute; right: 0; bottom: 6px; font: 500 0.66rem var(--font-ui); color: var(--ink-2); letter-spacing: 0.06em; }
+  @media (max-width: 900px) { .bd-vivant .scale { display: none; } }
+
+  /* Météo : les isobares d'une carte du temps, un anticyclone et une dépression */
+  .bd-isobars { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 0.8; opacity: 0.13; }
+  .bd-isobars .hl { stroke: none; font: 700 44px var(--font-ui); text-anchor: middle; }
+  .bd-isobars .h { fill: var(--cool); }
+  .bd-isobars .l { fill: var(--accent); }
+
+  /* Et si… ? : la place vide de la Lune, et les cercles de la marée qu'elle ne tire plus */
+  .bd-absente { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--cool); stroke-width: 1; opacity: 0.2; }
+
+  @media (prefers-reduced-motion: reduce) { .twinkles i { animation: none; opacity: 0.6; } }
+</style>
+
+<script>
+  // Champ d'étoiles en trois couches de parallaxe : dessiné une fois, déplacé par le compositeur.
+  const canvases = [...document.querySelectorAll<HTMLCanvasElement>('canvas.stars')];
+  if (canvases.length) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seed = 7;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const draw = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const w = innerWidth, h = innerHeight;
+      const ink = '#e8e4d8';
+      canvases.forEach((c, layer) => {
+        c.width = w * dpr; c.height = h * 2 * dpr;
+        const ctx = c.getContext('2d')!;
+        ctx.scale(dpr, dpr);
+        seed = 7 + layer * 101;
+        const n = Math.round((w * h) / [5200, 9000, 22000][layer]);
+        for (let i = 0; i < n; i++) {
+          const x = rand() * w, y = rand() * h;
+          const r = [0.45, 0.7, 1.05][layer] * (0.6 + rand() * 0.7);
+          ctx.globalAlpha = [0.35, 0.6, 0.85][layer] * (0.4 + rand() * 0.6);
+          ctx.fillStyle = rand() > 0.93 ? '#e2c98f' : rand() > 0.9 ? '#9db8e6' : ink;
+          for (const dy of [0, h]) { ctx.beginPath(); ctx.arc(x, y + dy, r, 0, Math.PI * 2); ctx.fill(); }
+        }
+      });
+    };
+    draw();
+    let rw = innerWidth;
+    addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; draw(); } });
+    if (!reduce) {
+      let raf = 0;
+      const move = () => {
+        raf = 0;
+        canvases.forEach((c) => {
+          const f = Number(c.dataset.depth);
+          c.style.transform = `translate3d(0, ${-((scrollY * f) % innerHeight)}px, 0)`;
+        });
+      };
+      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
+    }
+  }
+  const marker = document.querySelector<HTMLElement>('.bd-terre .marker');
+  if (marker) document.addEventListener('curiosa:progress', (e) => marker.style.setProperty('--p', String((e as CustomEvent).detail)));
+  // Océans : la page devient une plongée, de la surface au fond de la fosse des Mariannes.
+  const gauge = document.querySelector<HTMLElement>('.g-mark');
+  if (gauge) document.addEventListener('curiosa:progress', (e) => {
+    const p = (e as CustomEvent<number>).detail;
+    gauge.style.setProperty('--p', String(p));
+    gauge.querySelector('.g-val')!.textContent = `−${(Math.round((p * 10935) / 50) * 50).toLocaleString('fr-FR')} m`;
+  });
+</script>

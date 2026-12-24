@@ -1,0 +1,184 @@
+---
+titre: L’orage
+theme: meteo
+ordre: 2
+accroche: Un éclair chauffe l’air à une température environ cinq fois supérieure à celle de la surface du Soleil.
+alt: "Un orage en sept scènes. Un nuage bourgeonne au-dessus de champs chauds ; dans la tour, un courant orange monte et un courant bleu descend ; étoiles de glace et grains de grésil se heurtent ; le nuage est chargé positivement en haut et négativement en bas ; un éclair ramifié frappe la nuit ; le son s’en éloigne en grandes bulles ; enfin, sous la pluie, une maison équipée d’un paratonnerre et une voiture fermée servent d’abri."
+curiosites:
+  - "Il se produit en moyenne une quarantaine d’éclairs par seconde dans le monde, dont un quart environ touche le sol."
+  - "Le canal d’un éclair n’est large que de quelques centimètres, mais peut s’étirer sur des kilomètres."
+explorer:
+  titre: Un nuage d’orage et sa foudre
+  parties:
+    - id: nuage
+      nom: Le cumulonimbus
+      texte: Une tour de nuage de plus de dix kilomètres, brassée par des vents violents.
+    - id: ascendant
+      nom: Le courant montant
+      texte: De l’air chaud et humide aspiré vers le haut, parfois à plus de 100 km/h.
+    - id: grele
+      nom: Le grésil et la glace
+      texte: Leurs collisions séparent les charges électriques.
+    - id: positif
+      nom: Les charges positives
+      texte: Emportées vers le sommet avec les petits cristaux légers.
+    - id: negatif
+      nom: Les charges négatives
+      texte: Concentrées plus bas, portées par le grésil plus lourd.
+    - id: eclair
+      nom: L’éclair
+      texte: Une décharge géante entre deux régions de charges opposées.
+    - id: paratonnerre
+      nom: Le paratonnerre
+      texte: Une tige reliée à la terre, qui offre à la foudre un chemin sans dégâts.
+    - id: voiture
+      nom: La voiture
+      texte: Sa carrosserie métallique conduit le courant autour des passagers.
+perspective:
+  - chiffre: 30 000 °C
+    legende: dans le canal de l’éclair
+    texte: Environ cinq fois la température de la surface du Soleil, pendant une fraction de seconde.
+  - chiffre: 3 s
+    legende: par kilomètre
+    texte: Comptez les secondes entre l’éclair et le tonnerre et divisez par trois pour obtenir la distance en kilomètres.
+saviez: "En 1750, Benjamin Franklin propose une expérience pour prouver que la foudre est de l’électricité. En mai 1752, à Marly-la-Ville, en France, elle est réalisée pour la première fois sur les instructions de Thomas-François Dalibard : une longue tige de fer donne des étincelles. L’expérience est dangereuse : l’année suivante, le physicien Georg Richmann meurt foudroyé à Saint-Pétersbourg en la reproduisant."
+frise:
+  - date: "1752"
+    texte: Expériences de Dalibard à Marly et de Franklin sur la nature électrique de la foudre.
+  - date: "1753"
+    texte: Georg Richmann est tué en étudiant la foudre.
+  - date: "1836"
+    texte: Michael Faraday montre qu’une enveloppe conductrice protège son intérieur.
+  - date: "1925"
+    texte: C. T. R. Wilson étudie le champ électrique des orages.
+  - date: "1989"
+    texte: Première image d’un « farfadet », une lueur rouge très haut au-dessus d’un orage.
+  - date: "2017"
+    texte: Le satellite GOES-16 embarque un capteur qui cartographie les éclairs depuis l’orbite.
+fil:
+  - vers: electricite
+    phrase: La foudre et le courant d’une pile, c’est la même électricité.
+  - vers: effet-serre
+    phrase: Un air plus chaud peut contenir plus d’eau, et les pluies extrêmes s’intensifient.
+  - vers: feux-artifice
+    phrase: Pour un feu d’artifice comme pour un orage, comptez les secondes entre la lumière et le bruit.
+sources:
+  - titre: Lightning Basics
+    editeur: NOAA National Severe Storms Laboratory
+    url: https://www.nssl.noaa.gov/education/svrwx101/lightning/
+  - titre: Understanding Lightning
+    editeur: NOAA National Weather Service
+    url: https://www.weather.gov/safety/lightning-science-overview
+  - titre: Thunderstorm
+    editeur: Encyclopædia Britannica
+    url: https://www.britannica.com/science/thunderstorm
+  - titre: Lightning Safety
+    editeur: NOAA National Weather Service
+    url: https://www.weather.gov/safety/lightning
+  - titre: Thunder and lightning
+    editeur: Met Office (Royaume-Uni)
+    url: https://www.metoffice.gov.uk/weather/learn-about/weather/types-of-weather/thunder-and-lightning
+lexique:
+  convection:
+    mot: Convection
+    def: Le mouvement d’un air chauffé qui monte, puis redescend en se refroidissant.
+  gresil:
+    mot: Grésil
+    def: De petites boules de glace molle formées dans les nuages froids.
+  charge:
+    mot: Charge électrique
+    def: Une propriété de la matière, positive ou négative. Les charges opposées s’attirent.
+  decharge:
+    mot: Décharge
+    def: Le passage brusque d’un courant électrique à travers un isolant, ici l’air.
+  paratonnerre:
+    mot: Paratonnerre
+    def: Un conducteur placé au sommet d’un bâtiment et relié au sol.
+  cage:
+    mot: Cage de Faraday
+    def: Une enveloppe conductrice dont l’intérieur est protégé des décharges extérieures.
+---
+
+<Section titre="Les ingrédients" etape={1}>
+
+Il faut de l’air humide près du sol, un air plus froid en altitude et un déclencheur : le Soleil de l’après-midi, une montagne, un front. La <T k="convection">convection</T> s’emballe et bâtit un cumulonimbus.
+
+<Niveau n={2}>
+
+Un orage ordinaire vit souvent moins d’une heure. Les plus organisés, les supercellules, tournent sur eux-mêmes, durent des heures et peuvent engendrer de la grosse grêle et des tornades.
+
+</Niveau>
+
+</Section>
+
+<Section titre="La tour de vents" etape={2}>
+
+Au cœur du nuage, de puissants courants montent. Quand la pluie et la grêle deviennent trop lourdes, elles tombent en entraînant de l’air froid. Le mélange des deux fait la violence de l’orage.
+
+<Niveau n={2}>
+
+Un grêlon grossit tant que les courants le maintiennent en altitude, en collectant des gouttes d’eau très froides qui gèlent à son contact. Coupé en deux, il montre souvent des couches, comme un oignon.
+
+</Niveau>
+
+</Section>
+
+<Section titre="Les chocs de glace" etape={3}>
+
+En altitude, cristaux légers et <T k="gresil">grésil</T> plus lourd se heurtent sans cesse. À chaque choc, un peu de <T k="charge">charge électrique</T> passe de l’un à l’autre.
+
+<Niveau n={3}>
+
+Le détail de ce transfert dépend de la température et de la quantité d’eau liquide présente. Il reste un sujet de recherche : on sait reproduire l’effet en laboratoire, pas encore l’expliquer entièrement.
+
+</Niveau>
+
+</Section>
+
+<Section titre="Une pile géante" etape={4}>
+
+Les cristaux montent avec des charges positives, le grésil reste plus bas avec des charges négatives. Entre les deux, et entre le nuage et le sol, la tension devient énorme.
+
+<Niveau n={2}>
+
+Le sol, sous le nuage, se charge à l’inverse de sa base. Sur les pointes, les mâts ou les crêtes, le champ électrique se concentre. Des marins y ont vu des lueurs bleutées, les feux de Saint-Elme.
+
+</Niveau>
+
+</Section>
+
+<Section titre="La décharge" etape={5}>
+
+L’air est un isolant, jusqu’à ce qu’il cède. Un canal descend par bonds, une étincelle monte du sol à sa rencontre, et le courant jaillit : c’est la <T k="decharge">décharge</T>. La plupart des éclairs restent toutefois à l’intérieur des nuages.
+
+<Niveau n={2}>
+
+Un même éclair clignote souvent : plusieurs décharges empruntent le même canal en une fraction de seconde.
+
+</Niveau>
+
+</Section>
+
+<Section titre="Le grondement" etape={6}>
+
+Chauffé brutalement, l’air du canal se dilate à une vitesse supersonique. Ce choc devient le tonnerre. Comme le son vient de points plus ou moins éloignés du canal, il roule pendant plusieurs secondes.
+
+<Niveau n={3}>
+
+Au-dessus des orages se produisent aussi des phénomènes lumineux brefs, comme les farfadets rouges, entre cinquante et quatre-vingt-dix kilomètres d’altitude. Des pilotes en parlaient depuis longtemps ; ils n’ont été filmés qu’à la fin des années 1980.
+
+</Niveau>
+
+</Section>
+
+<Section titre="Se protéger" etape={7}>
+
+La règle est simple : quand vous entendez le tonnerre, la foudre peut vous atteindre. Rentrez dans un bâtiment ou une voiture fermée, éloignez-vous des arbres isolés, des sommets et de l’eau.
+
+<Niveau n={2}>
+
+La voiture protège grâce à sa carrosserie métallique, qui agit comme une <T k="cage">cage de Faraday</T>, et non grâce aux pneus. Le <T k="paratonnerre">paratonnerre</T>, lui, conduit le courant jusqu’au sol.
+
+</Niveau>
+
+</Section>
