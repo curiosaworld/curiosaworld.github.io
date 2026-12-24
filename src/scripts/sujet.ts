@@ -1,3 +1,4 @@
+import { L } from './langue';
 const root = document.documentElement;
 const article = document.querySelector<HTMLElement>('.sujet')!;
 
@@ -210,7 +211,7 @@ if (exFig) {
       text.textContent = b.dataset.texte!;
       count.hidden = false;
       countI.textContent = String(buttons.indexOf(b) + 1);
-      next.textContent = 'Suivante →';
+      next.textContent = L('Suivante →', 'Next →');
       card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
     }
   };
@@ -251,7 +252,7 @@ document.addEventListener('curiosa:progress', (e) => {
     const p = (e as CustomEvent<number>).detail;
     try {
       localStorage.setItem('curiosa-reprendre', JSON.stringify({
-        u: location.pathname, t: article.dataset.titre, th: article.dataset.themeName,
+        id: article.dataset.sujet,
         y: Math.round(scrollY), p: Math.round(p * 100), d: Date.now(),
       }));
     } catch {}
@@ -261,7 +262,7 @@ document.addEventListener('curiosa:progress', (e) => {
 if (location.hash === '#reprendre') {
   try {
     const r = JSON.parse(localStorage.getItem('curiosa-reprendre') ?? 'null');
-    if (r && r.u === location.pathname) {
+    if (r && r.id === article.dataset.sujet) {
       history.replaceState(null, '', location.pathname);
       requestAnimationFrame(() => scrollTo({ top: r.y, behavior: 'instant' as ScrollBehavior }));
     }

@@ -7,7 +7,7 @@ import { fr } from './src/lib/fr.mjs';
 
 /* Sous-dossier du site : « / » chez soi, « /nom-du-depot » sur GitHub Pages. */
 const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
-const situer = (s) => (base ? s.replace(new RegExp(`(="|\\dw, |'|"u":")/(?!/|${base.slice(1)}[/"'])(?=[a-z-]+[/.]|")`, 'g'), `$1${base}/`) : s);
+const situer = (s) => (base ? s.replace(new RegExp(`(="|\\dw, |'|"u":"|&#34;|&quot;)/(?!/|${base.slice(1)}[/"'])(?=[a-z-]+[/.]|")`, 'g'), `$1${base}/`) : s);
 
 /** Applique la typographie française (espaces insécables) au texte de chaque page générée, et place les liens internes sous l'adresse du site. */
 const typoFr = () => ({
@@ -21,6 +21,7 @@ const typoFr = () => ({
           else if (base && e.name === 'search.json') await writeFile(p, situer(await readFile(p, 'utf8')));
           else if (e.name.endsWith('.html')) {
             const html = await readFile(p, 'utf8');
+            if (!/<html lang="fr"/.test(html)) { if (base) await writeFile(p, situer(html)); continue; }
             const out = html.replace(/(<(script|style)\b[\s\S]*?<\/\2>)|>([^<]+)</g, (m, block, _t, text) =>
               block ? block : `>${fr(text)}<`,
             );

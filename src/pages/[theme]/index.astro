@@ -1,98 +1,13 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Backdrop from '../../components/Backdrop.astro';
-import Ouverture, { OUVERTURES } from '../../components/Ouverture.astro';
-import Figure from '../../components/Figure.astro';
+import Vue from '../../vues/univers.astro';
 import { THEMES, type Theme } from '../../data/themes';
-import { getSujets, urlOf, type Sujet } from '../../lib/sujets';
+import { getSujets, type Sujet } from '../../lib/sujets';
+import { CHEMINS } from '../../lib/langue.mjs';
 
 export async function getStaticPaths() {
-  const all = await getSujets();
-  return THEMES.map((t) => ({ params: { theme: t.id }, props: { theme: t, sujets: all.filter((s) => s.data.theme === t.id) } }));
+  const all = await getSujets('en');
+  return THEMES.map((t) => ({ params: { theme: (CHEMINS as Record<string, string>)[t.id] }, props: { theme: t, sujets: all.filter((s) => s.data.theme === t.id) } }));
 }
 interface Props { theme: Theme; sujets: Sujet[] }
-const { theme, sujets } = Astro.props;
-const idx = THEMES.findIndex((t) => t.id === theme.id);
-const prev = THEMES[(idx + THEMES.length - 1) % THEMES.length];
-const next = THEMES[(idx + 1) % THEMES.length];
-const grande = OUVERTURES.includes(theme.id);
 ---
-<Base title={theme.nom.replace('’', '\'')} description={theme.intro} theme={theme.id} bodyClass="page-theme" image={`/og/${sujets[0].id}.jpg`}>
-  <Fragment slot="current">{theme.num} · {theme.court}</Fragment>
-  <Backdrop slot="backdrop" themes={[theme.id]} />
-
-  {grande && <Ouverture univers={theme.id}><header class="ch-head">
-      <p class="kicker">Chapitre {theme.num}</p>
-      <h1 class="display ch-title" style={`view-transition-name: vt-t-${theme.id}`}>{theme.nom}</h1>
-      <p class="ch-devise accent-font">{theme.devise}</p>
-      <p class="ch-intro">{theme.intro}</p>
-    </header></Ouverture>}
-
-  <div class:list={['chapitre', grande && 'apres-scene']}>
-    {!grande && <header class="ch-head">
-      <p class="kicker">Chapitre {theme.num}</p>
-      <h1 class="display ch-title" style={`view-transition-name: vt-t-${theme.id}`}>{theme.nom}</h1>
-      <p class="ch-devise accent-font">{theme.devise}</p>
-      <p class="ch-intro">{theme.intro}</p>
-    </header>}
-
-    <ol class="planches">
-      {sujets.map((s, i) => (
-        <li class="planche">
-          <a href={urlOf(s)} data-lue={s.id}>
-            <div class="pl-fig" style={`view-transition-name: vt-f-${s.id}; view-transition-class: planche-vt`}><Figure id={s.id} mode="thumb" alt="" /></div>
-            <div class="pl-txt">
-              <p class="kicker">Planche {i + 1}</p>
-              <h2 class="display pl-title" style={`view-transition-name: vt-s-${s.id}`}>{s.data.titre}</h2>
-              <p class="pl-hook">{s.data.accroche}</p>
-              <span class="pl-go">Ouvrir la planche <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ol>
-
-    <nav class="ch-nav" aria-label="Autres chapitres">
-      <a href={`/${prev.id}/`}>← {prev.num} · {prev.court}</a>
-      <a href="/">Sommaire</a>
-      <a href={`/${next.id}/`}>{next.num} · {next.court} →</a>
-    </nav>
-  </div>
-</Base>
-
-<style>
-  .chapitre { padding: calc(var(--head-h) + 7vh) var(--gutter) 6vh; max-width: 84rem; margin: 0 auto; }
-  :global([data-theme='terre']) .chapitre { padding-left: calc(var(--gutter) + 18px); }
-  .chapitre.apres-scene { padding-top: 6vh; }
-  .ch-head { max-width: 60rem; margin-bottom: 8vh; }
-  .ch-title { font-size: clamp(3.2rem, 1.4rem + 7vw, 9rem); margin: 1rem 0 1.2rem; }
-  .ch-devise { color: var(--accent); font-size: 1.2rem; margin: 0 0 1.6rem; }
-  :global([data-theme='corps']) .ch-devise { font-size: 1.7rem; }
-  .ch-intro { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem); max-width: 54ch; line-height: 1.55; }
-
-  .planches { list-style: none; margin: 0; padding: 0; display: grid; gap: 10vh; }
-  .planche a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 6rem); align-items: center; text-decoration: none; color: var(--ink); }
-  .planche:nth-child(even) a { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-  .planche:nth-child(even) .pl-fig { order: 2; }
-  .planches { counter-reset: pl; }
-  .planche { counter-increment: pl; }
-  .pl-fig {
-    position: relative; padding: 0; background: color-mix(in oklab, var(--bg-2) 42%, var(--bg));
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 24%, transparent), 0 0 0 8px var(--bg), 0 0 0 9px color-mix(in oklab, var(--ink) 45%, transparent), 0 40px 70px -46px color-mix(in oklab, var(--ink) 60%, transparent);
-    transition: transform 0.6s var(--ease), box-shadow 0.6s;
-  }
-  .pl-fig :global(.illu) { max-height: 52vh; }
-  .planche a:hover .pl-fig { transform: translateY(-4px) rotate(-0.4deg); }
-  .pl-title { font-size: clamp(2.2rem, 1.4rem + 3vw, 4.4rem); margin: 0.8rem 0 1rem; }
-  .pl-hook { font-style: italic; font-size: 1.15rem; line-height: 1.5; max-width: 40ch; margin: 0 0 1.4rem; }
-  .pl-go { font-family: var(--font-ui); font-size: 0.86rem; letter-spacing: 0.06em; color: var(--accent); }
-  .planche a:hover .pl-title { color: var(--accent); }
-
-  .ch-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 10vh; padding-top: 1.4rem; border-top: 1px solid var(--line); font-family: var(--font-ui); font-size: 0.9rem; }
-  .ch-nav a { text-decoration: none; }
-
-  @media (max-width: 800px) {
-    .planche a, .planche:nth-child(even) a { grid-template-columns: 1fr; }
-    .planche:nth-child(even) .pl-fig { order: 0; }
-  }
-</style>
+<Vue {...Astro.props} />

@@ -1,9 +1,12 @@
 ---
 /** Le sommaire, accessible depuis toutes les pages. */
+import { cheminDe, langueDe, lien } from '../lib/langue.mjs';
 import { THEMES } from '../data/themes';
 import { getSujets, urlOf } from '../lib/sujets';
-const sujets = await getSujets();
-const ici = Astro.url.pathname;
+const langue = langueDe(Astro.url);
+const ici = cheminDe(Astro.url);
+const sujets = await getSujets(langue);
+
 const OUTILS = [
   ['/planches/', 'Toutes les planches'], ['/echelles/', 'Comparateur d’échelles'], ['/frise/', 'La grande frise'],
   ['/liens/', 'La carte des liens'], ['/lexique/', 'Le lexique'], ['/a-propos/', 'Mode d’emploi'],
@@ -12,13 +15,13 @@ const OUTILS = [
 <div id="menu" class="menu" popover role="dialog" aria-label="Sommaire">
   <nav aria-label="Sommaire complet">
     <ul class="m-outils">
-      <li><a href="/" aria-current={ici === '/' ? 'page' : undefined}>Accueil</a></li>
-      {OUTILS.map(([u, t]) => <li><a href={u} aria-current={ici === u ? 'page' : undefined}>{t}</a></li>)}
+      <li><a href="/" aria-current={ici === lien('/', langue) ? 'page' : undefined}>Accueil</a></li>
+      {OUTILS.map(([u, t]) => <li><a href={u} aria-current={ici === lien(u, langue) ? 'page' : undefined}>{t}</a></li>)}
     </ul>
     <ul class="m-themes">
       {THEMES.map((t) => (
         <li>
-          <a class="m-theme" href={`/${t.id}/`} aria-current={ici === `/${t.id}/` ? 'page' : undefined}><i data-theme={t.id} aria-hidden="true"></i><span>{t.num}</span>{t.court}</a>
+          <a class="m-theme" href={`/${t.id}/`} aria-current={ici === lien(`/${t.id}/`, langue) ? 'page' : undefined}><i data-theme={t.id} aria-hidden="true"></i><span>{t.num}</span>{t.court}</a>
           <ul>
             {sujets.filter((s) => s.data.theme === t.id).map((s) => <li><a href={urlOf(s)} data-lue={s.id} aria-current={ici === urlOf(s) ? 'page' : undefined}>{s.data.titre}</a></li>)}
           </ul>

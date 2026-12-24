@@ -1,3 +1,4 @@
+import { L } from './langue';
 /* La planche se manipule comme un objet : elle s'incline sous la main, la lumière y glisse, une loupe en révèle les détails. */
 const fin = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,7 +14,7 @@ function planche(wrap: HTMLElement, incliner: boolean) {
   btn.type = 'button';
   btn.className = 'loupe-btn';
   btn.setAttribute('aria-pressed', 'false');
-  btn.setAttribute('aria-label', 'Loupe : grossir les détails de la planche');
+  btn.setAttribute('aria-label', L('Loupe : grossir les détails de la planche', 'Magnifying glass: enlarge the details of the plate'));
   btn.innerHTML = LOUPE;
   const loupe = document.createElement('div');
   loupe.className = 'loupe';

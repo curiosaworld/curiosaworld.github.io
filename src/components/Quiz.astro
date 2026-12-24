@@ -29,6 +29,7 @@ const questions = QUIZ[Astro.props.id];
 )}
 
 <script>
+  import { L } from '../scripts/langue';
   document.querySelectorAll<HTMLElement>('.qz').forEach((li) => {
     const boutons = [...li.querySelectorAll<HTMLButtonElement>('button')];
     boutons.forEach((b) => b.addEventListener('click', () => {
@@ -36,7 +37,7 @@ const questions = QUIZ[Astro.props.id];
       boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       li.classList.toggle('juste', juste);
       li.classList.add('repondu');
-      li.querySelector('.qz-verdict')!.textContent = juste ? 'Bien vu.' : 'Eh non.';
+      li.querySelector('.qz-verdict')!.textContent = juste ? L('Bien vu.', 'Well spotted.') : L('Eh non.', 'Not quite.');
       li.querySelector<HTMLElement>('.qz-a')!.hidden = false;
     }));
   });

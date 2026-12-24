@@ -1,0 +1,153 @@
+---
+import { langueDe, traduire } from '../lib/langue.mjs';
+import Base from '../layouts/Base.astro';
+import { OBJETS } from '../data/echelles';
+import { getSujets, urlOf } from '../lib/sujets';
+import '../styles/outils.css';
+
+const langue = langueDe(Astro.url);
+const sujets = await getSujets(langue);
+const data = OBJETS.map((o) => {
+  const s = sujets.find((x) => x.id === o.sujet)!;
+  const t = (x: string) => (langue === 'fr' ? x : traduire(x));
+  return { ...o, nom: t(o.nom), taille: t(o.taille), mesure: t(o.mesure), url: urlOf(s), titre: s.data.titre };
+});
+const depart = OBJETS.findIndex((o) => o.nom === 'Un être humain');
+---
+<Base title="Le comparateur d’échelles" description="D’un virus à l’orbite de Neptune : faites glisser le curseur et comparez les tailles réelles des objets racontés dans CURIOSA." theme="accueil" bodyClass="page-outil">
+  <Fragment slot="current">Comparateur d’échelles</Fragment>
+  <div class="outil">
+    <header class="o-head">
+      <p class="kicker">Un outil du livre</p>
+      <h1 class="display">Le comparateur d’échelles</h1>
+      <p class="o-intro">Faites glisser le curseur, d’un virus à l’orbite de Neptune. Chaque image respecte les proportions avec ses voisines.</p>
+    </header>
+
+    <div class="ech" data-objets={JSON.stringify(data)}>
+      <svg class="ech-svg" role="img" aria-label="Comparaison visuelle des tailles"></svg>
+      <div class="ech-info" aria-live="polite">
+        <p class="ech-nom display">{data[depart].nom}</p>
+        <p class="ech-taille">{data[depart].mesure}{langue === 'fr' ? ' : ' : ': '}{data[depart].taille}</p>
+        <p class="ech-ratio"></p>
+        <p><a class="ech-lien" href={data[depart].url}>Lire « {data[depart].titre} » →</a></p>
+      </div>
+      <div class="ech-ctrl">
+        <button type="button" class="ech-moins" aria-label="Objet plus petit">−</button>
+        <input type="range" min="0" max={data.length - 1} step="1" value={depart} aria-label="Choisir un objet, du plus petit au plus grand" />
+        <button type="button" class="ech-plus" aria-label="Objet plus grand">+</button>
+      </div>
+    </div>
+
+    <section class="ech-liste" aria-labelledby="liste-h">
+      <h2 id="liste-h" class="kicker">Toutes les tailles</h2>
+      <ol>
+        {data.map((o, i) => (
+          <li><button type="button" data-i={i}>{o.nom}</button><span>{o.taille}</span></li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { L, situe } from '../scripts/langue';
+  const root = document.querySelector<HTMLElement>('.ech')!;
+  const objets = JSON.parse(root.dataset.objets!) as { nom: string; m: number; taille: string; mesure: string; url: string; titre: string; w: number; h: number; d: string }[];
+  const svg = root.querySelector('svg')!;
+  const range = root.querySelector<HTMLInputElement>('input')!;
+  const NS = 'http://www.w3.org/2000/svg';
+  const nodes = objets.map((o, i) => {
+    const g = document.createElementNS(NS, 'g');
+    g.innerHTML = `<path d="${o.d}" vector-effect="non-scaling-stroke"/><text>${o.nom}</text>`;
+    g.addEventListener('click', () => go(i));
+    svg.append(g);
+    return g;
+  });
+  let W = 800, H = 440;
+  let t = Number(range.value);
+
+  /** Disposition quand l'objet i est au centre : les plus petits à gauche, les plus grands à droite. */
+  const layout = (i: number) => {
+    const o = objets[i];
+    const target = Math.min(H * 0.64, W * 0.42);
+    const s = target / (o.m * (Math.max(o.w, o.h) / 100));
+    const wid = objets.map((x) => (x.w / 100) * x.m * s);
+    const left: number[] = [];
+    left[i] = W * (W < 560 ? 0.55 : 0.52) - wid[i] / 2;
+    const gap = (k: number) => Math.min(70, 18 + wid[k] * 0.12);
+    for (let k = i - 1; k >= 0; k--) left[k] = left[k + 1] - gap(k) - wid[k];
+    for (let k = i + 1; k < objets.length; k++) left[k] = left[k - 1] + wid[k - 1] + gap(k - 1);
+    return { s, left };
+  };
+
+  const draw = () => {
+    const a = Math.floor(t), b = Math.min(objets.length - 1, a + 1), f = t - a;
+    const A = layout(a), B = layout(b);
+    const s = Math.exp(Math.log(A.s) * (1 - f) + Math.log(B.s) * f);
+    const sol = H - 52;
+    const cur = Math.round(t);
+    objets.forEach((o, i) => {
+      const P = o.m * s;
+      const w = (o.w / 100) * P, h = (o.h / 100) * P;
+      const x = A.left[i] * (1 - f) + B.left[i] * f;
+      const g = nodes[i];
+      const visible = Math.max(w, h) > 0.6 && Math.max(w, h) < 6000 && x < W + 40 && x + w > -40;
+      g.style.display = visible ? '' : 'none';
+      if (!visible) return;
+      const path = g.firstElementChild!, label = g.lastElementChild!;
+      path.setAttribute('transform', `translate(${x.toFixed(2)} ${(sol - h).toFixed(2)}) scale(${(P / 100).toPrecision(6)})`);
+      g.setAttribute('class', i === cur ? 'on' : '');
+      const lisible = i === cur || (w > 46 && Math.abs(i - cur) <= 2);
+      label.setAttribute('x', String(Math.min(Math.max(x + w / 2, 70), W - 70)));
+      label.setAttribute('y', String(sol + (i === cur ? 22 : 40)));
+      (label as SVGElement).style.display = lisible && x + w / 2 > 0 && x + w / 2 < W ? '' : 'none';
+    });
+  };
+
+  const info = (i: number) => {
+    const o = objets[i];
+    root.querySelector('.ech-nom')!.textContent = o.nom;
+    root.querySelector('.ech-taille')!.textContent = `${o.mesure}${L(' : ', ': ')}${o.taille}`;
+    const prev = objets[i - 1];
+    const r = prev ? o.m / prev.m : 0;
+    const fmt = r >= 10 ? Math.round(Number(r.toPrecision(2))).toLocaleString(L('fr-FR', 'en-US')) : r.toLocaleString(L('fr-FR', 'en-US'), { maximumFractionDigits: 1 });
+    root.querySelector('.ech-ratio')!.textContent = prev ? `${L(`Environ ${fmt} fois la taille de : `, `About ${fmt} times the size of `)}${prev.nom.charAt(0).toLowerCase()}${prev.nom.slice(1)}.` : L('Le plus petit objet de la collection.', 'The smallest object in the collection.');
+    const a = root.querySelector<HTMLAnchorElement>('.ech-lien')!;
+    a.href = situe(o.url); a.textContent = L(`Lire « ${o.titre} » →`, `Read “${o.titre}” →`);
+    range.setAttribute('aria-valuetext', `${o.nom}, ${o.taille}`);
+  };
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf = 0;
+  function go(i: number) {
+    i = Math.max(0, Math.min(objets.length - 1, i));
+    range.value = String(i);
+    info(i);
+    cancelAnimationFrame(raf);
+    const from = t, t0 = performance.now(), dur = reduce ? 0 : Math.min(1800, 500 + Math.abs(i - from) * 160);
+    const tick = (now: number) => {
+      const k = dur ? Math.max(0, Math.min(1, (now - t0) / dur)) : 1;
+      t = from + (i - from) * (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+      draw();
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    tick(t0);
+    if (dur) raf = requestAnimationFrame(tick);
+  }
+
+  const size = () => {
+    W = Math.max(280, svg.clientWidth); H = Math.max(300, svg.clientHeight);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    if (!svg.querySelector('.sol')) { const l = document.createElementNS(NS, 'line'); l.setAttribute('class', 'sol'); svg.prepend(l); }
+    const l = svg.querySelector('.sol')!;
+    l.setAttribute('x1', '0'); l.setAttribute('x2', String(W)); l.setAttribute('y1', String(H - 52)); l.setAttribute('y2', String(H - 52));
+    draw();
+  };
+  new ResizeObserver(size).observe(svg);
+  size(); info(t);
+  range.addEventListener('input', () => go(Number(range.value)));
+  root.querySelector('.ech-moins')!.addEventListener('click', () => go(Number(range.value) - 1));
+  root.querySelector('.ech-plus')!.addEventListener('click', () => go(Number(range.value) + 1));
+  document.querySelectorAll<HTMLButtonElement>('.ech-liste button').forEach((b) =>
+    b.addEventListener('click', () => { go(Number(b.dataset.i)); root.scrollIntoView({ block: 'center' }); }));
+</script>

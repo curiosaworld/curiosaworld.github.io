@@ -1,25 +1,29 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { THEMES } from '../data/themes';
 import { fr } from './fr.mjs';
+import { lien } from './langue.mjs';
 
-export type Sujet = CollectionEntry<'sujets'>;
+export type Langue = 'fr' | 'en';
+export type Sujet = CollectionEntry<'sujets'> & { langue: Langue };
 
 const deepFr = (v: any): any =>
   typeof v === 'string' ? fr(v) : Array.isArray(v) ? v.map(deepFr)
     : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deepFr(x)])) : v;
 
-let cache: Sujet[] | null = null;
-export async function getSujets(): Promise<Sujet[]> {
-  if (cache) return cache;
-  const all = (await getCollection('sujets')).map((s) => ({ ...s, data: deepFr(s.data) }));
+const cache: Partial<Record<Langue, Sujet[]>> = {};
+export async function getSujets(langue: Langue): Promise<Sujet[]> {
+  const deja = cache[langue];
+  if (deja) return deja;
+  const all = langue === 'fr'
+    ? (await getCollection('sujets')).map((s) => ({ ...s, langue, data: deepFr(s.data) }) as Sujet)
+    : (await getCollection('sujetsEn')).map((s) => ({ ...s, langue }) as unknown as Sujet);
   const order = THEMES.map((t) => t.id);
-  cache = all.sort(
+  return (cache[langue] = all.sort(
     (a, b) => order.indexOf(a.data.theme) - order.indexOf(b.data.theme) || a.data.ordre - b.data.ordre,
-  );
-  return cache;
+  ));
 }
 
-export const urlOf = (s: Sujet) => `/${s.data.theme}/${s.id}/`;
+export const urlOf = (s: Sujet): string => lien(`/${s.data.theme}/${s.id}/`, s.langue);
 
 export const slugify = (s: string) =>
   s

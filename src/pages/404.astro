@@ -1,26 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { THEMES } from '../data/themes';
+import Vue from '../vues/egaree.astro';
 ---
-<Base title="Page égarée" description="Cette page n’existe pas, ou plus. Le sommaire, lui, est toujours là." theme="accueil" bodyClass="page-404">
-  <Fragment slot="current">Page égarée</Fragment>
-  <div class="egaree">
-    <p class="kicker">Erreur 404</p>
-    <h1 class="display">Cette page s’est égarée.</h1>
-    <p class="egaree-txt">Comme un feuillet tombé d’un vieux livre, elle n’est plus à sa place. Reprenez par l’un des chapitres :</p>
-    <ul>
-      {THEMES.map((t) => <li><a href={`/${t.id}/`}><span>{t.num}</span> {t.nom}</a></li>)}
-    </ul>
-    <p><a class="retour" href="/">← Retour au sommaire</a></p>
-  </div>
-</Base>
-
-<style>
-  .egaree { max-width: 44rem; margin: 0 auto; padding: calc(var(--head-h) + 14vh) var(--gutter) 12vh; }
-  h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem); margin: 1rem 0 1.4rem; }
-  .egaree-txt { font-style: italic; font-size: 1.2rem; }
-  ul { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 0.4rem; }
-  li a { font-family: var(--font-title); font-size: 1.6rem; text-decoration: none; }
-  li span { font-size: 1rem; color: var(--ink-2); margin-right: 0.6rem; }
-  .retour { font-family: var(--font-ui); font-size: 0.9rem; }
-</style>
+<Vue />

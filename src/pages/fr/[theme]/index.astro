@@ -1,0 +1,12 @@
+---
+import Vue from '../../../vues/univers.astro';
+import { THEMES, type Theme } from '../../../data/themes';
+import { getSujets, type Sujet } from '../../../lib/sujets';
+
+export async function getStaticPaths() {
+  const all = await getSujets('fr');
+  return THEMES.map((t) => ({ params: { theme: t.id }, props: { theme: t, sujets: all.filter((s) => s.data.theme === t.id) } }));
+}
+interface Props { theme: Theme; sujets: Sujet[] }
+---
+<Vue {...Astro.props} />

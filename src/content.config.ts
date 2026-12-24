@@ -6,9 +6,7 @@ import { z } from 'astro/zod';
  * Un sujet = un fichier MDX dans src/content/sujets/ + une illustration
  * dans src/illustrations/<même nom>.astro. Rien d'autre à toucher.
  */
-const sujets = defineCollection({
-  loader: glob({ pattern: '*.mdx', base: './src/content/sujets' }),
-  schema: z.object({
+const schema = z.object({
     titre: z.string(),
     theme: z.enum(['espace', 'corps', 'histoire', 'terre', 'oceans', 'chimie', 'inventions', 'volcans', 'lumiere', 'vivant', 'meteo', 'et-si']),
     ordre: z.number(),
@@ -31,7 +29,9 @@ const sujets = defineCollection({
       def: z.string(),
       picto: z.string().optional(),
     })).default({}),
-  }),
 });
+const sujets = defineCollection({ loader: glob({ pattern: '*.mdx', base: './src/content/sujets' }), schema });
+/** Les mêmes planches en anglais : mêmes noms de fichiers, mêmes clés, mêmes étapes. */
+const sujetsEn = defineCollection({ loader: glob({ pattern: '*.mdx', base: './src/content/sujets-en' }), schema });
 
-export const collections = { sujets };
+export const collections = { sujets, sujetsEn };

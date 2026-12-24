@@ -4,6 +4,7 @@ import Search from '../components/Search.astro';
 import Menu from '../components/Menu.astro';
 import Reglages from '../components/Reglages.astro';
 import { THEMES } from '../data/themes';
+import { autreLangue, langueDe, traduire } from '../lib/langue.mjs';
 
 interface Props {
   title: string;
@@ -13,7 +14,13 @@ interface Props {
   /** Image d'aperçu pour le partage (1200 × 630), générée par scripts/og.mjs. */
   image?: string;
 }
-const { title, description: brute, theme, bodyClass, image = '/og/accueil.jpg' } = Astro.props;
+const langue = langueDe(Astro.url);
+const T = (s: string) => (langue === 'fr' ? s : traduire(s));
+const jumelle = autreLangue(Astro.url);
+const egaree = Astro.props.bodyClass === 'page-404';
+const { title, description: brute, theme, bodyClass } = Astro.props;
+// Les cartes de partage portent le titre : une série par langue.
+const image = (Astro.props.image ?? '/og/accueil.jpg').replace('/og/', langue === 'fr' ? '/og/fr/' : '/og/');
 // Les moteurs de recherche coupent vers 160 caractères : on s'arrête à la fin d'une phrase ou d'un mot.
 const court = (t: string, max = 158) => {
   if (t.length <= max) return t;
@@ -21,14 +28,16 @@ const court = (t: string, max = 158) => {
   const phrase = c.lastIndexOf('. ');
   return phrase > 70 ? c.slice(0, phrase + 1) : `${c.slice(0, c.lastIndexOf(' ')).replace(/[,;:]$/, '')}…`;
 };
-const description = court(brute);
+const description = court(T(brute));
 const absolu = (p: string) => new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + p, Astro.site).href;
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
+const autreUrl = absolu(jumelle);
+const [urlEn, urlFr] = langue === 'fr' ? [autreUrl, canonique] : [canonique, autreUrl];
 const themeColor = { accueil: '#f6f3ee', espace: '#0b1026', corps: '#f4ebdc', histoire: '#efe3c8', terre: '#e6d3ae', oceans: '#e6eeeb', chimie: '#f3f1ea', inventions: '#143c66', volcans: '#ebe6e1', lumiere: '#131219', vivant: '#f5f1f5', meteo: '#eff2f2', 'et-si': '#0d1c20' }[theme];
 const fullTitle = title === 'CURIOSA' ? 'CURIOSA — l’encyclopédie vivante' : `${title} · CURIOSA`;
 ---
 <!doctype html>
-<html lang="fr" data-theme={theme} data-depth="2">
+<html lang={langue} data-theme={theme} data-depth="2">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,7 +47,8 @@ const fullTitle = title === 'CURIOSA' ? 'CURIOSA — l’encyclopédie vivante' 
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={langue === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={langue === 'fr' ? 'en_US' : 'fr_FR'} />
     <meta property="og:site_name" content="CURIOSA" />
     <meta property="og:url" content={canonique} />
     <meta property="og:image" content={absolu(image)} />
@@ -46,6 +56,7 @@ const fullTitle = title === 'CURIOSA' ? 'CURIOSA — l’encyclopédie vivante' 
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={canonique} />
+    {!egaree && <><link rel="alternate" hreflang="en" href={urlEn} /><link rel="alternate" hreflang="fr" href={urlFr} /><link rel="alternate" hreflang="x-default" href={urlEn} /></>}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta name="theme-color" content={themeColor} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -236,6 +247,7 @@ const fullTitle = title === 'CURIOSA' ? 'CURIOSA — l’encyclopédie vivante' 
       <p class="current"><slot name="current" /></p>
       <div class="tools">
         <slot name="outils" />
+        <a class="tool langue" href={egaree ? '/fr/' : jumelle} hreflang={langue === 'fr' ? 'en' : 'fr'} lang={langue === 'fr' ? 'en' : 'fr'} rel="alternate"><span class="lg-court" aria-hidden="true">{langue === 'fr' ? 'EN' : 'FR'}</span><span class="label">{langue === 'fr' ? 'English' : 'Français'}</span></a>
         <button class="tool" type="button" data-open-search aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
           <span class="label">Rechercher</span>

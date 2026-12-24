@@ -529,3 +529,8 @@ html:not(.js) .illu [data-only] { display: none; }
 .reel[data-mode='explore']:has(.illu.has-active) img.reel-fond { filter: saturate(0.8) brightness(0.9); }
 :root[data-calme] .reel-fond { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .reel-fond, .reel canvas.reel-gl { transition: none; } }
+
+/* Changer de langue : le mot en entier quand il y a la place, deux lettres sinon. */
+.tool.langue { text-decoration: none; color: inherit; }
+.langue .lg-court { font-weight: 600; letter-spacing: 0.04em; }
+@media (min-width: 1101px) { .langue .lg-court { display: none; } }

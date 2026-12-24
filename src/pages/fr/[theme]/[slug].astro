@@ -1,0 +1,11 @@
+---
+import Vue from '../../../vues/planche.astro';
+import { getSujets, type Sujet } from '../../../lib/sujets';
+
+export async function getStaticPaths() {
+  const all = await getSujets('fr');
+  return all.map((s) => ({ params: { theme: s.data.theme, slug: s.id }, props: { sujet: s, all } }));
+}
+interface Props { sujet: Sujet; all: Sujet[] }
+---
+<Vue {...Astro.props} />

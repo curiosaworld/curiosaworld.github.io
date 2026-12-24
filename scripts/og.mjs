@@ -6,6 +6,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, mkdtempSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import yaml from 'yaml';
+import { lien } from '../src/lib/langue.mjs';
 
 const BASE = process.env.CURIOSA_URL ?? 'http://localhost:4322';
 const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -59,18 +60,19 @@ const carte = `(async () => {
   await document.fonts.ready; return '';
 })()`;
 
-mkdirSync('public/og', { recursive: true });
+mkdirSync('public/og/fr', { recursive: true });
 mkdirSync('public/vignettes/petites', { recursive: true });
 const photo = async (o, fichier, options) => {
   const img = await o.send('Page.captureScreenshot', options);
   writeFileSync(fichier, Buffer.from(img.result.data, 'base64'));
 };
-const planche = async (o, s) => {
-  await o.aller(`${BASE}/${s.theme}/${s.id}/`);
+const planche = async (o, s, langue) => {
+  await o.aller(`${BASE}${lien(`/${s.theme}/${s.id}/`, langue)}`);
   const r = await o.send('Runtime.evaluate', { expression: carte, awaitPromise: true, returnByValue: true }), souci = r.result.exceptionDetails?.exception?.description ?? r.result.result.value;
   if (souci) { console.error(`${s.id} : ${souci}`); echecs++; return; }
   await sleep(250);
-  await photo(o, `public/og/${s.id}.jpg`, { format: 'jpeg', quality: 82 });
+  await photo(o, `public/og/${langue === 'fr' ? 'fr/' : ''}${s.id}.jpg`, { format: 'jpeg', quality: 82 });
+  if (langue === 'en') return; // la vignette, sans texte, sert aux deux langues
   await o.send('Runtime.evaluate', { expression: `(() => { const o = document.getElementById('og'), f = o.querySelector('.f');
     o.style.cssText = 'display:block;padding:0;width:562px;height:600px;right:auto;bottom:auto'; o.firstElementChild.remove(); f.style.cssText = 'width:562px;height:600px;background:color-mix(in oklab, var(--bg-2) 42%, var(--bg))'; })()` });
   await sleep(120);
@@ -78,18 +80,20 @@ const planche = async (o, s) => {
   await photo(o, `public/vignettes/petites/${s.id}.webp`, { format: 'webp', quality: 78, clip: { x: 0, y: 0, width: 562, height: 600, scale: 0.6 } });
 };
 
-const file = [...sujets]; let echecs = 0;
+const file = sujets.flatMap((s) => [[s, 'fr'], [s, 'en']]); let echecs = 0;
 await Promise.all(Array.from({ length: 4 }, async (_, i) => {
   const o = await onglet();
   if (i === 0 && (!seuls || seuls.includes('accueil'))) {
-    await o.aller(`${BASE}/`);
+    for (const langue of ['fr', 'en']) {
+    await o.aller(`${BASE}${lien('/', langue)}`);
     await o.send('Runtime.evaluate', { expression: `document.head.insertAdjacentHTML('beforeend','<style>*{transition:none!important;animation:none!important}</style>')` });
     await sleep(250);
-    await photo(o, 'public/og/accueil.jpg', { format: 'jpeg', quality: 82 });
+    await photo(o, `public/og/${langue === 'fr' ? 'fr/' : ''}accueil.jpg`, { format: 'jpeg', quality: 82 });
+    }
   }
-  while (file.length) await planche(o, file.shift());
+  while (file.length) await planche(o, ...file.shift());
 }));
-console.log(`${sujets.length - echecs} planches photographiées, ${echecs} échec(s)`);
+console.log(`${sujets.length * 2 - echecs} cartes photographiées, ${echecs} échec(s)`);
 chrome.kill();
 await sleep(400);
 try { rmSync(profil, { recursive: true, force: true }); } catch {}

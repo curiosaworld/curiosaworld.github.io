@@ -21,7 +21,7 @@ for (const id of ids) {
   const send = (method, params = {}) => new Promise((r) => { att.set(++k, r); ws.send(JSON.stringify({ id: k, method, params })); });
   const js = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r?.exceptionDetails) console.log(id, r.exceptionDetails.exception?.description); return r?.result?.value; };
   await send('Runtime.enable'); await send('Page.enable'); await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false }); await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: process.env.NUIT ? 'dark' : 'light' }] });
-  await send('Page.navigate', { url: `${BASE}/${infos[id].theme}/${id}/?reel=haut` });
+  await send('Page.navigate', { url: `${BASE}/fr/${infos[id].theme}/${id}/?reel=haut` });
   let pret = false; for (let i = 0; i < 80 && !pret; i++) { await pause(250); pret = await js(`!!document.querySelector('.reel.en-3d')?.reel`); }
   if (!pret) { console.log(id, 'scène non prête'); continue; }
   await pause(3500);

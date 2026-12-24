@@ -1,3 +1,4 @@
+import { L, dossier } from './langue';
 import { PICTOS } from './pictos';
 
 const root = document.documentElement;
@@ -128,6 +129,7 @@ function highlight(text: string, q: string) {
   return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
 }
 
+const GENRES: Record<string, string> = { Sujet: 'Plate', Thème: 'World', Schéma: 'Diagram', Lexique: 'Glossary', Outil: 'Tool' };
 function render() {
   const q = norm(input.value.trim());
   if (!index) return;
@@ -153,11 +155,11 @@ function render() {
     ? results
         .map(
           (r, i) => `<li role="presentation"><a role="option" id="sr-${i}" href="${r.u}" aria-selected="${i === 0}">
-          <span class="r-kind">${r.k}</span><span class="r-title">${highlight(r.t, q)}</span>
+          <span class="r-kind">${L(r.k, GENRES[r.k] ?? r.k)}</span><span class="r-title">${highlight(r.t, q)}</span>
           <span class="r-sub">${highlight(r.s, q)}</span></a></li>`,
         )
         .join('')
-    : `<li class="empty" role="option" aria-disabled="true" aria-selected="false">Rien sous ce nom… pour l’instant. Essayez « étoile », « sang » ou « Gutenberg ».</li>`;
+    : `<li class="empty" role="option" aria-disabled="true" aria-selected="false">${L('Rien sous ce nom… pour l’instant. Essayez « étoile », « sang » ou « Gutenberg ».', 'Nothing under that name… for now. Try “star”, “blood” or “Gutenberg”.')}</li>`;
   input.setAttribute('aria-activedescendant', results.length ? 'sr-0' : '');
 }
 function move(d: number) {
@@ -173,7 +175,7 @@ async function openSearch() {
   if (!dialog.open) dialog.showModal();
   input.select();
   if (!index) {
-    try { index = await (await fetch(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}search.json`)).json(); } catch { index = []; }
+    try { index = await (await fetch(`${dossier}search.json`)).json(); } catch { index = []; }
   }
   render();
 }

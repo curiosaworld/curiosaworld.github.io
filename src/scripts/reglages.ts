@@ -1,3 +1,4 @@
+import { L } from './langue';
 /* Réglages de confort, marque-pages et planches lues : tout reste sur l'appareil. */
 const root = document.documentElement;
 const lire = <T,>(k: string, d: T): T => { try { return JSON.parse(localStorage.getItem(k) ?? '') as T; } catch { return d; } };
@@ -30,7 +31,7 @@ const peindre = () => {
     let s = a.querySelector<HTMLElement>('.etat');
     if (!lue && !marquee) return s?.remove();
     if (!s) { s = document.createElement('span'); s.className = 'etat'; a.append(s); }
-    s.innerHTML = `${marquee ? '<span aria-hidden="true">★</span><span class="visually-hidden"> (marquée)</span>' : ''}${lue ? '<span aria-hidden="true">✓</span><span class="visually-hidden"> (déjà lue)</span>' : ''}`;
+    s.innerHTML = `${marquee ? `<span aria-hidden="true">★</span><span class="visually-hidden">${L(' (marquée)', ' (bookmarked)')}</span>` : ''}${lue ? `<span aria-hidden="true">✓</span><span class="visually-hidden">${L(' (déjà lue)', ' (already read)')}</span>` : ''}`;
   });
 };
 const article = document.querySelector<HTMLElement>('.sujet');
@@ -40,7 +41,7 @@ if (article) {
   const etat = () => boutons.forEach((b) => {
     const on = marques.has(id);
     b.setAttribute('aria-pressed', String(on));
-    b.querySelector('.mq-txt')!.textContent = on ? 'Marquée' : 'Marquer cette planche';
+    b.querySelector('.mq-txt')!.textContent = on ? L('Marquée', 'Bookmarked') : L('Marquer cette planche', 'Bookmark this plate');
   });
   boutons.forEach((b) => b.addEventListener('click', () => { marques.has(id) ? marques.delete(id) : marques.add(id); ecrire('curiosa-marques', [...marques]); etat(); peindre(); }));
   etat();
@@ -75,7 +76,7 @@ if (index) {
       const ok = (!theme.value || c.dataset.t === theme.value) && (e === 'tout' || (e === 'lues' ? lues.has(id) : e === 'nouvelles' ? !lues.has(id) : marques.has(id)));
       c.hidden = !ok; if (ok) n++;
     });
-    index.querySelector('.compte')!.textContent = `${n} planche${n > 1 ? 's' : ''}`;
+    index.querySelector('.compte')!.textContent = `${n} ${L('planche', 'plate')}${n > 1 ? 's' : ''}`;
     index.querySelector<HTMLElement>('.vide')!.hidden = n > 0;
   };
   theme.addEventListener('change', maj);
@@ -94,6 +95,6 @@ if (lex) {
     let n = 0;
     mots.forEach((m) => { m.el.hidden = !!q && !m.t.includes(q); if (!m.el.hidden) n++; });
     lex.querySelectorAll<HTMLElement>('.lettre').forEach((l) => (l.hidden = !l.querySelector('.lx:not([hidden])')));
-    lex.querySelector('.compte')!.textContent = n ? `${n} mot${n > 1 ? 's' : ''}` : 'Aucun mot ne correspond.';
+    lex.querySelector('.compte')!.textContent = n ? `${n} ${L('mot', 'word')}${n > 1 ? 's' : ''}` : L('Aucun mot ne correspond.', 'No matching word.');
   });
 }

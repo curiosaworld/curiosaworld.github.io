@@ -3,6 +3,13 @@ export function annee(texte: string): number {
   const s = texte.replace(/\s+/g, ' ').trim();
   const num = (x: string) => Number(x.replace(',', '.').replace(/ /g, ''));
   let m: RegExpMatchArray | null;
+  const nombre = (x: string) => Number(x.replace(/,/g, ''));
+  if ((m = s.match(/([\d.]+) billion/))) return -Number(m[1]) * 1e9;
+  if ((m = s.match(/([\d.,]+) million years/))) return -nombre(m[1]) * 1e6;
+  if ((m = s.match(/([\d,]+) years ago/))) return -nombre(m[1]);
+  if ((m = s.match(/([\d,]+)(?:s)? BC/))) return -nombre(m[1]);
+  if ((m = s.match(/(\d+)(?:st|nd|rd|th) century( BC)?/))) return m[2] ? -(Number(m[1]) * 100 - 50) : (Number(m[1]) - 1) * 100 + 50;
+  if (/Antiquity|Ancient/.test(s)) return -500;
   if ((m = s.match(/([\d,]+) milliards? d/))) return -num(m[1]) * 1e9;
   if ((m = s.match(/([\d,]+) millions? d/))) return -num(m[1]) * 1e6;
   if ((m = s.match(/−\s?([\d,]+).*Ma/))) return -num(m[1]) * 1e6;

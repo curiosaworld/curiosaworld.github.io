@@ -1,0 +1,185 @@
+---
+titre: The Rainbow
+theme: lumiere
+ordre: 1
+accroche: Nobody has ever seen the same rainbow as their neighbor. Everyone sees their own, made of different drops.
+alt: "A walker, back to the Sun, looks at a rainbow above a village. A prism splits a white beam into colors on a screen. A greatly enlarged raindrop shows the path of light: it bends as it enters, bounces off the back and leaves in a colored fan, at about 42 degrees. Each drop sends a single color to the eye. Then come a double rainbow, with its dark band, and the full circle seen from a plane."
+curiosites:
+  - A rainbow is really a full circle. From the ground, the horizon hides its lower half; from a plane, you can sometimes see it whole.
+  - Newton chose to count seven colors in the rainbow by analogy with the seven notes of the scale. In reality, the colors blend into one another without borders.
+explorer:
+  titre: The path of light in a raindrop
+  parties:
+    - id: soleil
+      nom: The Sun, behind you
+      texte: To see a rainbow, you have to turn your back to the Sun and look toward the rain. The Sun must be fairly low, less than 42 degrees above the horizon.
+    - id: arc-primaire
+      nom: The primary bow
+      texte: Red on the outside, violet on the inside. It forms about 42 degrees around the point opposite the Sun, the shadow of your head.
+    - id: goutte
+      nom: A raindrop
+      texte: A sphere of water a few millimeters wide. Each one behaves like a tiny prism combined with a mirror.
+    - id: refraction
+      nom: Refraction
+      texte: On entering the water, light slows down and changes direction. Violet is bent a little more than red.
+    - id: reflexion
+      nom: Reflection
+      texte: At the back of the drop, some of the light bounces off the inner wall and heads back toward the side it came from.
+    - id: dispersion
+      nom: Dispersion
+      texte: On the way out, the colors spread a little more. Red comes out at about 42 degrees, violet at about 40 degrees.
+    - id: arc-secondaire
+      nom: The secondary bow
+      texte: Paler and wider, at around 51 degrees. The light has bounced twice inside the drops, which reverses the order of the colors.
+    - id: bande-sombre
+      nom: Alexander’s band
+      texte: Between the two bows, the sky is darker, because no drop in that region sends light toward you.
+    - id: observateur
+      nom: You
+      texte: The center of your rainbow is always exactly opposite the Sun. If you move, your rainbow moves with you.
+perspective:
+  - chiffre: 42°
+    legende: the angle of the bow
+    texte: Wherever you are on Earth, the primary bow forms about 42 degrees from the shadow of your head. It is a property of water, not of the landscape.
+  - chiffre: 1 color
+    legende: per drop, to your eye
+    texte: Each drop sends out every color, but in different directions. To your particular eye, it sends only one. The rainbow is an assembly of millions of drops, each responsible for a single point of color.
+saviez: When Isaac Newton split light with a prism, he saw a continuous band of colors. Yet he decided to count seven of them, adding orange and indigo, so that their number would match the seven notes of the musical scale. That is where the list we still recite today comes from.
+frise:
+  - date: c. 200
+    texte: The Greek philosopher Alexander of Aphrodisias describes the dark band that separates the two bows.
+  - date: c. 1305
+    texte: The monk Theodoric of Freiberg reproduces the rainbow with glass globes filled with water.
+  - date: "1637"
+    texte: René Descartes calculates the 42-degree angle by tracing the path of many rays through a drop.
+  - date: "1666"
+    texte: Isaac Newton splits white light with a prism.
+  - date: "1803"
+    texte: Thomas Young uses light waves to explain the thin arcs that sometimes line the inside of the primary bow.
+  - date: "1838"
+    texte: George Airy gives the complete theory.
+fil:
+  - vers: ciel-bleu
+    phrase: Raindrops unfold the colors of the Sun. Air scatters just one of them across the whole sky.
+  - vers: feux-artifice
+    phrase: A prism splits light into colors. That is also how you recognize the metals in a firework.
+  - vers: nuages
+    phrase: A rainbow needs rain in front of you and Sun behind you. In other words, a cloud that is leaving.
+sources:
+  - titre: Rainbows
+    editeur: Met Office (United Kingdom)
+    url: https://www.metoffice.gov.uk/weather/learn-about/weather/optical-effects/rainbows
+  - titre: Rainbow
+    editeur: Encyclopædia Britannica
+    url: https://www.britannica.com/science/rainbow-atmospheric-phenomenon
+  - titre: Atmospheric Optics
+    editeur: Les Cowley
+    url: https://atoptics.co.uk/rainbows/primary.htm
+  - titre: Les Météores
+    editeur: René Descartes, Leiden, 1637
+  - titre: Opticks
+    editeur: Isaac Newton, London, 1704
+lexique:
+  refraction:
+    mot: Refraction
+    def: The change in direction of light when it passes from one medium to another, for example from air to water.
+  reflexion:
+    mot: Reflection
+    def: The bouncing of light off a surface.
+  dispersion:
+    mot: Dispersion
+    def: The separation of the colors of light, each being bent by a slightly different angle.
+  spectre:
+    mot: Spectrum
+    def: All the colors contained in a light, arranged from the reddest to the most violet.
+  longueur-onde:
+    mot: Wavelength
+    def: The distance between two crests of a wave. For visible light, from 400 (violet) to 700 (red) billionths of a meter.
+  point-antisolaire:
+    mot: Antisolar point
+    def: The point in the sky exactly opposite the Sun. The shadow of your head marks it.
+---
+
+<Section titre="With the Sun behind you" etape={1}>
+
+A rainbow appears when two conditions are met: rain in front of you, and the Sun behind you. That is why you so often see one in the late afternoon, when a shower moves off and the Sun, already low, comes back out.
+
+The center of the bow is always exactly opposite the Sun, at a point marked by the shadow of your head: the <T k="point-antisolaire">antisolar point</T>. The higher the Sun climbs, the further the bow sinks below the horizon. Once the Sun is more than 42 degrees high, the bow disappears for anyone on the ground.
+
+</Section>
+
+<Section titre="Every color inside white" etape={2}>
+
+In 1666, Isaac Newton passed a thin sunbeam through a glass prism. On the wall, the white spot spread into a band of colors, from red to violet: a <T k="spectre">spectrum</T>.
+
+He drew a conclusion that shocked people at the time: white light is not pure. It is a mixture of all the colors. The prism does not create the colors, it separates them.
+
+<Niveau n={2}>
+
+Each color corresponds to a different <T k="longueur-onde">wavelength</T>: about 700 billionths of a meter for red, 400 for violet. Our eye sees only a tiny part of all light waves. Beyond red begins the infrared, beyond violet the ultraviolet.
+
+</Niveau>
+
+</Section>
+
+<Section titre="Entering a drop" etape={3}>
+
+A raindrop does the same job as a prism. When a ray of sunlight enters it, the ray slows down, because light travels more slowly in water than in air, and it changes direction. This is <T k="refraction">refraction</T>, the effect that makes a straw look broken in a glass of water.
+
+But not all colors are bent the same way. Violet is curved a little more than red. As soon as they enter the drop, the colors begin to separate.
+
+</Section>
+
+<Section titre="The bounce and the 42 degrees" etape={4}>
+
+At the back of the drop, some of the light bounces off the inner wall: this is <T k="reflexion">reflection</T>. It heads back toward the side it came from, leaves the drop bending a second time, and the colors spread further apart. This is <T k="dispersion">dispersion</T>.
+
+The light comes out concentrated around a precise angle: about 42 degrees for red, 40 for violet, measured from the direction it came from. That is what René Descartes calculated in 1637, tracing the path of many rays by hand.
+
+<Niveau n={3}>
+
+Why such a sharp angle? A ray that enters at the center of the drop goes straight back. The farther from the center it enters, the more it comes out sideways, but only up to 42 degrees: beyond that, the angle starts to shrink. Around this maximum, many neighboring rays come out in almost the same direction and pile up there. This favored direction, where light is concentrated, is what makes the bow so bright.
+
+</Niveau>
+
+</Section>
+
+<Section titre="One drop, one color" etape={5}>
+
+Each drop sends back every color, but each in its own direction. To your eye, a given drop sends only one. The drops that lie 42 degrees from the shadow of your head send you red; those a little lower, at 40 degrees, send you violet.
+
+All the drops located at 42 degrees form a circle around the antisolar point. That is why the bow is curved, and why red is always on the outside.
+
+<Niveau n={2}>
+
+Your neighbor, standing one meter away, receives light from other drops. So everyone sees their own rainbow. And because the drops are falling, the bow you are watching is rebuilt at every instant by new drops.
+
+</Niveau>
+
+</Section>
+
+<Section titre="The double rainbow" etape={6}>
+
+Sometimes a second, paler bow appears above the first, at around 51 degrees. In its drops, light has bounced twice before coming out, which reverses the order of the colors: red is on the inside.
+
+Between the two, the sky is clearly darker. No drop in that region can send light toward you. This band is named after Alexander of Aphrodisias, the Greek philosopher who described it around the year 200.
+
+<Niveau n={3}>
+
+Look inside the primary bow too: the sky there is brighter than outside, lit by all the rays that come out at less than 42 degrees. And below the violet there are sometimes thin pink and green bands, the supernumerary arcs. They cannot be explained with simple rays: light has to be treated as a wave, whose crests add up or cancel out. That is what Thomas Young, then George Airy, would do in the 19th century.
+
+</Niveau>
+
+</Section>
+
+<Section titre="Really, a circle" etape={7}>
+
+From the ground, the horizon cuts off the rainbow. But it has no reason to stop there: the drops below the horizon send back light in the same way. From a plane, or from the top of a cliff above a waterfall, you can see the rainbow as a full circle, with the plane’s shadow at its center.
+
+<Niveau n={2}>
+
+At night, the full Moon can also make a rainbow, called a moonbow. It is so pale that our eyes, not very sensitive to color in the dark, see it as almost white. Long-exposure photographs, however, reveal all its colors.
+
+</Niveau>
+
+</Section>

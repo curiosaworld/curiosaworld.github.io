@@ -1,0 +1,123 @@
+---
+import { langueDe, traduire } from '../lib/langue.mjs';
+import Base from '../layouts/Base.astro';
+import { THEMES, themeById } from '../data/themes';
+import { getSujets, urlOf } from '../lib/sujets';
+import '../styles/outils.css';
+
+const langue = langueDe(Astro.url);
+const sujets = await getSujets(langue);
+const C = 500, R = 330;
+// Les planches sont réparties sur un cercle, un petit espace séparant les univers.
+const total = sujets.length + THEMES.length * 0.8;
+let k = 0;
+const pos = new Map<string, { x: number; y: number; a: number }>();
+sujets.forEach((s, i) => {
+  if (i && sujets[i - 1].data.theme !== s.data.theme) k += 0.8;
+  const a = (k / total) * Math.PI * 2 - Math.PI / 2;
+  pos.set(s.id, { x: C + R * Math.cos(a), y: C + R * Math.sin(a), a });
+  k += 1;
+});
+const liens = sujets.flatMap((s) => s.data.fil.filter((f) => pos.has(f.vers)).map((f) => ({ de: s.id, vers: f.vers })));
+const courbe = (a: string, b: string) => {
+  const p = pos.get(a)!, q = pos.get(b)!;
+  const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+  const t = 0.34;
+  return `M${p.x.toFixed(1)} ${p.y.toFixed(1)} Q${(C + (mx - C) * t).toFixed(1)} ${(C + (my - C) * t).toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
+};
+const donnees = sujets.map((s) => ({
+  id: s.id, titre: s.data.titre, url: urlOf(s), theme: langue === 'fr' ? themeById(s.data.theme).court : traduire(themeById(s.data.theme).court),
+  fil: s.data.fil.map((f) => ({ vers: f.vers, phrase: f.phrase })),
+}));
+---
+<Base title="La carte des liens" description="La constellation de CURIOSA : chaque planche en ouvre trois autres. Explorez les fils de curiosité qui les relient." theme="accueil" bodyClass="page-outil">
+  <Fragment slot="current">La carte des liens</Fragment>
+  <div class="outil large">
+    <header class="o-head">
+      <p class="kicker">Un outil du livre</p>
+      <h1 class="display">La carte des liens</h1>
+      <p class="o-intro">Chaque point est une planche, chaque courbe un fil de curiosité. Survolez ou choisissez un point pour suivre ses fils.</p>
+    </header>
+
+    <div class="carte" data-sujets={JSON.stringify(donnees)}>
+      <svg viewBox="-110 -110 1220 1220" aria-hidden="true">
+        <g class="arcs">{liens.map((l) => <path d={courbe(l.de, l.vers)} data-de={l.de} data-vers={l.vers} />)}</g>
+        <g class="noeuds">
+          {sujets.map((s) => {
+            const p = pos.get(s.id)!;
+            const gauche = Math.cos(p.a) < 0;
+            const deg = (p.a * 180) / Math.PI + (gauche ? 180 : 0);
+            return (
+              <g class="noeud" data-id={s.id}>
+                <circle cx={p.x} cy={p.y} r="10" data-theme={s.data.theme} />
+                <text x={p.x + (gauche ? -17 : 17)} y={p.y} dy="0.35em" text-anchor={gauche ? 'end' : 'start'} transform={`rotate(${deg.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>{s.data.titre}</text>
+              </g>
+            );
+          })}
+        </g>
+      </svg>
+
+      <div class="carte-cote">
+        <label class="kicker" for="choix">Choisir une planche</label>
+        <select id="choix">
+          <option value="">—</option>
+          {THEMES.map((t) => (
+            <optgroup label={`${t.num} · ${t.court}`}>
+              {sujets.filter((s) => s.data.theme === t.id).map((s) => <option value={s.id}>{s.data.titre}</option>)}
+            </optgroup>
+          ))}
+        </select>
+        <div class="fiche" aria-live="polite">
+          <p class="fiche-vide">Choisissez un point de la constellation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { L, situe } from '../scripts/langue';
+  const carte = document.querySelector<HTMLElement>('.carte')!;
+  const sujets = JSON.parse(carte.dataset.sujets!) as { id: string; titre: string; url: string; theme: string; fil: { vers: string; phrase: string }[] }[];
+  const par = new Map(sujets.map((s) => [s.id, s]));
+  const svg = carte.querySelector('svg')!;
+  const select = carte.querySelector('select')!;
+  const fiche = carte.querySelector<HTMLElement>('.fiche')!;
+  let epingle = '';
+  const el = (tag: string, texte: string, attrs: Record<string, string> = {}) => {
+    const n = document.createElement(tag); n.textContent = texte;
+    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    return n;
+  };
+  const montrer = (id: string) => {
+    svg.classList.toggle('focus', !!id);
+    const s = par.get(id);
+    const voisins = new Set(s ? [id, ...s.fil.map((f) => f.vers)] : []);
+    svg.querySelectorAll<SVGPathElement>('.arcs path').forEach((p) => {
+      p.classList.toggle('sort', p.dataset.de === id);
+      p.classList.toggle('entre', p.dataset.vers === id);
+    });
+    svg.querySelectorAll<SVGGElement>('.noeud').forEach((n) => { n.classList.toggle('on', n.dataset.id === id); n.classList.toggle('voisin', voisins.has(n.dataset.id!)); });
+    fiche.replaceChildren();
+    if (!s) { fiche.append(el('p', L('Choisissez un point de la constellation.', 'Choose a dot in the constellation.'), { class: 'fiche-vide' })); return; }
+    fiche.append(el('p', s.theme, { class: 'kicker' }), el('p', s.titre, { class: 'fiche-titre' }), el('a', L('Ouvrir la planche →', 'Open the plate →'), { href: situe(s.url) }));
+    const ul = document.createElement('ul');
+    s.fil.forEach((f) => {
+      const v = par.get(f.vers)!;
+      const li = document.createElement('li');
+      const b = el('button', `→ ${v.titre}`, { type: 'button' });
+      b.addEventListener('click', () => choisir(v.id));
+      li.append(b, el('span', f.phrase));
+      ul.append(li);
+    });
+    fiche.append(ul);
+  };
+  const choisir = (id: string) => { epingle = id; select.value = id; montrer(id); };
+  svg.querySelectorAll<SVGGElement>('.noeud').forEach((n) => {
+    n.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !epingle) montrer(n.dataset.id!); });
+    n.addEventListener('pointerleave', () => { if (!epingle) montrer(''); });
+    n.addEventListener('click', (e) => { e.stopPropagation(); choisir(n.dataset.id!); });
+  });
+  svg.addEventListener('click', () => choisir(''));
+  select.addEventListener('change', () => choisir(select.value));
+</script>

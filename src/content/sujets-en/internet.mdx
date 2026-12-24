@@ -1,0 +1,179 @@
+---
+titre: The Internet
+theme: inventions
+ordre: 3
+accroche: The very first message sent over the internet’s ancestor was two letters long. Then the system crashed.
+alt: "The internet in relief. The diagram shows the first four computers linked in 1969, a mesh where a message cut into packets takes three routes, linked web pages and the cross-section of an undersea cable. As the story unfolds: a machine room in 1969 where a teleprinter shows “LO”, the map of the four sites, packets on their way, networks linked to each other, a workstation and its pages, the cable on the ocean floor, the Earth at night crisscrossed with links."
+curiosites:
+  - The first message exchanged over ARPANET, in 1969, was supposed to be “LOGIN”. The system crashed after “LO”.
+  - Almost all the data that crosses the oceans travels through cables lying on the seafloor, not by satellite.
+explorer:
+  titre: A diagram of the network
+  parties:
+    - id: arpanet
+      nom: ARPANET
+      texte: The network that was the internet’s ancestor. In December 1969, it linked four university computers in the western United States.
+    - id: maillage
+      nom: The mesh
+      texte: Nodes linked by many paths. If one fails, the data goes around it through others.
+    - id: paquets
+      nom: The packets
+      texte: A message is cut into small numbered pieces, each traveling by its own route and put back together on arrival.
+    - id: web
+      nom: The Web
+      texte: Pages connected by links. It is only one of the services that run on the internet, along with email and video.
+    - id: cable
+      nom: The undersea cable
+      texte: At the center, optical fibers as thin as hairs, in which light carries the data. Around them, layers of protection and steel.
+perspective:
+  - chiffre: 6 billion
+    legende: internet users
+    texte: According to the International Telecommunication Union, about 6 billion people used the internet in 2025, roughly three humans in four. Some 2.2 billion remained offline.
+  - chiffre: 25 times
+    legende: around the Earth
+    texte: The undersea cables lying on the ocean floor add up to more than a million kilometers. Enough to go around the planet about twenty-five times.
+saviez: On October 29, 1969, at the University of California, Los Angeles, the student Charley Kline tried to connect to a computer at the Stanford Research Institute, about 500 kilometers away. He typed “L”, then “O”… and the system crashed. So the first message in the history of the internet was “LO”. The connection worked about an hour later.
+frise:
+  - date: 1960s
+    texte: Paul Baran in the United States and Donald Davies in the United Kingdom come up with packet transmission.
+  - date: "1969"
+    texte: First message over ARPANET, between Los Angeles and Stanford.
+  - date: "1971"
+    texte: Ray Tomlinson sends the first email between two computers and chooses the @ sign.
+  - date: "1974"
+    texte: Vinton Cerf and Robert Kahn publish the foundations of the TCP/IP protocol, inspired in part by the French network Cyclades.
+  - date: "1983"
+    texte: On January 1, ARPANET adopts TCP/IP. This day is often taken as the birth of the internet.
+  - date: "1989"
+    texte: At CERN, near Geneva, Tim Berners-Lee proposes what will become the World Wide Web.
+  - date: "1993"
+    texte: CERN puts Web technology in the public domain, free of charge.
+fil:
+  - vers: imprimerie
+    phrase: After printing, the internet is the second great revolution in the circulation of texts and ideas.
+  - vers: abysses
+    phrase: The internet’s cables lie on the ocean floor, sometimes several kilometers down.
+  - vers: cerveau
+    phrase: "A network of nodes linked by many paths: that is also a good description of your brain."
+sources:
+  - titre: Brief History of the Internet
+    editeur: Internet Society
+    url: https://www.internetsociety.org/internet/history-internet/brief-history-internet/
+  - titre: "Information Management: A Proposal"
+    editeur: Tim Berners-Lee, CERN, 1989 (W3C archives)
+    url: https://www.w3.org/History/1989/proposal.html
+  - titre: Facts and Figures 2025
+    editeur: International Telecommunication Union
+    url: https://www.itu.int/itu-d/reports/statistics/facts-figures-2025/
+  - titre: A Protocol for Packet Network Intercommunication
+    editeur: V. Cerf and R. Kahn, IEEE Transactions on Communications, 1974
+    url: https://doi.org/10.1109/TCOM.1974.1092259
+  - titre: Submarine Cable Map
+    editeur: TeleGeography
+    url: https://www.submarinecablemap.com/
+lexique:
+  paquet:
+    mot: Packet
+    def: A small piece of a message, with its destination address and its sequence number.
+  protocole:
+    mot: Protocol
+    def: A set of shared rules that allow different machines to understand each other.
+  routeur:
+    mot: Router
+    def: A machine that receives packets and sends them to the next node, toward their destination.
+  web:
+    mot: Web
+    def: A system of pages connected by links, viewed with a browser. It runs on the internet.
+  fibre:
+    mot: Optical fiber
+    def: A glass thread thinner than a hair, in which light carries information.
+  lien:
+    mot: Hyperlink
+    def: A word or an image that you click to open another page.
+---
+
+<Section titre="Two letters" etape={1}>
+
+On October 29, 1969, in California, a student tried to link two computers several hundred kilometers apart. He had to type the word “LOGIN”. He typed “L”, then “O”… and the system crashed.
+
+So the first message in the history of the internet is “LO”. About an hour later, the connection worked.
+
+</Section>
+
+<Section titre="Four computers" etape={2}>
+
+This network was called ARPANET. It was funded by a research agency of the U.S. Department of Defense, and at first linked universities that wanted to share their computers, which were rare and very expensive.
+
+In December 1969, it had four nodes: Los Angeles, Santa Barbara, the Stanford institute and the University of Utah. It then grew quickly.
+
+<Niveau n={2}>
+
+In 1971, the engineer Ray Tomlinson sent the first email between two computers. To separate the name of the person from the name of the machine, he chose a little-used sign on the keyboard: the at sign, @.
+
+</Niveau>
+
+</Section>
+
+<Section titre="The message in pieces" etape={3}>
+
+The key idea of the internet is to cut each message into small <T k="paquet">packets</T>. Each carries the destination address and a sequence number. <T k="routeur">Routers</T> pass them from node to node, each by the best route available at that moment.
+
+On arrival, the receiving computer puts the packets back in order and asks again for any that were lost. If a cable is cut, the packets simply go another way.
+
+<Niveau n={3}>
+
+The network itself is deliberately simple: it just passes the packets along, with no guarantees. It is up to the computers at both ends to check that everything has arrived and to slow down when the network is saturated. In 1986, the internet went through real traffic jams, when the flow dropped to almost nothing. The answer, devised by Van Jacobson, was to teach computers to ease off as soon as a packet is lost: a rule of collective courtesy that still keeps the network running today.
+
+</Niveau>
+
+<Niveau n={2}>
+
+This idea was conceived during the 1960s, independently, by Paul Baran in the United States and Donald Davies in the United Kingdom. It was Davies who chose the word “packet”.
+
+</Niveau>
+
+</Section>
+
+<Section titre="A network of networks" etape={4} niveau={2}>
+
+In the 1970s, other networks appeared, each with its own rules. To link them together, Vinton Cerf and Robert Kahn designed a common <T k="protocole">protocol</T>, TCP/IP. They drew in part on the French network Cyclades, designed by Louis Pouzin’s team.
+
+On January 1, 1983, ARPANET switched entirely to TCP/IP. This day is often taken as the birth of the internet, literally the network “between networks”.
+
+<Niveau n={3}>
+
+France had its own network for the general public as early as the 1980s: the Minitel. Millions of homes used it to look up phone numbers, book a train or chat, long before the Web. It was finally shut down in 2012.
+
+</Niveau>
+
+</Section>
+
+<Section titre="The web" etape={5}>
+
+In 1989, at CERN, the great physics laboratory near Geneva, the British computer scientist Tim Berners-Lee proposed a system for sharing documents easily. The pages are connected by <T k="lien">links</T> that you click: this is the World Wide Web.
+
+In 1993, CERN put this technology in the public domain, free of charge. The <T k="web">Web</T> exploded. But beware, it is not the internet: it is one of the services that run on it, like email or video calls.
+
+</Section>
+
+<Section titre="On the ocean floor" etape={6}>
+
+People often imagine data traveling by satellite. In reality, almost all traffic between continents goes through cables lying on the ocean floor. They add up to more than a million kilometers.
+
+At the heart of each cable, a few <T k="fibre">optical fibers</T>, thinner than a hair, carry data as pulses of light. Around them, layers of steel and plastic protect them from anchors and trawlers.
+
+<Niveau n={2}>
+
+The idea is not new. In 1858, the first telegraph cable linked Ireland to Newfoundland under the Atlantic. It worked for only a few weeks, but later ones held. The first transatlantic fiber-optic cable, TAT-8, came into service in 1988. Today, specialized cable ships lay and repair these lines, sometimes several kilometers down.
+
+</Niveau>
+
+</Section>
+
+<Section titre="Three humans in four" etape={7}>
+
+In barely more than half a century, the network of four computers has become a planet-wide infrastructure. About 6 billion people used it in 2025.
+
+But one human in four still did not, mostly in rural areas and in the poorest countries. The network that connects the world is still unevenly shared.
+
+</Section>

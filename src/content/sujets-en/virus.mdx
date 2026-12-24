@@ -1,0 +1,184 @@
+---
+titre: Viruses
+theme: vivant
+ordre: 3
+accroche: Neither quite alive nor quite inert, a virus can do nothing without a cell.
+alt: "A spherical virus, greatly enlarged: an envelope bristling with spike proteins, an inner shell and a strand of genetic material. As the story unfolds, it latches onto a receptor on the surface of a cell and slips its genome inside, the cell makes copies that escape, antibodies block the spikes, a memory cell stands guard, and bacteriophages land on a bacterium."
+curiosites:
+  - About 8% of human DNA comes from ancient viruses that settled in our ancestors’ genome.
+  - Smallpox, a viral disease, has been wiped off the planet thanks to vaccination.
+explorer:
+  titre: A virus and the cell it targets
+  parties:
+    - id: enveloppe
+      nom: The envelope
+      texte: A membrane borrowed from the previous cell. Not all viruses have one.
+    - id: pointes
+      nom: The surface proteins
+      texte: They recognize one specific receptor, the way a key fits a lock.
+    - id: capside
+      nom: The capsid
+      texte: The protein shell that protects the genetic material.
+    - id: genome
+      nom: The genome
+      texte: DNA or RNA. Sometimes only a few genes.
+    - id: cellule-hote
+      nom: The host cell
+      texte: Without its machinery and its energy, the virus cannot multiply.
+    - id: recepteur
+      nom: The receptor
+      texte: A molecule on the cell’s surface, hijacked by the virus to get in.
+    - id: anticorps
+      nom: The antibodies
+      texte: Proteins of the immune system that attach to the virus and keep it from latching on.
+    - id: phage
+      nom: A bacteriophage
+      texte: A virus of bacteria that looks like a little lander standing on its legs.
+perspective:
+  - chiffre: 100 nm
+    legende: the size of a typical virus
+    texte: About two hundred times smaller than a typical animal cell. Most cannot be seen with a light microscope.
+  - chiffre: "1980"
+    legende: smallpox declared eradicated
+    texte: The World Health Organization announced it after a worldwide vaccination campaign.
+saviez: In 1892, the Russian botanist Dmitri Ivanovsky passed the sap of diseased tobacco plants through a filter fine enough to hold back bacteria. The liquid remained contagious. Something much smaller was hiding in it. In 1898, the Dutchman Martinus Beijerinck confirmed this and used the word “virus”.
+frise:
+  - date: "1796"
+    texte: Edward Jenner tests vaccination against smallpox.
+  - date: "1885"
+    texte: Louis Pasteur uses his vaccine against rabies.
+  - date: "1892"
+    texte: Dmitri Ivanovsky shows that an agent passes through filters that stop bacteria.
+  - date: "1939"
+    texte: First images of a virus under an electron microscope.
+  - date: "1980"
+    texte: Smallpox is declared eradicated.
+  - date: "2020"
+    texte: First messenger RNA vaccines authorized against Covid-19.
+fil:
+  - vers: microbiote
+    phrase: In your gut, viruses hunt bacteria and help keep the balance.
+  - vers: cellule
+    phrase: A virus has neither ribosomes nor mitochondria. It borrows those of a cell.
+  - vers: internet
+    phrase: Computer viruses owe their name to this way of copying themselves from host to host.
+sources:
+  - titre: Virus
+    editeur: National Human Genome Research Institute
+    url: https://www.genome.gov/genetics-glossary/Virus
+  - titre: Virus
+    editeur: Encyclopædia Britannica
+    url: https://www.britannica.com/science/virus
+  - titre: Smallpox
+    editeur: World Health Organization
+    url: https://www.who.int/health-topics/smallpox
+  - titre: Initial sequencing and analysis of the human genome
+    editeur: International Human Genome Sequencing Consortium, Nature, 2001
+    url: https://doi.org/10.1038/35057062
+  - titre: History of Smallpox
+    editeur: Centers for Disease Control and Prevention
+    url: https://www.cdc.gov/smallpox/about/history.html
+lexique:
+  virus:
+    mot: Virus
+    def: A tiny infectious agent that multiplies only inside a cell.
+  genome:
+    mot: Genome
+    def: All the hereditary material of an organism or a virus.
+  arn:
+    mot: RNA
+    def: A molecule similar to DNA that serves, among other things, as a working copy of genes.
+  anticorps:
+    mot: Antibody
+    def: A protein made by the immune system that recognizes a specific target.
+  vaccin:
+    mot: Vaccine
+    def: A preparation that trains the immune system without causing the disease.
+  mutation:
+    mot: Mutation
+    def: A change in hereditary material, often a copying error.
+---
+
+<Section titre="A message in a shell" etape={1}>
+
+A <T k="virus">virus</T> is surprisingly simple: a <T k="genome">genome</T>, made of DNA or <T k="arn">RNA</T>, enclosed in a protein shell, sometimes wrapped in an envelope. It does not eat, does not grow and does not produce energy.
+
+<Niveau n={2}>
+
+Biologists still debate it: is a virus alive? Outside a cell, it is only an assembly of molecules. Inside, it reproduces and evolves, like any living thing. Some giant viruses, discovered from 2003 onward, can even be seen with a light microscope.
+
+</Niveau>
+
+</Section>
+
+<Section titre="The right lock" etape={2}>
+
+To enter a cell, its surface proteins must fit into a receptor. That is why a virus often infects only certain species and certain organs.
+
+<Niveau n={2}>
+
+When a <T k="mutation">mutation</T> changes the key, an animal virus can sometimes pass to humans. This is called a zoonosis.
+
+</Niveau>
+
+</Section>
+
+<Section titre="The break-in" etape={3}>
+
+Fusion with the membrane, or absorption by the cell: the viral genome ends up inside. The cell cannot tell the difference and reads its instructions.
+
+<Niveau n={2}>
+
+Soap helps defend against enveloped viruses, such as those that cause flu: it dissolves their fatty membrane. Washing your hands destroys and carries away many of these stowaways.
+
+</Niveau>
+
+</Section>
+
+<Section titre="The hijacked factory" etape={4}>
+
+Ribosomes make the virus’s proteins, its genome is copied hundreds of times, and the parts assemble. The new viruses leave, sometimes destroying the cell.
+
+<Niveau n={3}>
+
+Retroviruses, such as HIV, go further: they copy their RNA into DNA and insert it into the host’s chromosomes. When this happens in a reproductive cell, the trace is passed on. The remnants of ancient insertions make up about 8% of our genome. One of these proteins of viral origin now helps form the placenta.
+
+</Niveau>
+
+</Section>
+
+<Section titre="The counterattack" etape={5}>
+
+The body defends itself. <T k="anticorps">Antibodies</T> attach to the spikes and block entry, and specialized cells eliminate the infected cells. Some keep the memory of the intruder for years.
+
+<Niveau n={2}>
+
+Fever and tiredness come largely from this counterattack. Messengers called interferons warn neighboring cells, which slow down their machinery and make life harder for the virus.
+
+</Niveau>
+
+</Section>
+
+<Section titre="Training" etape={6} niveau={2}>
+
+A <T k="vaccin">vaccine</T> shows the immune system what the enemy looks like, without the disease. This is how smallpox, which killed hundreds of millions of people in the 20th century, disappeared.
+
+<Niveau n={3}>
+
+Antibiotics can do nothing against a virus: they target structures found only in bacteria. Antiviral drugs exist, but each works on a small number of viruses.
+
+</Niveau>
+
+</Section>
+
+<Section titre="Viruses everywhere" etape={7}>
+
+Most viruses do not concern us. The most numerous, the bacteriophages, infect bacteria. A single drop of seawater often contains hundreds of thousands of them. Every day they destroy a large share of the ocean’s microbes.
+
+<Niveau n={3}>
+
+Bacteriophages are being studied as a treatment against bacteria that have become resistant to antibiotics. And the gene-editing tool called CRISPR comes from the very system that lets bacteria remember the viruses that have attacked them. Turning it into a tool earned Emmanuelle Charpentier and Jennifer Doudna the 2020 Nobel Prize in Chemistry.
+
+</Niveau>
+
+</Section>

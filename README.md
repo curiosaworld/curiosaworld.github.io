@@ -1,9 +1,18 @@
 # CURIOSA — l’encyclopédie vivante
 
-Un livre illustré interactif : onze univers (Espace, Corps humain, Histoire, Terre & Dinosaures,
+Un livre illustré interactif : douze univers (Espace, Corps humain, Histoire, Terre & Dinosaures,
 Océans, Chimie du quotidien, Inventions, Volcans & Séismes, Lumière & Couleurs, Vivant invisible,
-Météo & Climat), trente-trois planches racontées au défilement, toutes les illustrations dessinées en SVG.
-Pages transversales : `/planches/` (index filtrable), `/lexique/`, `/echelles/`, `/frise/`, `/liens/`, `/a-propos/`.
+Météo & Climat, Et si… ?), trente-quatre planches racontées au défilement, toutes les illustrations dessinées en SVG.
+Pages transversales : `/plates/` (index filtrable), `/glossary/`, `/scales/`, `/timeline/`, `/links/`, `/guide/`.
+
+## Deux langues
+
+L’anglais est à la racine (`/space/moon/`), le français sous `/fr/` (`/fr/espace/lune/`).
+
+- Les pages (`src/vues`) et les illustrations sont écrites une seule fois, en français. `src/middleware.ts` traduit les pages
+  anglaises avec les phrases de `src/i18n/en.json` ; une phrase absente du fichier reste en français.
+- Les récits ont un fichier par langue, avec les mêmes clés et les mêmes étapes : `src/content/sujets/<id>.mdx` et `src/content/sujets-en/<id>.mdx`.
+- Les adresses anglaises viennent de `CHEMINS`, dans `src/lib/langue.mjs`. Dans les scripts du navigateur : `L('français', 'English')`.
 
 ## Lancer
 
@@ -22,7 +31,7 @@ La 3D tourne dans un fil séparé (`src/scripts/scene.worker.ts`), piloté par `
 
 ## Partage et référencement
 
-- Adresse publique : `SITE_URL=https://… npm run build` (Netlify la fournit seul).
+- Adresse publique : `SITE_URL=https://… npm run build`.
 - Vignettes et images d’aperçu : `npm run preview` puis, dans un autre terminal, `node scripts/og.mjs [id,id…]`
   (Chrome requis), et reconstruire. À relancer dès qu’une illustration change ou qu’un sujet est ajouté. `sitemap.xml` et `robots.txt` sont générés au build.
 
@@ -40,7 +49,7 @@ Trois affirmations par planche dans `src/data/quiz.ts`.
 
 ## Ajouter un sujet (sans toucher au reste du code)
 
-1. Créer `src/content/sujets/<id>.mdx` : frontmatter (titre, thème, accroche, schéma explorable,
+1. Créer `src/content/sujets/<id>.mdx`, sa traduction dans `src/content/sujets-en/` et son adresse dans `CHEMINS` : frontmatter (titre, thème, accroche, schéma explorable,
    mise en perspective, « Le saviez-vous ? », frise, fil de curiosité, sources, lexique) puis le récit.
 2. Créer `src/illustrations/<id>.astro` : un `<svg class="illu">` avec un `<g class="cam">`.
 3. `node scripts/check-content.mjs` vérifie la cohérence (termes, parties du schéma, étapes, liens).
@@ -77,7 +86,7 @@ Texte de L’essentiel, avec un <T k="oreillette">terme du lexique</T>.
 - `src/styles/themes/*.css` — design tokens par univers (jour et « lecture du soir »).
 - `src/styles/global.css` — système commun, conventions d’illustration, transitions de page.
 - `src/layouts/Base.astro` — titre courant, recherche (/), lecture du soir, barre de progression.
-- `src/pages/index.astro` — le sommaire vivant ; `[theme]/index.astro` ; `[theme]/[slug].astro`.
+- `src/vues/*.astro` — les pages ; `src/pages` (anglais) et `src/pages/fr` (français) ne font que les appeler.
 - `src/scripts/sujet.ts` — scrollytelling (IntersectionObserver), profondeur mémorisée, schéma explorable,
   « Reprendre ma lecture ».
 - `scripts/fonts.mjs` — copie les seules polices utiles dans `public/fonts` et génère `fonts.css`.

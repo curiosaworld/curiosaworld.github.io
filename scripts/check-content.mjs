@@ -4,8 +4,8 @@ import yaml from 'yaml';
 let errors = 0;
 const err = (f, m) => { errors++; console.log(`✗ ${f} : ${m}`); };
 const ids = fs.readdirSync('src/content/sujets').map((f) => f.replace('.mdx', ''));
-for (const id of ids) {
-  const t = fs.readFileSync(`src/content/sujets/${id}.mdx`, 'utf8');
+for (const dossier of ['sujets', 'sujets-en']) for (const id of ids) {
+  const t = fs.readFileSync(`src/content/${dossier}/${id}.mdx`, 'utf8');
   const [, fm, ...rest] = t.split(/^---$/m);
   const data = yaml.parse(fm), body = rest.join('---');
   const illuPath = `src/illustrations/${id}.astro`;
@@ -22,7 +22,7 @@ for (const id of ids) {
   if (steps.length !== sections) err(id, `${sections - steps.length} section(s) sans étape`);
   for (const f of data.fil) if (!ids.includes(f.vers)) err(id, `fil vers un sujet inconnu « ${f.vers} »`);
   const words = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-  console.log(`✓ ${id} — ${sections} sections, ${data.explorer.parties.length} parties, ${Object.keys(data.lexique).length} termes, ~${words} mots`);
+  console.log(`✓ ${dossier}/${id} — ${sections} sections, ${data.explorer.parties.length} parties, ${Object.keys(data.lexique).length} termes, ~${words} mots`);
 }
 console.log(errors ? `\n${errors} erreur(s)` : '\nAucune erreur.');
 process.exit(errors ? 1 : 0);
